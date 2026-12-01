@@ -513,5 +513,39 @@
   ],
   "first_seen": "2026-11-26",
   "new_today": false
+ },
+ "sam_gov-ab0e64d60d8311cd": {
+  "id": "sam_gov-ab0e64d60d8311cd",
+  "source": "sam_gov",
+  "kind": "forecast",
+  "title": "Turnkey Maint Trainers, Virtual Reality, and Courseware for Apache and Blackhawk",
+  "buyer": "DEPT OF DEFENSE.DEPT OF THE ARMY.AMC.ACC.ACC-CTRS.ACC RSA.W6QK ACC-RSA",
+  "region": "USA (federal)",
+  "url": "https://sam.gov/opp/b76674338ca64180bd5b1d8e34b13ce1/view",
+  "posted": "2026-11-30",
+  "closing": "2026-12-11",
+  "summary": "Sources Sought; sol. W58RGZ-27-R-A028; NAICS 333310; PSC 6910; set-aside Small Business Set Aside - Total",
+  "matched": [
+   "virtual reality"
+  ],
+  "first_seen": "2026-12-01",
+  "new_today": true
+ },
+ "sam_gov-63f8f2bc83e3d69b": {
+  "id": "sam_gov-63f8f2bc83e3d69b",
+  "source": "sam_gov",
+  "kind": "tender",
+  "title": "JB Andrews Presidential Seal Items",
+  "buyer": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE DISTRICT OF WASHINGTON.FA2860 316 CONS PK",
+  "region": "USA (federal)",
+  "url": "https://sam.gov/opp/a49e334c5ac644359ad2ade94c7c6d15/view",
+  "posted": "2026-11-30",
+  "closing": "2026-12-15",
+  "summary": "Combined Synopsis/Solicitation; sol. FA286027Q0004; NAICS 541430; PSC 7350; set-aside Small Business Set Aside - Total",
+  "matched": [
+   "code:541430"
+  ],
+  "first_seen": "2026-12-01",
+  "new_today": true
  }
 }
