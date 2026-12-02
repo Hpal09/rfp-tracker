@@ -529,7 +529,7 @@
    "virtual reality"
   ],
   "first_seen": "2026-12-01",
-  "new_today": true
+  "new_today": false
  },
  "sam_gov-63f8f2bc83e3d69b": {
   "id": "sam_gov-63f8f2bc83e3d69b",
@@ -546,6 +546,6 @@
    "code:541430"
   ],
   "first_seen": "2026-12-01",
-  "new_today": true
+  "new_today": false
  }
 }
