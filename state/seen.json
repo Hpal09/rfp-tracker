@@ -547,5 +547,22 @@
   ],
   "first_seen": "2026-12-01",
   "new_today": false
+ },
+ "sam_gov-77d976127b23cd90": {
+  "id": "sam_gov-77d976127b23cd90",
+  "source": "sam_gov",
+  "kind": "tender",
+  "title": "Virtual Reality Training System - MSTC",
+  "buyer": "JUSTICE, DEPARTMENT OF.FEDERAL PRISON SYSTEM / BUREAU OF PRISONS.FAO",
+  "region": "USA (federal)",
+  "url": "https://sam.gov/opp/7ee2a4e8ae114e0aa092efd623c80745/view",
+  "posted": "2026-12-03",
+  "closing": "2026-12-10",
+  "summary": "Combined Synopsis/Solicitation; sol. 15BGCS27Q80000001; NAICS 333310; PSC 6910; set-aside Small Business Set Aside - Total",
+  "matched": [
+   "virtual reality"
+  ],
+  "first_seen": "2026-12-03",
+  "new_today": true
  }
 }

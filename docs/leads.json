@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-02T15:35:04+00:00",
+  "generated_at": "2026-12-03T20:09:35+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
       "status": "OK",
-      "items": 2065,
-      "kept": 2,
-      "note": "3 calls, 2760 notices posted, 695 award/other skipped"
+      "items": 3003,
+      "kept": 3,
+      "note": "5 calls, 4286 notices posted, 1283 award/other skipped"
     },
     {
       "source": "grants_gov",
       "status": "OK",
-      "items": 208,
+      "items": 213,
       "kept": 0,
       "note": ""
     },
@@ -40,7 +40,7 @@
     {
       "source": "pages",
       "status": "OK",
-      "items": 1475,
+      "items": 1473,
       "kept": 2,
       "note": "10 pages OK"
     },
@@ -53,10 +53,27 @@
     }
   ],
   "counts": {
-    "published": 12,
-    "new_today": 0
+    "published": 13,
+    "new_today": 1
   },
   "leads": [
+    {
+      "id": "sam_gov-77d976127b23cd90",
+      "source": "sam_gov",
+      "kind": "tender",
+      "title": "Virtual Reality Training System - MSTC",
+      "buyer": "JUSTICE, DEPARTMENT OF.FEDERAL PRISON SYSTEM / BUREAU OF PRISONS.FAO",
+      "region": "USA (federal)",
+      "url": "https://sam.gov/opp/7ee2a4e8ae114e0aa092efd623c80745/view",
+      "posted": "2026-12-03",
+      "closing": "2026-12-10",
+      "summary": "Combined Synopsis/Solicitation; sol. 15BGCS27Q80000001; NAICS 333310; PSC 6910; set-aside Small Business Set Aside - Total",
+      "matched": [
+        "virtual reality"
+      ],
+      "first_seen": "2026-12-03",
+      "new_today": true
+    },
     {
       "id": "sam_gov-ab0e64d60d8311cd",
       "source": "sam_gov",
