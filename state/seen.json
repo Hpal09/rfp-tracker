@@ -564,5 +564,39 @@
   ],
   "first_seen": "2026-12-03",
   "new_today": false
+ },
+ "sam_gov-4c1936e608c27319": {
+  "id": "sam_gov-4c1936e608c27319",
+  "source": "sam_gov",
+  "kind": "forecast",
+  "title": "Inland Electronic Navigational Chart (IENC) Services",
+  "buyer": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION GREAT LAKES AND OHIO.ENDIST LOUISVILLE.W072 ENDIST LOUISVILLE",
+  "region": "USA (federal)",
+  "url": "https://sam.gov/opp/eb3ba08ce6604ed5a4fd6e9148c8184f/view",
+  "posted": "2026-12-04",
+  "closing": "2026-12-21",
+  "summary": "Sources Sought; sol. W912QR27IENC; NAICS 541370; PSC C219; set-aside none",
+  "matched": [
+   "code:541370"
+  ],
+  "first_seen": "2026-12-06",
+  "new_today": true
+ },
+ "sam_gov-99d1eb25a25d8c96": {
+  "id": "sam_gov-99d1eb25a25d8c96",
+  "source": "sam_gov",
+  "kind": "tender",
+  "title": "Journal of Defense Analytics and Logistics Publishing Service BPA",
+  "buyer": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE MATERIEL COMMAND.AIR FORCE LIFE CYCLE MANAGEMENT CENTER.FA8601 AFLCMC PZIO",
+  "region": "USA (federal)",
+  "url": "https://sam.gov/opp/72c5ea75de764ccc929756c5ee1b6e26/view",
+  "posted": "2026-12-04",
+  "closing": "2026-12-09",
+  "summary": "Combined Synopsis/Solicitation; sol. FA860127Q0022; NAICS 513120; PSC T099; set-aside none",
+  "matched": [
+   "code:T099"
+  ],
+  "first_seen": "2026-12-06",
+  "new_today": true
  }
 }

@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-05T01:45:24+00:00",
+  "generated_at": "2026-12-06T00:56:15+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
-      "status": "FAILED",
-      "items": 0,
-      "kept": 0,
-      "note": "SAM.gov ReadTimeout"
+      "status": "OK",
+      "items": 1792,
+      "kept": 3,
+      "note": "3 calls, 2661 notices posted, 869 award/other skipped"
     },
     {
       "source": "grants_gov",
       "status": "OK",
-      "items": 213,
+      "items": 212,
       "kept": 0,
       "note": ""
     },
@@ -40,7 +40,7 @@
     {
       "source": "pages",
       "status": "OK",
-      "items": 1462,
+      "items": 1461,
       "kept": 2,
       "note": "10 pages OK"
     },
@@ -53,10 +53,44 @@
     }
   ],
   "counts": {
-    "published": 11,
-    "new_today": 0
+    "published": 12,
+    "new_today": 2
   },
   "leads": [
+    {
+      "id": "sam_gov-4c1936e608c27319",
+      "source": "sam_gov",
+      "kind": "forecast",
+      "title": "Inland Electronic Navigational Chart (IENC) Services",
+      "buyer": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION GREAT LAKES AND OHIO.ENDIST LOUISVILLE.W072 ENDIST LOUISVILLE",
+      "region": "USA (federal)",
+      "url": "https://sam.gov/opp/eb3ba08ce6604ed5a4fd6e9148c8184f/view",
+      "posted": "2026-12-04",
+      "closing": "2026-12-21",
+      "summary": "Sources Sought; sol. W912QR27IENC; NAICS 541370; PSC C219; set-aside none",
+      "matched": [
+        "code:541370"
+      ],
+      "first_seen": "2026-12-06",
+      "new_today": true
+    },
+    {
+      "id": "sam_gov-99d1eb25a25d8c96",
+      "source": "sam_gov",
+      "kind": "tender",
+      "title": "Journal of Defense Analytics and Logistics Publishing Service BPA",
+      "buyer": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE MATERIEL COMMAND.AIR FORCE LIFE CYCLE MANAGEMENT CENTER.FA8601 AFLCMC PZIO",
+      "region": "USA (federal)",
+      "url": "https://sam.gov/opp/72c5ea75de764ccc929756c5ee1b6e26/view",
+      "posted": "2026-12-04",
+      "closing": "2026-12-09",
+      "summary": "Combined Synopsis/Solicitation; sol. FA860127Q0022; NAICS 513120; PSC T099; set-aside none",
+      "matched": [
+        "code:T099"
+      ],
+      "first_seen": "2026-12-06",
+      "new_today": true
+    },
     {
       "id": "sam_gov-77d976127b23cd90",
       "source": "sam_gov",
@@ -157,23 +191,6 @@
         "wayfinding"
       ],
       "first_seen": "2026-11-25",
-      "new_today": false
-    },
-    {
-      "id": "sam_gov-bb291895de687dfc",
-      "source": "sam_gov",
-      "kind": "forecast",
-      "title": "Southwest Region 3 Professional Land Surveying Services AE",
-      "buyer": "AGRICULTURE, DEPARTMENT OF.FOREST SERVICE.USDA-FS, CSA INTERMOUNTAIN 5",
-      "region": "USA (federal)",
-      "url": "https://sam.gov/opp/834ce4cf26294b52a3ef429a57c8ca74/view",
-      "posted": "2026-11-20",
-      "closing": "2026-12-05",
-      "summary": "Presolicitation; sol. 1240LQ26R0001; NAICS 541370; PSC C219; set-aside Small Business Set Aside - Total",
-      "matched": [
-        "code:541370"
-      ],
-      "first_seen": "2026-11-21",
       "new_today": false
     },
     {
