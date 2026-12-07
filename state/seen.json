@@ -580,7 +580,7 @@
    "code:541370"
   ],
   "first_seen": "2026-12-06",
-  "new_today": true
+  "new_today": false
  },
  "sam_gov-99d1eb25a25d8c96": {
   "id": "sam_gov-99d1eb25a25d8c96",
@@ -597,6 +597,6 @@
    "code:T099"
   ],
   "first_seen": "2026-12-06",
-  "new_today": true
+  "new_today": false
  }
 }

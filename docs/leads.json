@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-06T00:56:15+00:00",
+  "generated_at": "2026-12-07T01:10:11+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
       "status": "OK",
-      "items": 1792,
-      "kept": 3,
-      "note": "3 calls, 2661 notices posted, 869 award/other skipped"
+      "items": 1810,
+      "kept": 2,
+      "note": "2 calls, 1970 notices posted, 160 award/other skipped"
     },
     {
       "source": "grants_gov",
@@ -25,10 +25,10 @@
     },
     {
       "source": "legistar",
-      "status": "OK",
+      "status": "FAILED",
       "items": 0,
       "kept": 0,
-      "note": "19 councils OK"
+      "note": "all councils failed: seattle (HTTP 500), denver (HTTP 500), phoenix (HTTP 500), sanantonio (HTTP 500), austintexas (HTTP 500), fortworthgov (HTTP 500)"
     },
     {
       "source": "rss",
@@ -40,7 +40,7 @@
     {
       "source": "pages",
       "status": "OK",
-      "items": 1461,
+      "items": 1467,
       "kept": 2,
       "note": "10 pages OK"
     },
@@ -54,7 +54,7 @@
   ],
   "counts": {
     "published": 12,
-    "new_today": 2
+    "new_today": 0
   },
   "leads": [
     {
@@ -72,7 +72,7 @@
         "code:541370"
       ],
       "first_seen": "2026-12-06",
-      "new_today": true
+      "new_today": false
     },
     {
       "id": "sam_gov-99d1eb25a25d8c96",
@@ -89,7 +89,7 @@
         "code:T099"
       ],
       "first_seen": "2026-12-06",
-      "new_today": true
+      "new_today": false
     },
     {
       "id": "sam_gov-77d976127b23cd90",
