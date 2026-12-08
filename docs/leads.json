@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-07T01:10:11+00:00",
+  "generated_at": "2026-12-08T06:25:24+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
       "status": "OK",
-      "items": 1810,
+      "items": 1858,
       "kept": 2,
-      "note": "2 calls, 1970 notices posted, 160 award/other skipped"
+      "note": "3 calls, 2228 notices posted, 370 award/other skipped"
     },
     {
       "source": "grants_gov",
@@ -28,7 +28,7 @@
       "status": "FAILED",
       "items": 0,
       "kept": 0,
-      "note": "all councils failed: seattle (HTTP 500), denver (HTTP 500), phoenix (HTTP 500), sanantonio (HTTP 500), austintexas (HTTP 500), fortworthgov (HTTP 500)"
+      "note": "all councils failed: seattle (HTTP 403), denver (HTTP 403), phoenix (HTTP 403), sanantonio (HTTP 403), austintexas (HTTP 403), fortworthgov (HTTP 403)"
     },
     {
       "source": "rss",
@@ -40,7 +40,7 @@
     {
       "source": "pages",
       "status": "OK",
-      "items": 1467,
+      "items": 1470,
       "kept": 2,
       "note": "10 pages OK"
     },
@@ -54,9 +54,43 @@
   ],
   "counts": {
     "published": 12,
-    "new_today": 0
+    "new_today": 2
   },
   "leads": [
+    {
+      "id": "sam_gov-671d827817bbca01",
+      "source": "sam_gov",
+      "kind": "forecast",
+      "title": "Inland Electronic Navigational Chart (IENC) Services",
+      "buyer": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION GREAT LAKES AND OHIO.ENDIST LOUISVILLE.W072 ENDIST LOUISVILLE",
+      "region": "USA (federal)",
+      "url": "https://sam.gov/opp/7c85477ca55b42069502fea8f532b985/view",
+      "posted": "2026-12-07",
+      "closing": "2026-12-22",
+      "summary": "Sources Sought; sol. W912QR27IENC; NAICS 541370; PSC T002; set-aside Small Business Set Aside - Total",
+      "matched": [
+        "code:541370"
+      ],
+      "first_seen": "2026-12-08",
+      "new_today": true
+    },
+    {
+      "id": "sam_gov-0144dd8a18effe5e",
+      "source": "sam_gov",
+      "kind": "tender",
+      "title": "ARROW CANYON KIOSK SIGNS DESIGN AND PURCHASE",
+      "buyer": "INTERIOR, DEPARTMENT OF THE.DEPARTMENTAL OFFICES.BLM CONTRACTING ACTIVITY",
+      "region": "USA (federal)",
+      "url": "https://sam.gov/opp/27eeecbc533c4ab1b9a9bcc2ed2d4d0d/view",
+      "posted": "2026-12-07",
+      "closing": "2026-12-21",
+      "summary": "Solicitation; sol. 140LL027Q0045; NAICS 541430; PSC 9905; set-aside Small Business Set Aside - Total",
+      "matched": [
+        "code:541430"
+      ],
+      "first_seen": "2026-12-08",
+      "new_today": true
+    },
     {
       "id": "sam_gov-4c1936e608c27319",
       "source": "sam_gov",
@@ -206,41 +240,6 @@
       "summary": "Solicitation; sol. W912HY27QA001; NAICS 541370; PSC 6635; set-aside Small Business Set Aside - Total",
       "matched": [
         "code:541370"
-      ],
-      "first_seen": "2026-11-21",
-      "new_today": false
-    },
-    {
-      "id": "sam_gov-4f875b23c877d0b9",
-      "source": "sam_gov",
-      "kind": "tender",
-      "title": "Journal of Defense Analytics and Logistics Publishing Service BPA",
-      "buyer": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE MATERIEL COMMAND.AIR FORCE LIFE CYCLE MANAGEMENT CENTER.FA8601 AFLCMC PZIO",
-      "region": "USA (federal)",
-      "url": "https://sam.gov/opp/5e121d4a4d524eaab193ecc656f406c1/view",
-      "posted": "2026-11-20",
-      "closing": "2026-12-07",
-      "summary": "Combined Synopsis/Solicitation; sol. FA860127Q0022; NAICS 513120; PSC T099; set-aside none",
-      "matched": [
-        "code:T099"
-      ],
-      "first_seen": "2026-11-21",
-      "new_today": false
-    },
-    {
-      "id": "sam_gov-f3d9b4b448d80921",
-      "source": "sam_gov",
-      "kind": "forecast",
-      "title": "Visual Communications Services III (VCS III) RFI",
-      "buyer": "DEPT OF DEFENSE.NATIONAL GEOSPATIAL-INTELLIGENCE AGENCY (NGA).ATTN: MS S84 - OCS",
-      "region": "USA (federal)",
-      "url": "https://sam.gov/opp/5b903da58a1a46cda02e39d9819a174f/view",
-      "posted": "2026-11-20",
-      "closing": "2026-12-07",
-      "summary": "Presolicitation; sol. RFI_VCSIII_11202026; NAICS 541430; PSC T099; set-aside none",
-      "matched": [
-        "code:541430",
-        "code:T099"
       ],
       "first_seen": "2026-11-21",
       "new_today": false

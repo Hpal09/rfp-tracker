@@ -598,5 +598,39 @@
   ],
   "first_seen": "2026-12-06",
   "new_today": false
+ },
+ "sam_gov-671d827817bbca01": {
+  "id": "sam_gov-671d827817bbca01",
+  "source": "sam_gov",
+  "kind": "forecast",
+  "title": "Inland Electronic Navigational Chart (IENC) Services",
+  "buyer": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION GREAT LAKES AND OHIO.ENDIST LOUISVILLE.W072 ENDIST LOUISVILLE",
+  "region": "USA (federal)",
+  "url": "https://sam.gov/opp/7c85477ca55b42069502fea8f532b985/view",
+  "posted": "2026-12-07",
+  "closing": "2026-12-22",
+  "summary": "Sources Sought; sol. W912QR27IENC; NAICS 541370; PSC T002; set-aside Small Business Set Aside - Total",
+  "matched": [
+   "code:541370"
+  ],
+  "first_seen": "2026-12-08",
+  "new_today": true
+ },
+ "sam_gov-0144dd8a18effe5e": {
+  "id": "sam_gov-0144dd8a18effe5e",
+  "source": "sam_gov",
+  "kind": "tender",
+  "title": "ARROW CANYON KIOSK SIGNS DESIGN AND PURCHASE",
+  "buyer": "INTERIOR, DEPARTMENT OF THE.DEPARTMENTAL OFFICES.BLM CONTRACTING ACTIVITY",
+  "region": "USA (federal)",
+  "url": "https://sam.gov/opp/27eeecbc533c4ab1b9a9bcc2ed2d4d0d/view",
+  "posted": "2026-12-07",
+  "closing": "2026-12-21",
+  "summary": "Solicitation; sol. 140LL027Q0045; NAICS 541430; PSC 9905; set-aside Small Business Set Aside - Total",
+  "matched": [
+   "code:541430"
+  ],
+  "first_seen": "2026-12-08",
+  "new_today": true
  }
 }
