@@ -59,6 +59,7 @@ def test_sources_and_merge(monkeypatch, tmp_path):
     })
     cfg = json.loads(json.dumps(CFG))
     cfg["sources"]["legistar"]["clients"] = ["seattle"]
+    cfg["sources"]["legistar"]["enabled"] = True  # retired in config.yaml; keep its code path tested
     cfg["sources"]["pages"] = []
     cfg["sources"]["austender"] = {"enabled": False}
     cfg["sources"]["rss"] = [{"name": "Example City bids", "url": "https://example.gov/bids/rss", "region": "USA (TX)", "kind": "tender"}]
@@ -202,7 +203,7 @@ def test_legistar_real_matters_become_leads():
     def fn(url, params):
         client = url.split("/v1/")[1].split("/")[0]
         return rows[client] if "'wayfinding'" in params["$filter"] else []
-    cfg = {**CFG, "sources": {"legistar": {**CFG["sources"]["legistar"], "clients": ["austintexas", "denver"]}}}
+    cfg = {**CFG, "sources": {"legistar": {**CFG["sources"]["legistar"], "clients": ["austintexas", "denver"], "enabled": True}}}
     found, health = c.run(cfg, TODAY, http=FnHttp(fn), fetchers={"legistar": c.src_legistar})
     assert health[0]["status"] == "OK" and health[0]["kept"] == 2
     urls = {it["url"] for it in found}

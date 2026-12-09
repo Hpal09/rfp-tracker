@@ -2,6 +2,9 @@ name: Collect RFP leads
 on:
   schedule:
     - cron: "15 19 * * *"   # 19:15 UTC = 6:15 am Sydney (AEDT), before the 7:25 am A1 run
+    # Second run (added 9 Dec 2026): GitHub starts scheduled runs 5 to 9 hours late, so the
+    # 19:15 run often lands after A1. This one lands well before the next morning's A1.
+    - cron: "37 6 * * *"    # 06:37 UTC = 5:37 pm Sydney (AEDT)
   workflow_dispatch:
     inputs:
       sam_days_back:
