@@ -59,6 +59,7 @@ def test_sources_and_merge(monkeypatch, tmp_path):
     })
     cfg = json.loads(json.dumps(CFG))
     cfg["sources"]["legistar"]["clients"] = ["seattle"]
+    cfg["sources"]["legistar"]["enabled"] = True  # retired in config.yaml; keep its code path tested
     cfg["sources"]["pages"] = []
     cfg["sources"]["austender"] = {"enabled": False}
     cfg["sources"]["rss"] = [{"name": "Example City bids", "url": "https://example.gov/bids/rss", "region": "USA (TX)", "kind": "tender"}]

@@ -110,8 +110,11 @@ sources:
 
   # US council agendas (Legistar public web API): early warning, months before an RFP.
   # Add a council's Legistar client name (the part before .legistar.com).
+  # RETIRED 9 Dec 2026: every council has answered HTTP 403 to our runner (all clients, every
+  # run in Dec 2026). We don't get around blocks. Council-meeting early signals now come from
+  # Civic IQ's pre-RFP signal search in the weekly Claude run. Set enabled: true to try again.
   legistar:
-    enabled: true
+    enabled: false
     days_back: 14
     terms: [wayfinding, campus map, virtual tour, signage master plan, interactive map]
     # Client names are the webapi.legistar.com ones (not always the <name>.legistar.com site).
