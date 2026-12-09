@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-09T05:44:35+00:00",
+  "generated_at": "2026-12-09T05:54:12+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
       "status": "OK",
-      "items": 3095,
-      "kept": 3,
-      "note": "4 calls, 3784 notices posted, 689 award/other skipped"
+      "items": 1552,
+      "kept": 1,
+      "note": "2 calls, 3784 notices posted, 448 award/other skipped; SAM.gov daily call limit reached; partial results"
     },
     {
       "source": "grants_gov",
@@ -40,9 +40,9 @@
     {
       "source": "pages",
       "status": "OK",
-      "items": 1462,
+      "items": 1555,
       "kept": 2,
-      "note": "10 pages OK"
+      "note": "11 pages OK"
     },
     {
       "source": "austender",
