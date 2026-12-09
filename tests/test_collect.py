@@ -87,6 +87,15 @@ def test_sam_skipped_without_key(monkeypatch):
     assert health[0]["status"] == "SKIPPED"
 
 
+def test_sam_skipped_on_manual_run(monkeypatch):
+    monkeypatch.setenv("SAM_API_KEY", "x")
+    monkeypatch.setenv("SAM_SKIP", "true")
+    found, health = c.run({**CFG, "sources": {"sam_gov": CFG["sources"]["sam_gov"]}}, TODAY,
+                          http=FakeHttp({}), fetchers={"sam_gov": c.src_sam})
+    assert health[0]["status"] == "SKIPPED"
+    assert "manual run" in health[0]["note"]
+
+
 def test_closed_leads_not_published():
     seen = {}
     old = c.make("rss", "a", title="Wayfinding design", closing="2026-10-01")

@@ -85,10 +85,11 @@ sources:
     # A personal key allows about 10 calls a day, so we read ALL new notices
     # (pages of 1000) and filter them here with the keywords above, instead of
     # one search per keyword. max_calls keeps us under the daily limit.
-    # Two collector runs a day since 9 Dec 2026: 4 calls each keeps us under the ~10/day limit.
-    # 4 pages of 1000 covered all 3,784 notices of a 3-day window on 9 Dec; the 3-day overlap
-    # catches anything a short run misses.
-    max_calls: 4
+    # The limit is per calendar day. Only the scheduled run calls SAM.gov (manual runs skip it
+    # unless asked), but GitHub's delays can put two scheduled runs in one day, so 5 calls each
+    # keeps two runs at 10. 4 pages of 1000 covered all 3,784 notices of a 3-day window on 9 Dec;
+    # the 3-day overlap catches anything a short run misses.
+    max_calls: 5
     # Notices with these codes are kept even without a keyword (exclusions still apply).
     naics: ["541430", "541370"]   # graphic design; mapping (surveying and mapping)
     psc: ["T099"]                 # the product code the VA used for wayfinding maps
