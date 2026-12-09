@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-08T06:25:24+00:00",
+  "generated_at": "2026-12-09T04:05:04+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
       "status": "OK",
-      "items": 1858,
-      "kept": 2,
-      "note": "3 calls, 2228 notices posted, 370 award/other skipped"
+      "items": 3095,
+      "kept": 3,
+      "note": "4 calls, 3784 notices posted, 689 award/other skipped"
     },
     {
       "source": "grants_gov",
@@ -40,7 +40,7 @@
     {
       "source": "pages",
       "status": "OK",
-      "items": 1470,
+      "items": 1462,
       "kept": 2,
       "note": "10 pages OK"
     },
@@ -53,10 +53,27 @@
     }
   ],
   "counts": {
-    "published": 12,
-    "new_today": 2
+    "published": 13,
+    "new_today": 1
   },
   "leads": [
+    {
+      "id": "sam_gov-b77d701e6d1df2f8",
+      "source": "sam_gov",
+      "kind": "tender",
+      "title": "Journal of Defense Analytics and Logistics Publishing Service BPA",
+      "buyer": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE MATERIEL COMMAND.AIR FORCE LIFE CYCLE MANAGEMENT CENTER.FA8601 AFLCMC PZIO",
+      "region": "USA (federal)",
+      "url": "https://sam.gov/opp/1d7860d2ab2a4f7089cdafa8ac2f749c/view",
+      "posted": "2026-12-08",
+      "closing": "2026-12-09",
+      "summary": "Combined Synopsis/Solicitation; sol. FA860127Q0022; NAICS 513120; PSC T099; set-aside none",
+      "matched": [
+        "code:T099"
+      ],
+      "first_seen": "2026-12-09",
+      "new_today": true
+    },
     {
       "id": "sam_gov-671d827817bbca01",
       "source": "sam_gov",
@@ -72,7 +89,7 @@
         "code:541370"
       ],
       "first_seen": "2026-12-08",
-      "new_today": true
+      "new_today": false
     },
     {
       "id": "sam_gov-0144dd8a18effe5e",
@@ -89,7 +106,7 @@
         "code:541430"
       ],
       "first_seen": "2026-12-08",
-      "new_today": true
+      "new_today": false
     },
     {
       "id": "sam_gov-4c1936e608c27319",

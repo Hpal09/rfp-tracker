@@ -614,7 +614,7 @@
    "code:541370"
   ],
   "first_seen": "2026-12-08",
-  "new_today": true
+  "new_today": false
  },
  "sam_gov-0144dd8a18effe5e": {
   "id": "sam_gov-0144dd8a18effe5e",
@@ -631,6 +631,23 @@
    "code:541430"
   ],
   "first_seen": "2026-12-08",
+  "new_today": false
+ },
+ "sam_gov-b77d701e6d1df2f8": {
+  "id": "sam_gov-b77d701e6d1df2f8",
+  "source": "sam_gov",
+  "kind": "tender",
+  "title": "Journal of Defense Analytics and Logistics Publishing Service BPA",
+  "buyer": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE MATERIEL COMMAND.AIR FORCE LIFE CYCLE MANAGEMENT CENTER.FA8601 AFLCMC PZIO",
+  "region": "USA (federal)",
+  "url": "https://sam.gov/opp/1d7860d2ab2a4f7089cdafa8ac2f749c/view",
+  "posted": "2026-12-08",
+  "closing": "2026-12-09",
+  "summary": "Combined Synopsis/Solicitation; sol. FA860127Q0022; NAICS 513120; PSC T099; set-aside none",
+  "matched": [
+   "code:T099"
+  ],
+  "first_seen": "2026-12-09",
   "new_today": true
  }
 }
