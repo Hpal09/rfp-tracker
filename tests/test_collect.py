@@ -203,7 +203,7 @@ def test_legistar_real_matters_become_leads():
     def fn(url, params):
         client = url.split("/v1/")[1].split("/")[0]
         return rows[client] if "'wayfinding'" in params["$filter"] else []
-    cfg = {**CFG, "sources": {"legistar": {**CFG["sources"]["legistar"], "clients": ["austintexas", "denver"]}}}
+    cfg = {**CFG, "sources": {"legistar": {**CFG["sources"]["legistar"], "clients": ["austintexas", "denver"], "enabled": True}}}
     found, health = c.run(cfg, TODAY, http=FnHttp(fn), fetchers={"legistar": c.src_legistar})
     assert health[0]["status"] == "OK" and health[0]["kept"] == 2
     urls = {it["url"] for it in found}
