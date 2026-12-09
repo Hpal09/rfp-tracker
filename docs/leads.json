@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-09T05:54:12+00:00",
+  "generated_at": "2026-12-09T21:35:45+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
-      "status": "OK",
-      "items": 1552,
-      "kept": 1,
-      "note": "2 calls, 3784 notices posted, 448 award/other skipped; SAM.gov daily call limit reached; partial results"
+      "status": "FAILED",
+      "items": 0,
+      "kept": 0,
+      "note": "SAM.gov HTTP 429"
     },
     {
       "source": "grants_gov",
       "status": "OK",
-      "items": 210,
+      "items": 212,
       "kept": 0,
       "note": ""
     },
@@ -40,9 +40,9 @@
     {
       "source": "pages",
       "status": "OK",
-      "items": 1555,
+      "items": 1532,
       "kept": 2,
-      "note": "11 pages OK"
+      "note": "10 pages OK; failed: Village of Western Springs (ReadTimeout)"
     },
     {
       "source": "austender",
