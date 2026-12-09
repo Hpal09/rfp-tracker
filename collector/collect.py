@@ -153,6 +153,8 @@ def src_sam(http: Http, cfg: dict, today: dt.date):
     key = os.environ.get("SAM_API_KEY", "").strip()
     if not key:
         raise RuntimeError("SKIPPED: no SAM_API_KEY secret yet")
+    if os.environ.get("SAM_SKIP", "").strip().lower() == "true":
+        raise RuntimeError("SKIPPED: manual run without SAM inputs (keeps the ~10 calls a day for the scheduled run)")
     days = max(1, min(int(os.environ.get("SAM_DAYS_BACK") or cfg.get("days_back", 3)), 1095))
     title = os.environ.get("SAM_TITLE", "").strip()
     # The API refuses ranges over a year, so long look-backs are split into yearly windows.
