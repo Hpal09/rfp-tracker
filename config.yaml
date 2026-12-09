@@ -151,6 +151,13 @@ sources:
     - {name: Eastern Kentucky University, url: "https://purchasing.eku.edu/solicitations", region: USA (KY)}
     - {name: Washington County MN, url: "https://washingtoncountymn.gov/bids.aspx", region: USA (MN)}
     - {name: Village of Western Springs, url: "https://www.wsprings.com/bids.aspx", region: USA (IL)}
+    # Victoria (added 9 Dec 2026): Buying for Victoria's public "Current Tenders" list, all pages.
+    # Replaces the Claude runs' "New This Week" page, which showed "No Records" 8 runs in a row.
+    # Only the list is read; tender detail pages are robots-disallowed and are not fetched.
+    - name: Buying for Victoria current tenders
+      url: "https://www.tenders.vic.gov.au/tenders/open?page={page}"
+      max_pages: 30
+      region: Australia (VIC)
     - {name: Shire of East Pilbara, url: "https://www.eastpilbara.wa.gov.au/tenders", region: Australia (WA)}
     - {name: Bellingen Shire Council, url: "https://www.bellingen.nsw.gov.au/Business/Doing-business-with-us/Tenders-and-Quotations", region: Australia (NSW)}
 
