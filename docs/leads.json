@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T04:05:04+00:00",
+  "generated_at": "2026-12-09T05:44:35+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
@@ -12,7 +12,7 @@
     {
       "source": "grants_gov",
       "status": "OK",
-      "items": 212,
+      "items": 210,
       "kept": 0,
       "note": ""
     },
@@ -25,10 +25,10 @@
     },
     {
       "source": "legistar",
-      "status": "FAILED",
+      "status": "OFF",
       "items": 0,
       "kept": 0,
-      "note": "all councils failed: seattle (HTTP 403), denver (HTTP 403), phoenix (HTTP 403), sanantonio (HTTP 403), austintexas (HTTP 403), fortworthgov (HTTP 403)"
+      "note": ""
     },
     {
       "source": "rss",
@@ -54,7 +54,7 @@
   ],
   "counts": {
     "published": 13,
-    "new_today": 1
+    "new_today": 0
   },
   "leads": [
     {
@@ -72,7 +72,7 @@
         "code:T099"
       ],
       "first_seen": "2026-12-09",
-      "new_today": true
+      "new_today": false
     },
     {
       "id": "sam_gov-671d827817bbca01",
