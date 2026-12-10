@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-09T22:18:46+00:00",
+  "generated_at": "2026-12-10T08:15:10+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
-      "status": "SKIPPED",
-      "items": 0,
-      "kept": 0,
-      "note": "SKIPPED: manual run without SAM inputs (keeps the ~10 calls a day for the scheduled run)"
+      "status": "OK",
+      "items": 2959,
+      "kept": 3,
+      "note": "4 calls, 3956 notices posted, 997 award/other skipped"
     },
     {
       "source": "grants_gov",
@@ -40,7 +40,7 @@
     {
       "source": "pages",
       "status": "OK",
-      "items": 1561,
+      "items": 1559,
       "kept": 2,
       "note": "11 pages OK"
     },
@@ -53,27 +53,10 @@
     }
   ],
   "counts": {
-    "published": 13,
+    "published": 11,
     "new_today": 0
   },
   "leads": [
-    {
-      "id": "sam_gov-b77d701e6d1df2f8",
-      "source": "sam_gov",
-      "kind": "tender",
-      "title": "Journal of Defense Analytics and Logistics Publishing Service BPA",
-      "buyer": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE MATERIEL COMMAND.AIR FORCE LIFE CYCLE MANAGEMENT CENTER.FA8601 AFLCMC PZIO",
-      "region": "USA (federal)",
-      "url": "https://sam.gov/opp/1d7860d2ab2a4f7089cdafa8ac2f749c/view",
-      "posted": "2026-12-08",
-      "closing": "2026-12-09",
-      "summary": "Combined Synopsis/Solicitation; sol. FA860127Q0022; NAICS 513120; PSC T099; set-aside none",
-      "matched": [
-        "code:T099"
-      ],
-      "first_seen": "2026-12-09",
-      "new_today": false
-    },
     {
       "id": "sam_gov-671d827817bbca01",
       "source": "sam_gov",
@@ -121,23 +104,6 @@
       "summary": "Sources Sought; sol. W912QR27IENC; NAICS 541370; PSC C219; set-aside none",
       "matched": [
         "code:541370"
-      ],
-      "first_seen": "2026-12-06",
-      "new_today": false
-    },
-    {
-      "id": "sam_gov-99d1eb25a25d8c96",
-      "source": "sam_gov",
-      "kind": "tender",
-      "title": "Journal of Defense Analytics and Logistics Publishing Service BPA",
-      "buyer": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE MATERIEL COMMAND.AIR FORCE LIFE CYCLE MANAGEMENT CENTER.FA8601 AFLCMC PZIO",
-      "region": "USA (federal)",
-      "url": "https://sam.gov/opp/72c5ea75de764ccc929756c5ee1b6e26/view",
-      "posted": "2026-12-04",
-      "closing": "2026-12-09",
-      "summary": "Combined Synopsis/Solicitation; sol. FA860127Q0022; NAICS 513120; PSC T099; set-aside none",
-      "matched": [
-        "code:T099"
       ],
       "first_seen": "2026-12-06",
       "new_today": false
