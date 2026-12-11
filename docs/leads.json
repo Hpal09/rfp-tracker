@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-10T08:15:10+00:00",
+  "generated_at": "2026-12-11T09:42:22+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
       "status": "OK",
-      "items": 2959,
-      "kept": 3,
-      "note": "4 calls, 3956 notices posted, 997 award/other skipped"
+      "items": 3663,
+      "kept": 1,
+      "note": "5 calls, 4672 notices posted, 1009 award/other skipped"
     },
     {
       "source": "grants_gov",
@@ -40,7 +40,7 @@
     {
       "source": "pages",
       "status": "OK",
-      "items": 1559,
+      "items": 1552,
       "kept": 2,
       "note": "11 pages OK"
     },
@@ -53,7 +53,7 @@
     }
   ],
   "counts": {
-    "published": 11,
+    "published": 8,
     "new_today": 0
   },
   "leads": [
@@ -109,23 +109,6 @@
       "new_today": false
     },
     {
-      "id": "sam_gov-77d976127b23cd90",
-      "source": "sam_gov",
-      "kind": "tender",
-      "title": "Virtual Reality Training System - MSTC",
-      "buyer": "JUSTICE, DEPARTMENT OF.FEDERAL PRISON SYSTEM / BUREAU OF PRISONS.FAO",
-      "region": "USA (federal)",
-      "url": "https://sam.gov/opp/7ee2a4e8ae114e0aa092efd623c80745/view",
-      "posted": "2026-12-03",
-      "closing": "2026-12-10",
-      "summary": "Combined Synopsis/Solicitation; sol. 15BGCS27Q80000001; NAICS 333310; PSC 6910; set-aside Small Business Set Aside - Total",
-      "matched": [
-        "virtual reality"
-      ],
-      "first_seen": "2026-12-03",
-      "new_today": false
-    },
-    {
       "id": "sam_gov-ab0e64d60d8311cd",
       "source": "sam_gov",
       "kind": "forecast",
@@ -174,40 +157,6 @@
         "code:541430"
       ],
       "first_seen": "2026-11-26",
-      "new_today": false
-    },
-    {
-      "id": "sam_gov-30e4a2d99e3954f9",
-      "source": "sam_gov",
-      "kind": "tender",
-      "title": "Immersive Virtual Reality (VR) Training System - MSTC",
-      "buyer": "JUSTICE, DEPARTMENT OF.FEDERAL PRISON SYSTEM / BUREAU OF PRISONS.FAO",
-      "region": "USA (federal)",
-      "url": "https://sam.gov/opp/a4bc28a52f334af3a43c315b06b0ccef/view",
-      "posted": "2026-11-24",
-      "closing": "2026-12-10",
-      "summary": "Combined Synopsis/Solicitation; sol. 15BGCS26Q80000001; NAICS 333310; PSC 6910; set-aside Small Business Set Aside - Total",
-      "matched": [
-        "virtual reality"
-      ],
-      "first_seen": "2026-11-25",
-      "new_today": false
-    },
-    {
-      "id": "sam_gov-e7de3d4085750074",
-      "source": "sam_gov",
-      "kind": "forecast",
-      "title": "9905--Equipment - Main Lobby Wayfinding Signage - Source Sought Notice",
-      "buyer": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.242-NETWORK CONTRACT OFFICE 02 (36C242)",
-      "region": "USA (federal)",
-      "url": "https://sam.gov/opp/59299a668f444ea5925f2a9f72806c5e/view",
-      "posted": "2026-11-24",
-      "closing": "2026-12-10",
-      "summary": "Sources Sought; sol. 36C24227Q0161; NAICS 339950; PSC 9905; set-aside none",
-      "matched": [
-        "wayfinding"
-      ],
-      "first_seen": "2026-11-25",
       "new_today": false
     },
     {
