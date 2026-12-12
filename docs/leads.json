@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-11T09:42:22+00:00",
+  "generated_at": "2026-12-12T10:06:07+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
       "status": "OK",
-      "items": 3663,
+      "items": 2918,
       "kept": 1,
-      "note": "5 calls, 4672 notices posted, 1009 award/other skipped"
+      "note": "4 calls, 3808 notices posted, 890 award/other skipped"
     },
     {
       "source": "grants_gov",
@@ -40,7 +40,7 @@
     {
       "source": "pages",
       "status": "OK",
-      "items": 1552,
+      "items": 1542,
       "kept": 2,
       "note": "11 pages OK"
     },
@@ -53,10 +53,27 @@
     }
   ],
   "counts": {
-    "published": 8,
-    "new_today": 0
+    "published": 7,
+    "new_today": 1
   },
   "leads": [
+    {
+      "id": "sam_gov-fd20f113a1b70a60",
+      "source": "sam_gov",
+      "kind": "forecast",
+      "title": "T099--FACILITY WAYFINDING Maintenance Service",
+      "buyer": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.246-NETWORK CONTRACTING OFFICE 6 (36C246)",
+      "region": "USA (federal)",
+      "url": "https://sam.gov/opp/ac479e9504774e7291ccb2e27137a6b0/view",
+      "posted": "2026-12-11",
+      "closing": "2026-12-21",
+      "summary": "Presolicitation; sol. 36C24627Q0200; NAICS 541430; PSC T099; set-aside Small Business Set Aside - Total",
+      "matched": [
+        "wayfinding"
+      ],
+      "first_seen": "2026-12-12",
+      "new_today": true
+    },
     {
       "id": "sam_gov-671d827817bbca01",
       "source": "sam_gov",
@@ -109,23 +126,6 @@
       "new_today": false
     },
     {
-      "id": "sam_gov-ab0e64d60d8311cd",
-      "source": "sam_gov",
-      "kind": "forecast",
-      "title": "Turnkey Maint Trainers, Virtual Reality, and Courseware for Apache and Blackhawk",
-      "buyer": "DEPT OF DEFENSE.DEPT OF THE ARMY.AMC.ACC.ACC-CTRS.ACC RSA.W6QK ACC-RSA",
-      "region": "USA (federal)",
-      "url": "https://sam.gov/opp/b76674338ca64180bd5b1d8e34b13ce1/view",
-      "posted": "2026-11-30",
-      "closing": "2026-12-11",
-      "summary": "Sources Sought; sol. W58RGZ-27-R-A028; NAICS 333310; PSC 6910; set-aside Small Business Set Aside - Total",
-      "matched": [
-        "virtual reality"
-      ],
-      "first_seen": "2026-12-01",
-      "new_today": false
-    },
-    {
       "id": "sam_gov-63f8f2bc83e3d69b",
       "source": "sam_gov",
       "kind": "tender",
@@ -174,23 +174,6 @@
         "code:541370"
       ],
       "first_seen": "2026-11-21",
-      "new_today": false
-    },
-    {
-      "id": "sam_gov-861584e3c8794337",
-      "source": "sam_gov",
-      "kind": "forecast",
-      "title": "W9127827RA004",
-      "buyer": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION SOUTH ATLANTIC.ENDIST MOBILE.W074 ENDIST MOBILE",
-      "region": "USA (federal)",
-      "url": "https://sam.gov/opp/ffbf25cc0c724775b4a6fa730dd12de3/view",
-      "posted": "2026-11-19",
-      "closing": "2026-12-14",
-      "summary": "Sources Sought; sol. W9127827RA004; NAICS 541370; PSC T009; set-aside none",
-      "matched": [
-        "code:541370"
-      ],
-      "first_seen": "2026-11-20",
       "new_today": false
     }
   ]

@@ -649,5 +649,22 @@
   ],
   "first_seen": "2026-12-09",
   "new_today": false
+ },
+ "sam_gov-fd20f113a1b70a60": {
+  "id": "sam_gov-fd20f113a1b70a60",
+  "source": "sam_gov",
+  "kind": "forecast",
+  "title": "T099--FACILITY WAYFINDING Maintenance Service",
+  "buyer": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.246-NETWORK CONTRACTING OFFICE 6 (36C246)",
+  "region": "USA (federal)",
+  "url": "https://sam.gov/opp/ac479e9504774e7291ccb2e27137a6b0/view",
+  "posted": "2026-12-11",
+  "closing": "2026-12-21",
+  "summary": "Presolicitation; sol. 36C24627Q0200; NAICS 541430; PSC T099; set-aside Small Business Set Aside - Total",
+  "matched": [
+   "wayfinding"
+  ],
+  "first_seen": "2026-12-12",
+  "new_today": true
  }
 }
