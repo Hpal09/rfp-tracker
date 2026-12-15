@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-14T08:34:41+00:00",
+  "generated_at": "2026-12-15T14:38:53+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
-      "status": "FAILED",
-      "items": 0,
-      "kept": 0,
-      "note": "SAM.gov ReadTimeout"
+      "status": "OK",
+      "items": 1676,
+      "kept": 3,
+      "note": "3 calls, 2120 notices posted, 444 award/other skipped"
     },
     {
       "source": "grants_gov",
       "status": "OK",
-      "items": 212,
+      "items": 213,
       "kept": 0,
       "note": ""
     },
@@ -40,8 +40,8 @@
     {
       "source": "pages",
       "status": "OK",
-      "items": 1536,
-      "kept": 2,
+      "items": 1535,
+      "kept": 3,
       "note": "11 pages OK"
     },
     {
@@ -53,10 +53,79 @@
     }
   ],
   "counts": {
-    "published": 6,
-    "new_today": 0
+    "published": 10,
+    "new_today": 4
   },
   "leads": [
+    {
+      "id": "sam_gov-13370ade877a54a9",
+      "source": "sam_gov",
+      "kind": "tender",
+      "title": "26-017 REGAF Recruiter 10ft Canopy Tent",
+      "buyer": "UNITED STATES GOVERNMENT PUBLISHING OFFICE.UNITED STATES GOVERNMENT PUBLISHING OFFICE.Customer Services",
+      "region": "USA (federal)",
+      "url": "https://sam.gov/opp/eae18d14343148c0972dfddf7b85e9a4/view",
+      "posted": "2026-12-14",
+      "closing": "2026-12-18",
+      "summary": "Combined Synopsis/Solicitation; sol. 452127_R1; NAICS 32311; PSC T099; set-aside No Set aside used",
+      "matched": [
+        "code:T099"
+      ],
+      "first_seen": "2026-12-15",
+      "new_today": true
+    },
+    {
+      "id": "sam_gov-2c9ae07e039dce5f",
+      "source": "sam_gov",
+      "kind": "forecast",
+      "title": "Multimedia Services RFI",
+      "buyer": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR EDUCATION AND TRAINING COMMAND.JOINT BASE SAN ANTONIO.FA3016 502 CONS CL",
+      "region": "USA (federal)",
+      "url": "https://sam.gov/opp/e0a777e2180d4a8683b571654c643605/view",
+      "posted": "2026-12-14",
+      "closing": "2026-12-22",
+      "summary": "Sources Sought; sol. F2MTC06268A001; NAICS 541430; PSC T001; set-aside none",
+      "matched": [
+        "code:541430"
+      ],
+      "first_seen": "2026-12-15",
+      "new_today": true
+    },
+    {
+      "id": "sam_gov-6c0c70664283481f",
+      "source": "sam_gov",
+      "kind": "tender",
+      "title": "Foundational Digital Twin (FDT) Continuous Commercial Solutions (CSO) Solicitation",
+      "buyer": "DEPT OF DEFENSE.NATIONAL GEOSPATIAL-INTELLIGENCE AGENCY (NGA).NATL GEOSPATIAL-INTELLIGENCE AGENCY",
+      "region": "USA (federal)",
+      "url": "https://sam.gov/opp/1da51aa109c94037a14f5498d2b115cf/view",
+      "posted": "2026-12-14",
+      "closing": "2029-12-13",
+      "summary": "Solicitation; sol. HM0476-CSO-0001; NAICS 541370; PSC T099; set-aside No Set aside used",
+      "matched": [
+        "code:541370",
+        "code:T099"
+      ],
+      "first_seen": "2026-12-15",
+      "new_today": true
+    },
+    {
+      "id": "page-11b6a507c0ed7de7",
+      "source": "page",
+      "kind": "tender",
+      "title": "RFQ for Central Greenway Regional Trail Wayfinding",
+      "buyer": "Washington County MN",
+      "region": "USA (MN)",
+      "url": "https://washingtoncountymn.gov/bids.aspx?bidID=843",
+      "posted": "",
+      "closing": "",
+      "summary": "Link on Washington County MN page https://washingtoncountymn.gov/bids.aspx",
+      "matched": [
+        "wayfinding"
+      ],
+      "first_seen": "2026-12-15",
+      "new_today": true
+    },
     {
       "id": "sam_gov-fd20f113a1b70a60",
       "source": "sam_gov",

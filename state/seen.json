@@ -666,5 +666,74 @@
   ],
   "first_seen": "2026-12-12",
   "new_today": false
+ },
+ "sam_gov-13370ade877a54a9": {
+  "id": "sam_gov-13370ade877a54a9",
+  "source": "sam_gov",
+  "kind": "tender",
+  "title": "26-017 REGAF Recruiter 10ft Canopy Tent",
+  "buyer": "UNITED STATES GOVERNMENT PUBLISHING OFFICE.UNITED STATES GOVERNMENT PUBLISHING OFFICE.Customer Services",
+  "region": "USA (federal)",
+  "url": "https://sam.gov/opp/eae18d14343148c0972dfddf7b85e9a4/view",
+  "posted": "2026-12-14",
+  "closing": "2026-12-18",
+  "summary": "Combined Synopsis/Solicitation; sol. 452127_R1; NAICS 32311; PSC T099; set-aside No Set aside used",
+  "matched": [
+   "code:T099"
+  ],
+  "first_seen": "2026-12-15",
+  "new_today": true
+ },
+ "sam_gov-2c9ae07e039dce5f": {
+  "id": "sam_gov-2c9ae07e039dce5f",
+  "source": "sam_gov",
+  "kind": "forecast",
+  "title": "Multimedia Services RFI",
+  "buyer": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR EDUCATION AND TRAINING COMMAND.JOINT BASE SAN ANTONIO.FA3016 502 CONS CL",
+  "region": "USA (federal)",
+  "url": "https://sam.gov/opp/e0a777e2180d4a8683b571654c643605/view",
+  "posted": "2026-12-14",
+  "closing": "2026-12-22",
+  "summary": "Sources Sought; sol. F2MTC06268A001; NAICS 541430; PSC T001; set-aside none",
+  "matched": [
+   "code:541430"
+  ],
+  "first_seen": "2026-12-15",
+  "new_today": true
+ },
+ "sam_gov-6c0c70664283481f": {
+  "id": "sam_gov-6c0c70664283481f",
+  "source": "sam_gov",
+  "kind": "tender",
+  "title": "Foundational Digital Twin (FDT) Continuous Commercial Solutions (CSO) Solicitation",
+  "buyer": "DEPT OF DEFENSE.NATIONAL GEOSPATIAL-INTELLIGENCE AGENCY (NGA).NATL GEOSPATIAL-INTELLIGENCE AGENCY",
+  "region": "USA (federal)",
+  "url": "https://sam.gov/opp/1da51aa109c94037a14f5498d2b115cf/view",
+  "posted": "2026-12-14",
+  "closing": "2029-12-13",
+  "summary": "Solicitation; sol. HM0476-CSO-0001; NAICS 541370; PSC T099; set-aside No Set aside used",
+  "matched": [
+   "code:541370",
+   "code:T099"
+  ],
+  "first_seen": "2026-12-15",
+  "new_today": true
+ },
+ "page-11b6a507c0ed7de7": {
+  "id": "page-11b6a507c0ed7de7",
+  "source": "page",
+  "kind": "tender",
+  "title": "RFQ for Central Greenway Regional Trail Wayfinding",
+  "buyer": "Washington County MN",
+  "region": "USA (MN)",
+  "url": "https://washingtoncountymn.gov/bids.aspx?bidID=843",
+  "posted": "",
+  "closing": "",
+  "summary": "Link on Washington County MN page https://washingtoncountymn.gov/bids.aspx",
+  "matched": [
+   "wayfinding"
+  ],
+  "first_seen": "2026-12-15",
+  "new_today": true
  }
 }
