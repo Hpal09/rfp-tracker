@@ -431,3 +431,25 @@ def test_every_page_link_pattern_compiles():
     for pg in CFG["sources"]["pages"]:
         if pg.get("link_pattern"):
             re.compile(pg["link_pattern"])
+
+
+def test_gets_title_edit_keeps_the_same_lead():
+    # same tender (RFx ID 35356533) before and after the buyer edits its title
+    def page(title):
+        return f"""<table><tr><td><a href="/AT/ExternalTenderDetails.htm?id=35356533">35356533</a></td>
+          <td><a href="/AT/ExternalTenderDetails.htm?id=35356533">{title}</a></td>
+          <td>NOI 5:00 PM 6 Nov 2026 (Pacific/Auckland UTC+13:00)</td><td>Auckland Transport</td></tr></table>"""
+    def ids(title, pg):
+        class H:
+            def get(self, url, check_robots=False, **kw):
+                r = FakeResp(); r.text = page(title); return r
+        found, _ = c.run({**CFG, "sources": {"pages": [pg]}}, TODAY, http=H(), fetchers={"pages": c.src_pages})
+        return [f["id"] for f in found]
+    gets = next(p for p in CFG["sources"]["pages"] if p["name"] == "GETS (NZ) current tenders")
+    before = ids("745-26-900-PS - Advance notice - Wayfinding Signage Supplier (WSSP) Panel", gets)
+    after = ids("745-26-900-PS - Advance notice Update - Wayfinding Signage Supplier (WSSP) Panel", gets)
+    assert len(before) == 1 and before == after
+    assert before == [c.lead_id("page", "https://www.gets.govt.nz/AT/ExternalTenderDetails.htm?id=35356533")]
+    # pages without key: link keep the old link + text id
+    other = {k: v for k, v in gets.items() if k != "key"}
+    assert ids("745-26-900-PS - Advance notice - Wayfinding Signage Supplier (WSSP) Panel", other) != before
