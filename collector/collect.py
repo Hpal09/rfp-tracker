@@ -19,7 +19,6 @@ import sys
 import time
 import urllib.parse
 import urllib.robotparser
-import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import requests
@@ -126,7 +125,7 @@ def make(source, key, *, title, buyer="", url="", posted="", closing="", region=
     return {
         "id": lead_id(source, key),
         "source": source,
-        "kind": kind,  # tender | forecast | grant | agenda | alert
+        "kind": kind,  # tender | forecast
         "title": norm(title),
         "buyer": norm(buyer) or "Not stated",
         "region": region or "Not stated",
@@ -244,160 +243,11 @@ def src_sam(http: Http, cfg: dict, today: dt.date):
     return out, "; ".join([summary] + notes)
 
 
-def src_grants(http: Http, cfg: dict, today: dt.date) -> list[dict]:
-    out = []
-    for kw in cfg.get("keywords", []):
-        body = {"keyword": kw, "oppStatuses": "forecasted|posted", "rows": 100}
-        data = http.post("https://api.grants.gov/v1/api/search2", json=body).json()
-        for h in (data.get("data") or {}).get("oppHits", []) or []:
-            out.append(make("grants_gov", str(h.get("id")),
-                title=h.get("title"), buyer=h.get("agency") or h.get("agencyCode"),
-                url=f"https://www.grants.gov/search-results-detail/{h.get('id')}",
-                posted=h.get("openDate"), closing=h.get("closeDate"), region="USA (grant)",
-                kind="grant", summary=f"Grant {h.get('number','')} ({h.get('oppStatus','')}). Early warning: winners often tender soon after."))
-    return out
-
-
-NSW_BASE = "https://www.tenders.nsw.gov.au/"
-
-
-def _nsw_pages(http: Http, first_params: dict, max_pages: int):
-    """Yield release lists, following the OCDS links.next until it runs out."""
-    url, params = NSW_BASE, first_params
-    for _ in range(max_pages):
-        data = http.get(url, params=params).json()
-        yield data.get("releases") or data.get("results") or []
-        nxt = (data.get("links") or {}).get("next")
-        if not nxt or not (data.get("releases") or data.get("results")):
-            return
-        url, params = nxt.replace("http://", "https://", 1), None
-
-
-def _nsw_buyer(r: dict, t: dict) -> str:
-    for p in r.get("parties") or []:
-        if set(p.get("roles") or []) & {"buyer", "procuringEntity"} and p.get("name"):
-            return p["name"]
-    return ((r.get("buyer") or {}).get("name") or (t.get("procuringEntity") or {}).get("name")
-            or t.get("agency") or t.get("agencyName") or "")
-
-
-def src_nsw(http: Http, cfg: dict, today: dt.date):
-    """Open NSW tenders (RFTs) plus planned procurements (early warning).
-
-    By default the search returns 15 mixed open/closed/archived items per page, so we
-    ask for published (open) RFTs only and follow links.next through every page.
-    """
-    per = int(cfg.get("results_per_page", 100))
-    max_pages = int(cfg.get("max_pages", 40))
-    out, notes = [], []
-    queries = [("tender", {"event": "public.api.tender.search", "rfttype": "published", "ResultsPerPage": per})]
-    if cfg.get("planned", True):
-        queries.append(("planning", {"event": "public.api.planning.search", "ResultsPerPage": per}))
-    for kind, params in queries:
-        n = 0
-        try:
-            for releases in _nsw_pages(http, params, max_pages):
-                for r in releases:
-                    t = r.get("tender") or r.get("planning") or r
-                    uuid = t.get("RFTUUID") or t.get("PlannedProcurementUUID") or r.get("PlannedProcurementUUID")
-                    tid = t.get("id") or r.get("ocid") or uuid or t.get("title")
-                    period = t.get("tenderPeriod") or {}
-                    closing = period.get("endDate")
-                    if kind == "tender" and iso_date(closing) and iso_date(closing) < today.isoformat():
-                        continue  # closed
-                    if kind == "tender" and uuid:
-                        url = f"{NSW_BASE}?event=public.rft.show&RFTUUID={uuid}"
-                    elif uuid:
-                        url = f"{NSW_BASE}?event=public.api.planning.view&PlannedProcurementUUID={uuid}"
-                    else:
-                        url = next((d["url"] for d in t.get("documents") or [] if d.get("url")), NSW_BASE)
-                    out.append(make("nsw_etendering", f"{kind}-{tid}",
-                        title=t.get("title"), buyer=_nsw_buyer(r, t), url=url,
-                        posted=period.get("startDate") or r.get("date"), closing=closing,
-                        region="Australia (NSW)", kind="tender" if kind == "tender" else "forecast",
-                        summary=f"{t.get('tenderType') or t.get('status') or ''}. {t.get('description') or ''}"))
-                    n += 1
-        except Exception as e:
-            if kind == "tender" and not out:
-                raise
-            notes.append(f"{kind}: {type(e).__name__} {str(e)[:80]}")
-        notes.append(f"{kind}: {n}")
-    return out, "; ".join(notes)
-
-
 def _http_reason(e: Exception) -> str:
     r = getattr(e, "response", None)
     if r is not None:
         return f"HTTP {r.status_code}"
     return type(e).__name__
-
-
-def src_legistar(http: Http, cfg: dict, today: dt.date):
-    since = (today - dt.timedelta(days=cfg.get("days_back", 14))).isoformat()
-    out, errors, ok = [], [], 0
-    for client in cfg.get("clients", []):
-        failed = False
-        for term in cfg.get("terms", []):
-            safe = term.replace("'", "''")
-            flt = f"substringof('{safe}',MatterTitle) and MatterIntroDate ge datetime'{since}'"
-            url = f"https://webapi.legistar.com/v1/{client}/matters"
-            try:
-                rows = http.get(url, params={"$filter": flt, "$top": 50}).json()
-                if not isinstance(rows, list):
-                    raise ValueError("not a list")
-            except Exception as e:  # one council failing must not stop the rest
-                errors.append(f"{client} ({_http_reason(e)})")
-                failed = True
-                break
-            for m in rows:
-                guid = m.get("MatterGuid")
-                link = (f"https://{client}.legistar.com/LegislationDetail.aspx?ID={m.get('MatterId')}&GUID={guid}"
-                        if guid else f"https://{client}.legistar.com/Legislation.aspx")
-                out.append(make("legistar", f"{client}-{m.get('MatterId')}",
-                    title=m.get("MatterTitle") or m.get("MatterName"), buyer=f"{client} (council agenda)",
-                    url=link, posted=m.get("MatterIntroDate"),
-                    region="USA (council)", kind="agenda",
-                    summary=f"Council matter {m.get('MatterFile','')}, status {m.get('MatterStatusName','')}. Early warning, not a tender."))
-        ok += not failed
-    if errors and not ok:
-        raise RuntimeError("all councils failed: " + ", ".join(errors[:6]))
-    note = f"{ok} councils OK" + (f"; failed: {', '.join(errors)}" if errors else "")
-    return out, note
-
-
-DC = "{http://purl.org/dc/elements/1.1/}"
-ATOM = "{http://www.w3.org/2005/Atom}"
-
-
-def src_rss(http: Http, cfg: list, today: dt.date):
-    """RSS or Atom feeds (buyer bid feeds, Google Alerts RSS...). One bad feed doesn't stop the rest."""
-    out, failed = [], []
-    for feed in cfg or []:
-        try:
-            r = http.get(feed["url"], check_robots=True)
-            root = ET.fromstring(r.content)
-        except Exception as e:
-            failed.append(f"{feed.get('name', feed['url'])} ({_http_reason(e)})")
-            continue
-        items = root.findall(".//item") or root.findall(f".//{ATOM}entry")
-        for it in items:
-            g = lambda tag: (it.findtext(tag) or it.findtext(ATOM + tag) or "")
-            link = g("link")
-            if not link:
-                le = it.find(f"{ATOM}link")
-                link = le.get("href", "") if le is not None else ""
-            if "google.com/url" in link:  # Google Alerts wraps the real link
-                link = urllib.parse.parse_qs(urllib.parse.urlparse(link).query).get("url", [link])[0]
-            title = re.sub(r"<[^>]+>", "", g("title"))
-            out.append(make("rss", link or title, title=title,
-                buyer=it.findtext(DC + "creator") or feed.get("name", ""), url=link,
-                posted=g("pubDate") or g("published") or g("updated") or it.findtext(DC + "date"),
-                region=feed.get("region", "Not stated"), kind=feed.get("kind", "alert"),
-                summary=re.sub(r"<[^>]+>", " ", g("description") or g("content"))))
-    n = len(cfg or [])
-    if n and len(failed) == n:
-        raise RuntimeError("all feeds failed: " + ", ".join(failed[:6]))
-    return out, f"{n - len(failed)} feeds OK" + (f"; failed: {', '.join(failed)}" if failed else "")
 
 
 # Link text that says nothing about the tender ("View", "Details"...): use the row text instead.
@@ -609,37 +459,11 @@ def src_pages(http: Http, cfg: list, today: dt.date):
                  + (f"; failed: {', '.join(failed)}" if failed else "")), per_page
 
 
-def src_austender(http: Http, cfg: dict, today: dt.date):
-    """AusTender's official RSS feed of current Approaches to Market. The feed address is
-    looked up each run from its data.gov.au record (official CKAN API), so a moved feed is found."""
-    url = cfg.get("feed_url", "").strip()
-    if not url:
-        meta = http.get("https://data.gov.au/data/api/3/action/package_show",
-                        params={"id": cfg.get("dataset", "efe713db-f91e-4708-9edb-e3d3e321cfee")}).json()
-        res = (meta.get("result") or {}).get("resources") or []
-        rss = [x for x in res if "rss" in (x.get("format") or "").lower() or "rss" in (x.get("url") or "").lower()]
-        if not rss:
-            raise RuntimeError("no RSS resource in the data.gov.au record")
-        url = rss[0]["url"]
-    items, note = src_rss(http, [{"name": "AusTender", "url": url, "region": "Australia (federal)", "kind": "tender"}], today)
-    if note.startswith("0 feeds"):
-        raise RuntimeError(f"AusTender feed failed: {note}")
-    for it in items:
-        it["source"] = "austender"
-        it["id"] = lead_id("austender", it["url"] or it["title"])
-        if it["buyer"] == "AusTender":
-            it["buyer"] = "Not stated (AusTender)"
-    return items, f"feed {url}"
-
-
+# Removed 16 Dec 2026 after live tests (see HANDOFF.md, "Source review"): grants_gov, nsw_etendering,
+# legistar, rss, austender, opengov. They are in git history if one ever becomes usable again.
 SOURCES = {
     "sam_gov": src_sam,
-    "grants_gov": src_grants,
-    "nsw_etendering": src_nsw,
-    "legistar": src_legistar,
-    "rss": src_rss,
     "pages": src_pages,
-    "austender": src_austender,
 }
 
 

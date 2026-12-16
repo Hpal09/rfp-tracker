@@ -18,7 +18,7 @@ https://hpal09.github.io/rfp-tracker/leads.json.
 ## House rules (non-negotiable)
 Official APIs, official feeds and public pages only. robots.txt checked for every page/feed that isn't an API
 (`Http.get(check_robots=True)`). Max 1 request/second/host, honest user agent. Never log in, never get around a
-block (403/Cloudflare = turn the source off and note why). No scraping Bonfire, BidNet, TenderLink, OpenGov,
+block (403/Cloudflare = remove the source and note why). No scraping Bonfire, BidNet, TenderLink, OpenGov,
 BeaconBid, Jaggaer, VendorPanel buyer portals or other login portals. Never contact buyers. Never print or log the
 SAM.gov API key. Manual workflow runs skip SAM.gov unless asked, so testing can't use up the ~10 calls a day.
 
@@ -47,22 +47,33 @@ rows got real dates; no row with a future date was skipped.
 Optional regex per page entry; only links whose full address matches are read. Stops menus and footers becoming
 leads (Madison County's menu item "County Campus Map" matched a keyword). The pages added before #7 don't use it.
 
-## Sources (16 Dec 2026)
+## Sources (16 Dec 2026, after the source review)
 | Source | Status | Notes |
 |---|---|---|
-| sam_gov | OK | All new federal notices, pages of 1000, filtered here; 3-day look-back; `max_calls: 5` of ~10/day. 1 to 5 calls a run. Timed out 3 times in 42 runs (15 Nov, 5 Dec, 14 Dec); the overlap covers a missed day. API doesn't return archived notices |
-| pages | OK | 17 pages (see config): GETS NZ current + future, 6 test-list buyers, Western Springs, Victoria, East Pilbara, and from #7 Madison County NY, Little Canada MN, Sleepy Hollow NY, Medina NY, Atlanta Regional Commission, Cowlitz Tribe, Ocean County College. The best source by far |
-| grants_gov | OK, useless | 0 kept of 8,905 grants over 42 runs |
-| rss | OK, empty | No feeds configured. Google Alerts must NOT be read here (google.com robots.txt `Disallow: /alerts/`); the A2 Claude task reads the alert emails |
-| legistar | OFF | Retired 9 Dec (403 on every council). Code kept and tested |
-| nsw_etendering | OFF | tenders.nsw.gov.au forwards to buy.nsw (403); buy.nsw API is agency-only |
-| austender | OFF | Feed 403 to the runner; covered by AusTender email alerts |
-| opengov | OFF | Terms not checked |
+| sam_gov | OK | All new federal notices, pages of 1000, filtered here; 3-day look-back; `max_calls: 5` of ~10/day; one retry after a timeout (#12). API doesn't return archived notices |
+| pages | OK | 16 pages (see config): GETS NZ current + future, UALR, Tri-C, Merced, Washington County, Western Springs, Victoria, East Pilbara, Madison County NY, Little Canada MN, Sleepy Hollow NY, Medina NY, Atlanta Regional Commission, Cowlitz Tribe, Ocean County College. The best source by far |
 
-Not watched, with reasons (also in config.yaml comments): Bellingen (page lists no tenders), Marin (403), APA list (404), Planetizen (403),
-Upper Darby PA and City of Bishop CA (403), Fairfax County Park Authority (public, but links say only
-"Advertisement for Bid" and the project name sits in a separate paragraph), and login portals. VendorPanel's public
-RSS (https://www.vendorpanel.com.au/PublicTendersRssV2.aspx?mode=all) is read by the Claude A1 run, not here.
+## Source review (16 Dec 2026, #13)
+Rule (16 Dec 2026): every source is live-tested; kept only if it works, removed if not, including ones
+already off or dropped. Re-test dropped ones the same way before re-adding. Never get around a block.
+| Source | Test on 16 Dec | Verdict |
+|---|---|---|
+| sam_gov | Works; real leads (BLM kiosks, VA wayfinding) | Kept |
+| pages | 16 pages OK in a live dry run; real leads (Manukau, Western Springs, Washington County) | Kept |
+| grants_gov | 20 search terms (wayfinding, interpretive signage, visitor experience, trail, tourism, museum, AR/VR...): 442 open/forecast grants, all broad federal funding programmes (best: Great American Digital Corridors, NEH Public Humanities, NPS Outdoor Recreation Legacy Partnership, NEA Grants for Arts). Grants.gov lists programmes, not grantees, so no buyer to bid to | Removed |
+| legistar | HTTP 403 on every council (seattle, denver, austintexas...), from a non-GitHub machine too | Removed |
+| nsw_etendering | HTTP 403 | Removed |
+| austender | Feed HTTP 403 | Removed |
+| opengov | Login portal (house rules); never ran | Removed |
+| rss | No feed adds value: GETS RSS 403; VendorPanel public RSS works (348 items, 1 hit, noise) but the A1 Claude run already reads it; CivicPlus bid feeds can't be found (RSS.aspx is robots-disallowed). Google Alerts RSS is robots-disallowed | Removed |
+| EKU page | Lists no solicitations, only a link to its Jaggaer portal | Removed |
+| Bellingen page | Lists no tenders, only TenderLink/VendorPanel links (re-checked) | Stays removed |
+| Marin, Planetizen, Upper Darby PA, City of Bishop CA | HTTP 403 | Stay removed |
+| APA planning.org RFP list | HTTP 404 | Stays removed |
+| Fairfax County Park Authority | Public, but links say only "Advertisement for Bid"; project name in a separate paragraph | Stays removed |
+Also: Washington County and Western Springs got the CivicPlus `link_pattern` (Washington County 28 items to 9, the
+Greenway RFQ still caught; Western Springs has no open bids). Live dry run after the review: 16 pages OK, 677 rows
+(was 1,510), 124 closed skipped. The removed code is in git history (before #13).
 
 ## Performance 2 Nov to 15 Dec (review run on 16 Dec)
 - Reliability: 43 of 44 expected scheduled runs fired; 1 failed at the push step (GitHub 500, 6 Nov); 0 test failures.
@@ -99,10 +110,10 @@ RSS (https://www.vendorpanel.com.au/PublicTendersRssV2.aspx?mode=all) is read by
 4. DONE 16 Dec (#12): SAM.gov retries once, 10 s after a timeout (all 3 failures Nov-Dec were ReadTimeout). The
    timed-out call counts against `max_calls`; no retry if it would pass the cap. A second timeout after earlier
    pages keeps those notices (note "partial results"); on the first page it fails as before.
-5. Grants.gov: turn it off, or give it better keywords.
+5. DONE 16 Dec (#13): Grants.gov removed after testing better keywords (see Source review).
 6. After about 3 weeks, review SAM.gov 541430 (graphic design) code-only matches: 5 noise vs 3 plausible to 15 Dec.
    Optional: `max_calls: 6` (the busiest 3-day window had 4,672 notices; 5 calls read 5,000).
-7. README: bring the sources table up to date (page watcher, Legistar retired, max_calls 5, include_sam).
+7. DONE 16 Dec (#13): README sources table up to date.
 8. Low: Australian state portals (QTenders, Tenders WA, SA Tenders, ACT, NT, Tas) for official RSS or public lists;
    biglocalnews `civic-scraper` for council agendas (overlaps Civic IQ signals); Fairfax County Parks needs the
    watcher to tie a paragraph to the links after it.
@@ -113,5 +124,5 @@ by hand from 2026-12-17 to 2027-01-14, as the official page shows, on Himanshu's
 `change_alert`. Bid Addendum 1 is listed on that page and was not opened.
 
 ## Tests
-`python -m pytest -q` (43 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
+`python -m pytest -q` (37 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
 live pages. The workflow runs the tests before collecting, so a failing test stops the daily run.
