@@ -51,7 +51,7 @@ leads (Madison County's menu item "County Campus Map" matched a keyword). The pa
 | Source | Status | Notes |
 |---|---|---|
 | sam_gov | OK | All new federal notices, pages of 1000, filtered here; 3-day look-back; `max_calls: 5` of ~10/day. 1 to 5 calls a run. Timed out 3 times in 42 runs (15 Nov, 5 Dec, 14 Dec); the overlap covers a missed day. API doesn't return archived notices |
-| pages | OK | 18 pages (see config): GETS NZ current + future, 7 test-list buyers, Western Springs, Victoria, East Pilbara, Bellingen, and from #7 Madison County NY, Little Canada MN, Sleepy Hollow NY, Medina NY, Atlanta Regional Commission, Cowlitz Tribe, Ocean County College. The best source by far |
+| pages | OK | 17 pages (see config): GETS NZ current + future, 6 test-list buyers, Western Springs, Victoria, East Pilbara, and from #7 Madison County NY, Little Canada MN, Sleepy Hollow NY, Medina NY, Atlanta Regional Commission, Cowlitz Tribe, Ocean County College. The best source by far |
 | grants_gov | OK, useless | 0 kept of 8,905 grants over 42 runs |
 | rss | OK, empty | No feeds configured. Google Alerts must NOT be read here (google.com robots.txt `Disallow: /alerts/`); the A2 Claude task reads the alert emails |
 | legistar | OFF | Retired 9 Dec (403 on every council). Code kept and tested |
@@ -59,7 +59,7 @@ leads (Madison County's menu item "County Campus Map" matched a keyword). The pa
 | austender | OFF | Feed 403 to the runner; covered by AusTender email alerts |
 | opengov | OFF | Terms not checked |
 
-Not watched, with reasons (also in config.yaml comments): Marin (403), APA list (404), Planetizen (403),
+Not watched, with reasons (also in config.yaml comments): Bellingen (page lists no tenders), Marin (403), APA list (404), Planetizen (403),
 Upper Darby PA and City of Bishop CA (403), Fairfax County Park Authority (public, but links say only
 "Advertisement for Bid" and the project name sits in a separate paragraph), and login portals. VendorPanel's public
 RSS (https://www.vendorpanel.com.au/PublicTendersRssV2.aspx?mode=all) is read by the Claude A1 run, not here.
@@ -89,8 +89,13 @@ RSS (https://www.vendorpanel.com.au/PublicTendersRssV2.aspx?mode=all) is read by
    both GETS pages now use `key: link` (id = tender link, which carries the RFx ID). Other pages keep link + text.
 3. DONE 16 Dec (#10): `source_health` entry for `pages` now has a `pages` list, one record per watched page:
    status (OK / PARTIAL = a paged list failed after page 1 / FAILED), items, closed (skipped), kept, note. Live run
-   16 Dec: all 18 OK; Victoria reads 89 rows and none match (read fine, nothing relevant). Merced (318 items),
-   Bellingen (242) and East Pilbara (184) are mostly menu links: give them a `link_pattern`.
+   16 Dec: all 18 OK; Victoria reads 89 rows and none match (read fine, nothing relevant).
+   DONE 16 Dec (#11): Merced and East Pilbara got a `link_pattern`; Bellingen removed (its page lists no tenders,
+   only TenderLink/VendorPanel links). Merced had never been matchable: each bid is a table row (name | open date |
+   list of links) and the watcher took the innermost `<li>`, which holds only "Notice to Bidders". A `<li>` holding
+   only its link inside a `<tr>` now uses the table row (menus, `<li>` in `<li>`, unchanged), and common document
+   labels (Notice to Bidders, Addendum No. 1, Intent to Award, Bid Tabulation, Specifications...) are generic, so
+   leads are titled by the row. Replay of all saved pages: only Merced, East Pilbara and Bellingen changed.
 4. SAM.gov: retry once after a timeout.
 5. Grants.gov: turn it off, or give it better keywords.
 6. After about 3 weeks, review SAM.gov 541430 (graphic design) code-only matches: 5 noise vs 3 plausible to 15 Dec.
@@ -106,5 +111,5 @@ by hand from 2026-12-17 to 2027-01-14, as the official page shows, on Himanshu's
 `change_alert`. Bid Addendum 1 is listed on that page and was not opened.
 
 ## Tests
-`python -m pytest -q` (38 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
+`python -m pytest -q` (39 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
 live pages. The workflow runs the tests before collecting, so a failing test stops the daily run.
