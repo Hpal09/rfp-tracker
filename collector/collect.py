@@ -564,8 +564,9 @@ def src_pages(http: Http, cfg: list, today: dt.date):
                     continue  # the row's closing date has passed (UALR, Tri-C keep old bids listed)
                 title = text if _meaningful(text) else ctx[:200]
                 extra = ctx if ctx and ctx != title else ""
-                # id: link + its own text, as before; a "View" link's row text can change (addenda), so link only
-                key = link + "|" + text if _meaningful(text) else link
+                # id: link + its own text, as before; a "View" link's row text can change (addenda), so link only.
+                # key: link pages (GETS) always use the link: its RFx ID is stable, while titles get edited
+                key = link + "|" + text if _meaningful(text) and pg.get("key") != "link" else link
                 out.append(make("page", key, title=title, buyer=pg.get("name", ""), url=link, closing=closing,
                                 region=pg.get("region", "Not stated"), kind=pg.get("kind", "tender"),
                                 summary=(extra[:300] + " | " if extra else "") + where))

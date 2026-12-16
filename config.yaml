@@ -140,16 +140,20 @@ sources:
   # (Bonfire, BidNet, TenderLink, OpenGov, VendorPanel buyer portals etc.).
   # Each entry: {name: ..., url: ..., region: ...}; optional link_pattern (regex, case-insensitive):
   # only links whose full address matches it are read, so menus and footers are ignored.
+  # Optional key: link makes a lead's id the link alone (default: link + link text), for sites whose
+  # links carry a stable tender id but whose titles get edited ("Update", "Addendum"), e.g. GETS.
   pages:
     # NZ: GETS public "Current tenders" list (no login needed to read it), all pages.
     - name: GETS (NZ) current tenders
       url: "https://www.gets.govt.nz/ExternalIndex.htm?page={page}&orderBy=date"
       max_pages: 25
       region: New Zealand
+      key: link   # RFx ID in the link; a title edit must not make a second lead
     - name: GETS (NZ) future procurement opportunities
       url: "https://www.gets.govt.nz/FutureProcurementOpportunitiesIndex.htm"
       region: New Zealand
       kind: forecast
+      key: link
     # Not watched (refused or login-only): County of Marin (403), APA planning.org RFP list (404, moved), Planetizen (403).
     # US / AU buyers from the test list (claude/rfp-test-list-data.csv): their own public bids pages.
     - {name: University of Arkansas at Little Rock, url: "https://ualr.edu/procurement/bids", region: USA (AR)}

@@ -84,8 +84,9 @@ RSS (https://www.vendorpanel.com.au/PublicTendersRssV2.aspx?mode=all) is read by
    (not yet gone through). Check robots.txt with `collector.Http`, skip login portals, add `link_pattern`, replay the
    saved page through `src_pages` before adding. Then measure how many of the 45 test-list buyers are watched
    (20 on 2 Nov, before Victoria and the #7 pages).
-2. GETS duplicates: the same tender appeared under several ids (Auckland Transport panel under 3) because the
-   2 Nov title fix changed the id key for number-only links. Key GETS rows on the RFx ID.
+2. DONE 16 Dec (#9): GETS duplicates. The Auckland Transport panel's 3 ids came from the code changes of 2 Nov
+   and were cleaned from state that day (3c67e51); none since 3 Nov. To stop a title edit making a second lead,
+   both GETS pages now use `key: link` (id = tender link, which carries the RFx ID). Other pages keep link + text.
 3. Per-page counts in `source_health` (rows read, kept, closed per page), so a page that silently stops matching
    (Victoria: 0 kept in 7 runs) is visible.
 4. SAM.gov: retry once after a timeout.
@@ -103,5 +104,5 @@ by hand from 2026-12-17 to 2027-01-14, as the official page shows, on Himanshu's
 `change_alert`. Bid Addendum 1 is listed on that page and was not opened.
 
 ## Tests
-`python -m pytest -q` (36 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
+`python -m pytest -q` (37 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
 live pages. The workflow runs the tests before collecting, so a failing test stops the daily run.
