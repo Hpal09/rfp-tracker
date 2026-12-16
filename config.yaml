@@ -46,6 +46,8 @@ keywords:
   - environmental graphic design
   - interpretive signage
   - interpretive sign
+  - interpretative signage   # spelling Fairfax uses (Fort Willard, 16 Dec 2026)
+  - interpretative sign
   - wayside exhibit
   - car park signage
   - parking wayfinding
@@ -101,7 +103,7 @@ sources:
     # Review 16 Dec 2026 of 541430 code-only matches 2 Nov-15 Dec: 6 notices. Kept by these words: Arrow Canyon
     # kiosks (BLM, 2 notices, Partner leads in the tracker), Neal Smith NWR exhibits (FWS). Dropped: Presidential
     # Seal Items (Air Force), Visual Communications Services III RFI (NGA), Multimedia Services RFI (Air University).
-    code_words: [kiosk, kiosks, exhibit, exhibits, sign, signs, signage, interpretive, wayfinding, wayside, waysides,
+    code_words: [kiosk, kiosks, exhibit, exhibits, sign, signs, signage, interpretive, interpretative, wayfinding, wayside, waysides,
                  map, maps, panel, panels, display, displays, mural, murals, directory, directories]
 
   # Public bid pages of target buyers (page watching). Each table row / list item with a
@@ -162,8 +164,7 @@ sources:
     # Added 16 Dec 2026: buyers of tracker Pipeline tenders whose own bids pages are public (robots.txt allows).
     # Not watched: Upper Darby Township PA and City of Bishop CA (both 403); The Loop Dallas (BeaconBid),
     # Alameda (OpenGov), Coastal Carolina (Jaggaer), Palm Island and Sunshine Coast (VendorPanel; the Claude
-    # runs read VendorPanel's public RSS) are login portals. Fairfax County Park Authority's page is public, but its
-    # links only say "Advertisement for Bid" and the project name sits in a separate paragraph, so rows can't be matched.
+    # runs read VendorPanel's public RSS) are login portals.
     - {name: Madison County NY, url: "https://www.madisoncounty.ny.gov/bids.aspx", region: USA (NY), link_pattern: 'bids\.aspx\?bidID=\d'}
     - {name: City of Little Canada MN, url: "https://www.littlecanada.gov/bids.aspx", region: USA (MN), link_pattern: 'bids\.aspx\?bidID=\d'}
     - {name: Village of Sleepy Hollow NY, url: "https://sleepyhollowny.gov/bids.aspx", region: USA (NY), link_pattern: 'bids\.aspx\?bidID=\d'}
@@ -178,8 +179,7 @@ sources:
     # Cleveland Heights' RFQ page list addenda and Q&A as their own links: expect an extra lead for one now and then.
     # Not watched (tested 16 Dec 2026): City of Carson CA (connection timed out twice), City of Flagstaff and Parker
     # County Hospital District TX (pages only point to OpenGov), Metrolink (PlanetBids only), Port of Bellingham
-    # (page empty; RFPs over $100K go to Bonfire), Glenview Park District (project name in a separate paragraph
-    # from the link, and old bid results mixed in, as with Fairfax).
+    # (page empty; RFPs over $100K go to Bonfire).
     - {name: City of Lee's Summit MO, url: "https://cityofls.net/procurement-contract-services/solicitation-information", region: USA (MO), link_pattern: '/solicitation-information/artmid/\d+/articleid/\d+'}
     - {name: City of Seabrook TX, url: "https://www.seabrooktx.gov/bids.aspx", region: USA (TX), link_pattern: 'bids\.aspx\?bidID=\d'}
     - {name: City of Cleveland Heights OH, url: "https://www.clevelandheights.gov/881/Request-For-Proposals", region: USA (OH), link_pattern: '/DocumentCenter/View/\d+'}
@@ -190,3 +190,9 @@ sources:
       link_pattern: 'septa\.org/procurement/bids/(?!page/)[a-z0-9-]+/?$'
     - {name: Stockton University, url: "https://oudev.stockton.edu/about-stockton/legal-notices.html", region: USA (NJ), link_pattern: '/procurement-contracting/documents/legal/'}
     - {name: Spokane International Airport, url: "https://www.spokaneairports.com/corporate/business-opportunities/bids/", region: USA (WA), link_pattern: 'spokaneairports\.com/wp-content/uploads/'}
+    # Added 16 Dec 2026 once the watcher could read them: their links only say "Advertisement for Bid" / "View Bid
+    # Information" and the project text sits in the paragraphs above, which a generic link now takes as its text.
+    # Fairfax strikes old due dates through; struck text is ignored. Glenview's page is a results archive with open
+    # bids at the top: archived results carry no closing cue, but each id is remembered, so one comes up once at most.
+    - {name: Fairfax County Park Authority, url: "https://www.fairfaxcounty.gov/procurement/solicitations/parks", region: USA (VA), link_pattern: '/procurement/sites/procurement/files/Assets/(Documents/)?parks/'}
+    - {name: Glenview Park District, url: "https://glenviewparks.org/bid-results/", region: USA (IL), link_pattern: 'glenviewparks\.org/wp-content/uploads/'}

@@ -256,7 +256,7 @@ def _http_reason(e: Exception) -> str:
 # Link text that says nothing about the tender ("View", "Details"...): use the row text instead.
 GENERIC_LINK = re.compile(
     r"^(view|details?|view details|more|more info(rmation)?|read (more|on)|click here|here|download|"
-    r"open|info|link|pdf|documents?|bid documents?|see more|learn more|view bid|view rfp|view solicitation|"
+    r"open|info|link|pdf|documents?|bid documents?|see more|learn more|view bid( information)?|view rfp|view solicitation|advertisement for bids?|bid addend(um|a)|"
     r"notice to bidders|(notice of )?intent to award|addend(um|a)( no\.?)?\s*#?\s*\d*|bid tab(ulation)?|tally board|"
     r"(project |bid |additional bid )?spec(ification)?s|drawings|job walk sign[- ]in sheet|"
     r"notice of (award|rejection)|rejection notice|response workbook|"
@@ -264,6 +264,10 @@ GENERIC_LINK = re.compile(
     r"(preliminary |final )?bid opening results( \(all packages\))?|info(rmational)? meeting)"
     r"[\s.:>»›-]*$", re.I)
 ROW_TAGS = {"tr", "li", "article", "dd"}
+HEADINGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
+# generic labels that are site navigation, not a bid's document: never titled by the paragraphs above them
+NAV_LINK = re.compile(r"^(learn more|read more|read on|see more|more( info(rmation)?)?|click here|here|link|info)\W*$", re.I)
+STRUCK = {"s", "del", "strike"}  # crossed-out text is superseded (Fairfax strikes the old due date)
 BLOCK_TAGS = ROW_TAGS | {"div", "p", "td", "th", "dt", "section", "table", "tbody", "ul", "ol", "dl",
                          "h1", "h2", "h3", "h4", "h5", "h6", "header", "footer", "nav", "main", "body"}
 # HTML lets these close themselves: a new <tr> closes the open row (and its cell), a new <li> the open
@@ -283,7 +287,14 @@ class _Links(__import__("html.parser").parser.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.links, self._href, self._text, self._stack = [], None, [], []
+        # paragraphs and headings since the last block that held a link: the project text that a
+        # generic link ("Advertisement for Bid") printed below it belongs to (Fairfax, Glenview)
+        self._before, self._had_link, self._snap, self._struck = [], False, "", 0
     def handle_starttag(self, tag, attrs):
+        if tag in STRUCK:
+            self._struck += 1
+        if tag in HEADINGS:
+            self._before = []  # a heading starts a new project
         if tag in BLOCK_TAGS:
             closes, scope = IMPLICIT_CLOSE.get(tag, (set(), set()))
             for i in range(len(self._stack) - 1, -1, -1):
@@ -295,15 +306,28 @@ class _Links(__import__("html.parser").parser.HTMLParser):
             self._stack.append((tag, []))
         if tag == "a":
             a = dict(attrs); self._href, self._text = a.get("href"), [a.get("title") or ""]
+            self._snap = " ".join(self._before)
     def handle_data(self, data):
+        if self._struck:
+            return
         for _, buf in self._stack:
             buf.append(data)
         if self._href is not None:
             self._text.append(data)
     def handle_endtag(self, tag):
+        if tag in STRUCK and self._struck:
+            self._struck -= 1
         if tag == "a" and self._href is not None:
-            self.links.append((self._href, norm(" ".join(self._text)), list(self._stack))); self._href = None
+            self.links.append((self._href, norm(" ".join(self._text)), list(self._stack), self._snap))
+            if not self._href.startswith(("mailto:", "tel:", "javascript:", "#")):
+                self._had_link = True  # an email address in a paragraph doesn't end the project text
+            self._href = None
         elif tag in BLOCK_TAGS and any(t == tag for t, _ in self._stack):
+            buf = next(b for t, b in reversed(self._stack) if t == tag)
+            if self._had_link:
+                self._before, self._had_link = [], False
+            elif tag == "p" or tag in HEADINGS:
+                self._before.append(norm(" ".join(buf)))
             while self._stack and self._stack.pop()[0] != tag:
                 pass
 
@@ -315,7 +339,7 @@ class _Links(__import__("html.parser").parser.HTMLParser):
             if id(buf) not in joined:
                 joined[id(buf)] = norm(" ".join(buf))
             return joined[id(buf)]
-        for href, text, stack in self.links:
+        for href, text, stack, before in self.links:
             row_key, ctx = None, ""
             for tag, buf in reversed(stack):  # innermost row first
                 t = txt(buf)
@@ -334,6 +358,13 @@ class _Links(__import__("html.parser").parser.HTMLParser):
                     if len(t) > len(text) and len(t) <= 300:
                         ctx = t
                         break
+                if before.strip() and GENERIC_LINK.match(text) and not NAV_LINK.match(text):
+                    # a generic link outside any row, printed below its project's paragraphs: use them,
+                    # plus the link's own paragraph (Glenview puts the due date there); links of one
+                    # paragraph share one item
+                    own = txt(stack[-1][1]) if stack else ""
+                    ctx = re.sub(r"^[\W_]+", "", norm(before + " " + own))[:600]
+                    row_key = ("before", id(stack[-1][1])) if stack else None
             yield href, text, row_key, ctx
 
 
@@ -345,6 +376,9 @@ _ROW_DATE = re.compile(
     r"|\b(\d{1,2})/(\d{1,2})/(\d{4})\b"                                     # 12/01/2026 (order from region)
     r"|\b(\d{4})-(\d{2})-(\d{2})\b", re.I)                                  # 2026-12-01
 _TIME = r"(\d{1,2}(:\d{2})?\s*[ap]\.?\s?m\b\.?|noon|midnight)"
+# what may sit between a time and its date: "2:00 p.m. prevailing local time, Thursday, December 3, 2026"
+_TIME_GAP = (r"(\s*(prevailing|local|eastern|central|mountain|pacific|standard|daylight|time|[ecmp][sd]?t|aest|aedt|nzdt|nzst)\b\.?)*"
+             r"\W*((mon|tues?|wed(nes)?|thu(rs)?|fri|sat(ur)?|sun)(day)?\W*)?$")
 # Nearest cue word before a date decides: "Opened Fri, 10 March 2023 9:15 am" is not a closing date.
 _CUE = re.compile(r"\b(open(?:ed|s)|posted|published|issued|released|advertised|added|updated"
                   r"|due|clos(?:es|ing|e)|deadline|submi\w*|opening)\W", re.I)
@@ -384,7 +418,8 @@ def _row_closing(text: str, region: str) -> str:
         word = cues[-1].group(1).lower() if cues else ""
         if word in _NOT_CLOSING:
             continue
-        if not (word or re.search(_TIME, after[:15], re.I) or re.search(_TIME + r"\W*$", before, re.I)):
+        near = text[max(0, m.start() - 60):m.start()]
+        if not (word or re.search(_TIME, after[:15], re.I) or re.search(_TIME + _TIME_GAP, near, re.I)):
             continue
         best = max(best, d.isoformat())
     return best
