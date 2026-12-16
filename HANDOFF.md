@@ -111,8 +111,12 @@ Greenway RFQ still caught; Western Springs has no open bids). Live dry run after
    timed-out call counts against `max_calls`; no retry if it would pass the cap. A second timeout after earlier
    pages keeps those notices (note "partial results"); on the first page it fails as before.
 5. DONE 16 Dec (#13): Grants.gov removed after testing better keywords (see Source review).
-6. After about 3 weeks, review SAM.gov 541430 (graphic design) code-only matches: 5 noise vs 3 plausible to 15 Dec.
-   Optional: `max_calls: 6` (the busiest 3-day window had 4,672 notices; 5 calls read 5,000).
+6. DONE 16 Dec (#14): SAM.gov 541430 reviewed. 2 Nov-15 Dec it kept 6 notices by code alone: 3 useful (Arrow Canyon
+   kiosks x2, BLM, Partner leads in the tracker; Neal Smith NWR exhibits, FWS), 3 noise (Presidential Seal Items,
+   NGA Visual Communications Services III RFI, Air University Multimedia Services RFI). None of the 3 useful ones
+   matched a keyword, so the code stays; a code-only match now also needs a design-object word in the title
+   (`code_words` in config: kiosk, exhibit, sign, signage, interpretive, wayfinding, map, panel, display...). On this
+   data: all 3 useful kept, all 3 noise dropped. Re-check after a few weeks: did a useful 541430 notice get dropped?
 7. DONE 16 Dec (#13): README sources table up to date.
 8. Low: Australian state portals (QTenders, Tenders WA, SA Tenders, ACT, NT, Tas) for official RSS or public lists;
    biglocalnews `civic-scraper` for council agendas (overlaps Civic IQ signals); Fairfax County Parks needs the
