@@ -212,3 +212,15 @@ sources:
     # City of Elgin (IonWave).
     - {name: Town of Orleans MA, url: "https://www.orleansma.gov/bids.aspx", region: USA (MA), link_pattern: 'bids\.aspx\?bidID=\d'}
     - {name: Bellingen Shire Council (Have Your Say), url: "https://www.bellingen.nsw.gov.au/Have-Your-Say", region: Australia (NSW), link_pattern: '/Have-Your-Say/(?!Closed-Consultations)[A-Za-z0-9-]+$'}
+    # State municipal league RFP boards (added 17 Dec 2026). Small towns post RFQs here instead of on a portal:
+    # Cushing OK's citywide wayfinding RFQ (Nov 2026) was only on the Oklahoma board, and Afton MN's map RFP only on
+    # Minnesota's. Most items are jobs or unrelated services; the keywords filter them.
+    # Not usable (tested 17 Dec 2026): Kansas, Maine, South Dakota, Idaho, Kentucky (403), Iowa (list built by
+    # script), Michigan (RFPs shared only with Business Alliance members), Pennsylvania (no public RFP list);
+    # Texas, Wisconsin, Colorado, Massachusetts, New Jersey, Missouri, Arkansas, Nebraska, Montana, Virginia, Georgia,
+    # Washington, Arizona, Utah: no public RFP board found.
+    - {name: Oklahoma Municipal League classifieds, url: "https://www.oml.org/classifieds-1", region: USA (OK), link_pattern: '/classifieds-1/20\d\d/\d+/\d+/'}
+    - {name: League of Minnesota Cities RFPs, url: "https://www.lmc.org/marketplace/requests-for-proposals/", region: USA (MN), link_pattern: '^(?!https?://(www\.)?lmc\.org)https?://'}
+    - {name: League of Oregon Cities RFPs, url: "https://www.orcities.org/programs-services/services/rfps", region: USA (OR), link_pattern: '/download_file/view/'}
+    - {name: NC League of Municipalities RFQs and RFPs, url: "https://nclm.org/rfqs/", region: USA (NC), link_pattern: '/media/.+\.pdf'}
+    - {name: Vermont League of Cities and Towns RFPs, url: "https://www.vlct.org/vtc/jobs/?jg_cat=request-for-proposal", region: USA (VT), link_pattern: '/classified/'}
