@@ -77,6 +77,8 @@ exclude:
 publish_days: 21
 
 sources:
+  # Only sources that passed a live test on 16 Dec 2026 are here. Removed after testing (evidence in
+  # HANDOFF.md, "Source review"): grants_gov, legistar, nsw_etendering, austender, opengov, rss.
   # US federal. Needs a free SAM.gov API key stored as the GitHub secret SAM_API_KEY
   # (SAM.gov > Account Details > API Key). Skipped, and reported, until the key exists.
   sam_gov:
@@ -95,43 +97,6 @@ sources:
     # 16 notices by code alone and none fitted. Wayfinding notices under them still match by keyword.
     naics: ["541430"]             # graphic design
     psc: []
-
-  # US grants: early warning (grant winners usually tender soon after). Keyless.
-  grants_gov:
-    enabled: true
-    keywords: [wayfinding, signage, interpretive, virtual tour, interactive map]
-
-  # NSW eTendering public API (keyless, rate-limited per IP).
-  # Docs: github.com/NSW-eTendering/NSW-eTendering-API. We ask for open (published)
-  # RFTs only and follow links.next through every page; planned procurements are
-  # added as early-warning "forecast" leads.
-  # OFF since 2 Nov 2026: tenders.nsw.gov.au now forwards to buy.nsw.gov.au, which
-  # refuses the API (403). NSW open tenders must be on buy.nsw from 2026; its API is for
-  # agencies only, so NSW reaches us through buy.nsw's nightly supplier email instead.
-  nsw_etendering:
-    enabled: false
-    results_per_page: 100
-    max_pages: 40
-    planned: true
-
-  # US council agendas (Legistar public web API): early warning, months before an RFP.
-  # Add a council's Legistar client name (the part before .legistar.com).
-  # RETIRED 9 Dec 2026: every council has answered HTTP 403 to our runner (all clients, every
-  # run in Dec 2026). We don't get around blocks. Council-meeting early signals now come from
-  # Civic IQ's pre-RFP signal search in the weekly Claude run. Set enabled: true to try again.
-  legistar:
-    enabled: false
-    days_back: 14
-    terms: [wayfinding, campus map, virtual tour, signage master plan, interactive map]
-    # Client names are the webapi.legistar.com ones (not always the <name>.legistar.com site).
-    # Sacramento's is "sacramento". Chicago is not on the Legistar API (HTTP 500 "not set up" for
-    # every name tried, Nov 2026), so it is left out.
-    clients: [seattle, denver, phoenix, sanantonio, austintexas, fortworthgov, boston, sfgov, oakland, longbeach, sanjose, sacramento, pittsburgh, milwaukee, columbus, nashville, kansascity, minneapolismn, stpaul]
-
-  # RSS feeds: bid-page feeds of target buyers (e.g. CivicPlus "Bids" RSS),
-  # Google Alerts RSS (when switched from email), Talkwalker Alerts.
-  # Each entry: {name: ..., url: ...}. robots.txt is checked before every fetch.
-  rss: []
 
   # Public bid pages of target buyers (page watching). Each table row / list item with a
   # link (or a lone link) whose text matches our keywords becomes a lead, once (state/seen.json
@@ -154,14 +119,14 @@ sources:
       region: New Zealand
       kind: forecast
       key: link
-    # Not watched (refused or login-only): County of Marin (403), APA planning.org RFP list (404, moved), Planetizen (403).
+    # Not watched (re-tested 16 Dec 2026): County of Marin (403), APA planning.org RFP list (404), Planetizen (403),
+    # Eastern Kentucky University (page lists no solicitations, only a link to its Jaggaer portal).
     # US / AU buyers from the test list (claude/rfp-test-list-data.csv): their own public bids pages.
     - {name: University of Arkansas at Little Rock, url: "https://ualr.edu/procurement/bids", region: USA (AR)}
     - {name: Cuyahoga Community College (Tri-C), url: "https://www.tri-c.edu/administrative-departments/procurement/current-opportunitiesawards.html", region: USA (OH)}
     - {name: Merced Community College District, url: "https://www.mccd.edu/about-merced-college/divisions/admin-services/purchasing/bids/", region: USA (CA), link_pattern: 'mccd\.edu/wp-content/uploads/'}
-    - {name: Eastern Kentucky University, url: "https://purchasing.eku.edu/solicitations", region: USA (KY)}
-    - {name: Washington County MN, url: "https://washingtoncountymn.gov/bids.aspx", region: USA (MN)}
-    - {name: Village of Western Springs, url: "https://www.wsprings.com/bids.aspx", region: USA (IL)}
+    - {name: Washington County MN, url: "https://washingtoncountymn.gov/bids.aspx", region: USA (MN), link_pattern: 'bids\.aspx\?bidID=\d'}
+    - {name: Village of Western Springs, url: "https://www.wsprings.com/bids.aspx", region: USA (IL), link_pattern: 'bids\.aspx\?bidID=\d'}
     # Victoria (added 9 Dec 2026): Buying for Victoria's public "Current Tenders" list, all pages.
     # Replaces the Claude runs' "New This Week" page, which showed "No Records" 8 runs in a row.
     # Only the list is read; tender detail pages are robots-disallowed and are not fetched.
@@ -185,15 +150,3 @@ sources:
     - {name: Cowlitz Indian Tribe, url: "https://www.cowlitz.org/request-proposals-rfp", region: USA (WA), link_pattern: '/rfp-'}
     - {name: Ocean County College, url: "https://www.ocean.edu/public-notices/", region: USA (NJ), link_pattern: 'notice-?to-?bidders'}
 
-  # AusTender (Australian Government) official RSS of current Approaches to Market.
-  # The feed address is looked up each run from its data.gov.au record.
-  # OFF since 2 Nov 2026: tenders.gov.au refuses the feed to our runner (HTTP 403).
-  # We don't get around blocks; AusTender reaches us through its own email alerts.
-  austender:
-    enabled: false
-    dataset: efe713db-f91e-4708-9edb-e3d3e321cfee
-
-  # OpenGov public listings (approach from cliwant/mcp-sam-gov). OFF until
-  # OpenGov's terms have been checked (see the plan).
-  opengov:
-    enabled: false

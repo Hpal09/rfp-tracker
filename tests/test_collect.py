@@ -49,26 +49,22 @@ class FakeHttp:
 def test_sources_and_merge(monkeypatch, tmp_path):
     monkeypatch.setenv("SAM_API_KEY", "x")
     fx = json.loads((ROOT / "tests" / "fixtures" / "samples.json").read_text())
-    rss = (ROOT / "tests" / "fixtures" / "bids.rss").read_bytes()
+    page = """<table><tr><td>RFP 27-04 Campus Virtual Tour Platform</td><td><a href="/bids/27-04">View</a></td></tr>
+      <tr><td>RFP 27-05 Pump unit replacement</td><td><a href="/bids/27-05">View</a></td></tr></table>"""
+    page_resp = FakeResp(); page_resp.text = page
     http = FakeHttp({
         "https://api.sam.gov/opportunities/v2/search": FakeResp(fx["sam"]),
-        "https://api.grants.gov/v1/api/search2": FakeResp(fx["grants"]),
-        c.NSW_BASE: FakeResp(fx["nsw"]),
-        "https://webapi.legistar.com/v1/seattle/matters": FakeResp(fx["legistar"]),
-        "https://example.gov/bids/rss": FakeResp(content=rss),
+        "https://bids.example.gov/bids": page_resp,
     })
     cfg = json.loads(json.dumps(CFG))
-    cfg["sources"]["legistar"]["clients"] = ["seattle"]
-    cfg["sources"]["legistar"]["enabled"] = True  # retired in config.yaml; keep its code path tested
-    cfg["sources"]["pages"] = []
-    cfg["sources"]["austender"] = {"enabled": False}
-    cfg["sources"]["rss"] = [{"name": "Example City bids", "url": "https://example.gov/bids/rss", "region": "USA (TX)", "kind": "tender"}]
+    cfg["sources"]["pages"] = [{"name": "Example City", "url": "https://bids.example.gov/bids", "region": "USA (TX)"}]
     found, health = c.run(cfg, TODAY, http=http)
     titles = {f["title"] for f in found}
     assert "Interactive Wayfinding Maps" in titles
     assert "Pump unit" not in titles
     assert any("virtual tour" in t.lower() for t in titles)
-    assert any(h["source"] == "opengov" and h["status"] == "OFF" for h in health) or "opengov" not in c.SOURCES
+    assert set(c.SOURCES) == {"sam_gov", "pages"}                      # the rest removed 16 Dec 2026 after live tests
+    assert [h["source"] for h in health] == ["sam_gov", "pages"]
     assert all(h["status"] in ("OK", "OFF") for h in health), health
     seen = {}
     pub = c.merge(found, seen, TODAY, 21)
@@ -126,32 +122,6 @@ def http_error(code):
     return requests.HTTPError(f"{code} for url https://api.sam.gov/...?api_key=SECRET", response=r)
 
 
-def test_nsw_open_only_follows_next_and_skips_closed():
-    page2 = "http://tenders.nsw.gov.au/?event=public.api.tender.search&startRow=100"
-    def fn(url, params):
-        if params.get("event") == "public.api.planning.search":
-            return {"releases": [{"planning": {"PlannedProcurementUUID": "pp1", "title": "Campus wayfinding upgrade (planned)"}}]}
-        if params.get("event") == "public.api.tender.search":
-            assert params["rfttype"] == "published"
-            return {"releases": [{"tender": {"RFTUUID": "u1", "id": "A1", "title": "Wayfinding signage design",
-                                             "tenderPeriod": {"endDate": "2026-12-01T14:00:00+11:00"}}}],
-                    "links": {"next": page2}}
-        assert url == page2.replace("http://", "https://")
-        return {"releases": [
-            {"parties": [{"name": "Sydney Olympic Park Authority", "roles": ["buyer"]}],
-             "tender": {"RFTUUID": "u2", "id": "A2", "title": "Interactive map platform",
-                        "tenderPeriod": {"endDate": "2026-11-20"}}},
-            {"tender": {"RFTUUID": "u3", "id": "A3", "title": "Old wayfinding job",
-                        "tenderPeriod": {"endDate": "2026-10-01"}}}], "links": {}}
-    items, note = c.src_nsw(FnHttp(fn), CFG["sources"]["nsw_etendering"], TODAY)
-    by = {i["title"]: i for i in items}
-    assert "Old wayfinding job" not in by                       # closed: skipped
-    assert by["Wayfinding signage design"]["url"].endswith("public.rft.show&RFTUUID=u1")
-    assert by["Interactive map platform"]["buyer"] == "Sydney Olympic Park Authority"
-    assert by["Campus wayfinding upgrade (planned)"]["kind"] == "forecast"
-    assert "tender: 2" in note and "planning: 1" in note
-
-
 def test_sam_pages_codes_and_partial_on_limit(monkeypatch):
     monkeypatch.setenv("SAM_API_KEY", "SECRET")
     def row(i, title, typ="Solicitation", naics="", psc=""):
@@ -188,46 +158,6 @@ def test_sam_error_never_leaks_key(monkeypatch):
     _, health = c.run({**CFG, "sources": {"sam_gov": CFG["sources"]["sam_gov"]}}, TODAY,
                       http=FnHttp(lambda u, p: http_error(403)), fetchers={"sam_gov": c.src_sam})
     assert health[0]["status"] == "FAILED" and "SECRET" not in health[0]["note"]
-
-
-def test_legistar_reports_failed_councils():
-    def fn(url, params):
-        if "/badcity/" in url:
-            return http_error(401)
-        return [{"MatterId": 7, "MatterGuid": "G-7", "MatterTitle": "Downtown wayfinding plan", "MatterIntroDate": "2026-10-30T00:00:00"}]
-    cfg = {**CFG["sources"]["legistar"], "clients": ["seattle", "badcity"], "terms": ["wayfinding"]}
-    items, note = c.src_legistar(FnHttp(fn), cfg, TODAY)
-    assert items[0]["url"] == "https://seattle.legistar.com/LegislationDetail.aspx?ID=7&GUID=G-7"
-    assert "1 councils OK" in note and "badcity (HTTP 401)" in note
-    with pytest.raises(RuntimeError):
-        c.src_legistar(FnHttp(lambda u, p: http_error(500)), cfg, TODAY)
-
-
-def test_legistar_real_matters_become_leads():
-    # Two real matters the live API returned for substringof('wayfinding',MatterTitle), Nov 2026.
-    rows = {
-        "austintexas": [{"MatterId": 26498, "MatterGuid": "AEBD68A1-6A21-42A6-B0BD-0E054A7CAF44", "MatterFile": "25-1873",
-                         "MatterStatusName": "Agenda Ready", "MatterIntroDate": "2025-08-26T00:00:00",
-                         "MatterTitle": "Briefing update on the Digital Kiosk program intended to provide digital, interactive wayfinding devices on City public rights-of-way. [Anthony Segura, Interim Director - Economic Development Department]."}],
-        "denver": [{"MatterId": 22255, "MatterGuid": "A5F06D7C-C51F-4F6D-97DE-D4EA37F6EBBB", "MatterFile": "22-1188",
-                    "MatterStatusName": "Adopted", "MatterIntroDate": "2022-09-20T00:00:00",
-                    "MatterTitle": "A resolution approving a proposed On-Call Contract between the City and County of Denver and Selbert Perkins Design, Inc, concerning wayfinding design services at Denver International Airport.\r\nApproves an on-call contract with Selbert Perkins Design, Inc for $750,000 and 3 years to provide wayfinding design services for Denver International Airport in Council District 11 (202263638)."}],
-    }
-    def fn(url, params):
-        client = url.split("/v1/")[1].split("/")[0]
-        return rows[client] if "'wayfinding'" in params["$filter"] else []
-    cfg = {**CFG, "sources": {"legistar": {**CFG["sources"]["legistar"], "clients": ["austintexas", "denver"], "enabled": True}}}
-    found, health = c.run(cfg, TODAY, http=FnHttp(fn), fetchers={"legistar": c.src_legistar})
-    assert health[0]["status"] == "OK" and health[0]["kept"] == 2
-    urls = {it["url"] for it in found}
-    assert "https://austintexas.legistar.com/LegislationDetail.aspx?ID=26498&GUID=AEBD68A1-6A21-42A6-B0BD-0E054A7CAF44" in urls
-    assert all("wayfinding" in it["matched"] for it in found)
-
-
-def test_legistar_client_names():
-    clients = CFG["sources"]["legistar"]["clients"]
-    assert "sacramento" in clients
-    assert "cityofsacramento" not in clients and "chicago" not in clients   # both HTTP 500 on the API
 
 
 def test_sam_long_lookback_split_into_years(monkeypatch):
@@ -275,40 +205,6 @@ def test_paged_list_stops_when_nothing_new():
     items, note, _ = c.src_pages(H(), cfg, TODAY)
     assert calls == [1, 2, 3]                       # page 3 added nothing new: stop
     assert items[0]["url"] == "https://www.gets.govt.nz/A/ExternalTenderDetails.htm?id=1"
-
-
-def test_austender_finds_feed_via_data_gov_au_and_reads_it():
-    feed = b"""<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>
-      <item><title>ATM 2026-114 Wayfinding Signage Strategy</title><link>https://www.tenders.gov.au/Atm/Show/abc</link>
-      <dc:creator>Department of Defence</dc:creator><pubDate>Mon, 02 Nov 2026 07:00:00 +1100</pubDate></item>
-      <item><title>Catering services</title><link>https://www.tenders.gov.au/Atm/Show/def</link></item></channel></rss>"""
-    class H:
-        def get(self, url, params=None, check_robots=False, **kw):
-            if "package_show" in url:
-                return FakeResp({"result": {"resources": [{"format": "RSS", "url": "https://www.tenders.gov.au/public_data/rss/rss.xml"}]}})
-            assert url == "https://www.tenders.gov.au/public_data/rss/rss.xml" and check_robots
-            return FakeResp(content=feed)
-    found, health = c.run({**CFG, "sources": {"austender": {**CFG["sources"]["austender"], "enabled": True}}}, TODAY,
-                          http=H(), fetchers={"austender": c.src_austender})
-    assert health[0]["status"] == "OK", health
-    assert [f["title"] for f in found] == ["ATM 2026-114 Wayfinding Signage Strategy"]
-    assert found[0]["buyer"] == "Department of Defence" and found[0]["source"] == "austender"
-
-
-def test_rss_one_bad_feed_and_google_alerts_links():
-    good = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>City issues RFP for &lt;b&gt;wayfinding&lt;/b&gt; plan</title>
-      <link href="https://www.google.com/url?rct=j&amp;url=https://city.example.gov/bids/42&amp;ct=ga"/>
-      <updated>2026-11-02T01:00:00Z</updated></entry></feed>"""
-    class H:
-        def get(self, url, check_robots=False, **kw):
-            if "bad" in url:
-                raise PermissionError("robots")
-            return FakeResp(content=good)
-    items, note = c.src_rss(H(), [{"name": "GA wayfinding", "url": "https://www.google.com/alerts/feeds/1/2"},
-                                  {"name": "Bad", "url": "https://bad.example/rss"}], TODAY)
-    assert items[0]["url"] == "https://city.example.gov/bids/42"
-    assert items[0]["title"] == "City issues RFP for wayfinding plan"
-    assert "1 feeds OK" in note and "Bad" in note
 
 
 def _page_items(html, name="Buyer"):
