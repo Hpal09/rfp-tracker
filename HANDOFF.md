@@ -1,71 +1,107 @@
-# Handoff: Engage RFP collector (state at 2 Nov 2026, 3 pm Sydney)
+# Handoff: Engage RFP collector (state at 16 Dec 2026)
 
 For the next Claude / Claude Code session. Read this, `README.md` and `config.yaml` first.
+(README is partly stale: it still lists Legistar as live and leaves out the page watcher. Trust this file and config.yaml.)
 
 ## What this repo is
 A daily lead collector for Engage by Disrupt (Engage Map + wayfinding/signage design, 360 tours, AR/VR,
-illustrated maps, venue websites; markets USA, Australia, NZ). GitHub Actions runs it at 19:15 UTC
-(6:15 am Sydney). It publishes `docs/leads.json` to https://hpal09.github.io/rfp-tracker/leads.json.
+illustrated maps, venue websites; markets USA, Australia, NZ). GitHub Actions runs it once a day, cron 19:15 UTC
+(6:15 am Sydney), but GitHub starts it 2 to 25 hours late (median about 6 h). It publishes `docs/leads.json` to
+https://hpal09.github.io/rfp-tracker/leads.json.
 
-- It is NOT a tracker. The only tracker is the Claude artifact https://claude.ai/artifact/4DZuEfmBejjTNLyimLxYv7.
-- Claude's scheduled runs (skill `engage-rfp-finder` v7.1) read leads.json: Part A1 (7:25 am, step A1-0)
-  and Weekly (Thu 9:10 am). Collector items are LEADS ONLY: nothing reaches Pipeline until Claude opens
-  the official listing (skill rule 1).
+- It is NOT a tracker. The only tracker is the Claude artifact https://claude.ai/artifact/4DZuEfmBejjTNLyimLxYv7
+  (rows live in its database: collections `pipeline`, `skipped`, `decisions`, `triage`, `portals`, `run_log`,
+  `link_submissions`). People outside the organization can open it.
+- Claude's scheduled runs (skill `engage-rfp-finder`) read leads.json: Part A1 (7:25 am, step A1-0) and Weekly
+  (Thu 9:10 am). Collector items are LEADS ONLY: nothing reaches Pipeline until Claude opens the official listing.
 
 ## House rules (non-negotiable)
 Official APIs, official feeds and public pages only. robots.txt checked for every page/feed that isn't an API
 (`Http.get(check_robots=True)`). Max 1 request/second/host, honest user agent. Never log in, never get around a
-block (403/Cloudflare = turn the source off and note why). No scraping Bonfire, BidNet, TenderLink, OpenGov or
-other login portals. Never contact buyers. Never print or log the SAM.gov API key.
+block (403/Cloudflare = turn the source off and note why). No scraping Bonfire, BidNet, TenderLink, OpenGov,
+BeaconBid, Jaggaer, VendorPanel buyer portals or other login portals. Never contact buyers. Never print or log the
+SAM.gov API key. Manual workflow runs skip SAM.gov unless asked, so testing can't use up the ~10 calls a day.
 
-## Sources (live results 2 Nov 2026)
+## Changes in December 2026 (all merged to main)
+| PR | Date | Change |
+|---|---|---|
+| #1 | 9 Dec | Legistar retired (every council answered 403); a second daily cron added |
+| #2 | 9 Dec | Buying for Victoria public "Current tenders" list watched (all pages) |
+| #3 | 9 Dec | SAM.gov capped at 4 calls a run while there were two runs a day |
+| #4 | 10 Dec | Back to one scheduled run (the 06:37 UTC cron never fired); manual runs skip SAM.gov unless `include_sam`, `sam_days_back` or `sam_title` is set; `max_calls: 5` |
+| #5 | 16 Dec | SAM.gov no longer keeps NAICS 541370 or PSC T099 notices on the code alone (16 kept 2 Nov to 15 Dec, none fitted). 541430 still kept by code |
+| #6 | 16 Dec | Page watcher reads each row's closing date and skips rows already closed (see below) |
+| #7 | 16 Dec | 7 more buyer bids pages; new per-page `link_pattern` option |
+
+### Page watcher closing dates (#6)
+`_row_closing(text, region)` in `collector/collect.py`. A date in a row counts as the closing date only with a
+closing cue next to it: a time of day (`@ 4:00 p.m.`, `5:00 PM 6 Nov 2026`, `noon`) or a word like due / closes /
+deadline / opening. Dates after opened / posted / issued and similar never count (Victoria registers show only
+`Opened ... 2023`). Latest closing-like date wins. Numeric dates follow the page's `region`: `USA...` month first,
+`Australia...`/`New Zealand...` day first, anything else only unambiguous dates. Closed rows are skipped and counted
+in the source note (`N closed rows skipped`); open rows carry `closing`, so `merge()` drops them once it passes.
+Replayed on live pages 16 Dec: UALR 13 and Tri-C 82 closed rows skipped; Victoria (19) and East Pilbara (3) open
+rows got real dates; no row with a future date was skipped.
+
+### link_pattern (#7)
+Optional regex per page entry; only links whose full address matches are read. Stops menus and footers becoming
+leads (Madison County's menu item "County Campus Map" matched a keyword). The pages added before #7 don't use it.
+
+## Sources (16 Dec 2026)
 | Source | Status | Notes |
 |---|---|---|
-| sam_gov | OK | All new federal notices, pages of 1000, filtered here. Personal key ~10 calls/day, `max_calls: 8`. ~850 notices / 3 days = 1 call. API does not return archived notices, so old tenders can't be replayed. NAICS 541430/541370 + PSC T099 kept without a keyword (541370 brings survey noise; consider dropping). |
-| grants_gov | OK, weak | 214 grants, 0 matched. Low value. |
-| legistar | OK | 17-18 of 20 councils; chicago and cityofsacramento HTTP 500 (wrong client names?), stpaul flaky. 0 matches in 14 days: filter not yet proven on a real hit. |
-| pages | OK | GETS NZ public "Current tenders" list, all pages (~400 tenders), plus GETS future opportunities (forecast). Ready for target-buyer bid pages. |
-| rss | OK, empty | Waiting for Google Alerts RSS URLs and buyer bid RSS feeds. Handles Atom + Google redirect links, per-feed failures. |
-| nsw_etendering | OFF | tenders.nsw.gov.au now forwards to buy.nsw.gov.au, 403. NSW open tenders must be on buy.nsw from 2026 (Procurement Board Direction PBD-2025-04); its API is agency-only. Covered by buy.nsw supplier emails once Mark registers. |
-| austender | OFF | Feed (found via data.gov.au CKAN) returns 403 to the runner. Covered by AusTender email alerts. |
-| opengov | OFF | Until OpenGov's terms are checked. |
+| sam_gov | OK | All new federal notices, pages of 1000, filtered here; 3-day look-back; `max_calls: 5` of ~10/day. 1 to 5 calls a run. Timed out 3 times in 42 runs (15 Nov, 5 Dec, 14 Dec); the overlap covers a missed day. API doesn't return archived notices |
+| pages | OK | 18 pages (see config): GETS NZ current + future, 7 test-list buyers, Western Springs, Victoria, East Pilbara, Bellingen, and from #7 Madison County NY, Little Canada MN, Sleepy Hollow NY, Medina NY, Atlanta Regional Commission, Cowlitz Tribe, Ocean County College. The best source by far |
+| grants_gov | OK, useless | 0 kept of 8,905 grants over 42 runs |
+| rss | OK, empty | No feeds configured. Google Alerts must NOT be read here (google.com robots.txt `Disallow: /alerts/`); the A2 Claude task reads the alert emails |
+| legistar | OFF | Retired 9 Dec (403 on every council). Code kept and tested |
+| nsw_etendering | OFF | tenders.nsw.gov.au forwards to buy.nsw (403); buy.nsw API is agency-only |
+| austender | OFF | Feed 403 to the runner; covered by AusTender email alerts |
+| opengov | OFF | Terms not checked |
 
-Civic IQ (MCP connector, FREE plan: search free, 100 credits/month, 10 per detail) is used by the A2 scheduled
-task, not by this repo. First search found UA Little Rock virtual tour + interactive map (FB-26-016), Riverside
-University Health System indoor wayfinding app (MCARC-371), Fairfax County Fort Willard AR signage, Western Springs IL
-wayfinding RFQ.
+Not watched, with reasons (also in config.yaml comments): Marin (403), APA list (404), Planetizen (403),
+Upper Darby PA and City of Bishop CA (403), Fairfax County Park Authority (public, but links say only
+"Advertisement for Bid" and the project name sits in a separate paragraph), and login portals. VendorPanel's public
+RSS (https://www.vendorpanel.com.au/PublicTendersRssV2.aspx?mode=all) is read by the Claude A1 run, not here.
 
-## Workflow inputs
-Run workflow has two optional inputs for one-off SAM checks: `sam_days_back` (up to 1095, one call per year) and
-`sam_title`. Each uses SAM calls from the daily ~10.
+## Performance 2 Nov to 15 Dec (review run on 16 Dec)
+- Reliability: 43 of 44 expected scheduled runs fired; 1 failed at the push step (GitHub 500, 6 Nov); 0 test failures.
+- Yield: about 35 distinct leads; about 11 plausible; only 3 open, new and useful: Grow Manukau Health Park
+  electronic wayfinding (GETS; Engage bid on it), Western Springs wayfinding RFQ (page), Washington County MN
+  Central Greenway trail wayfinding RFQ (page, 15 Dec).
+- Noise: 21 records, almost all SAM.gov code-only matches (fixed by #5) and closed page rows (fixed by #6).
+
+## Check on the next few daily runs
+1. `sam_gov` kept count drops; no surveying, nautical chart or journal notices in leads.json (#5).
+2. The `pages` note shows `closed rows skipped`; UALR FB-26-016 and Tri-C C20251144 are gone (#6).
+3. The new pages appear in the `pages` note as OK. Expected one-off: about 4 old leads already in Pipeline get
+   published once (Medina wayfinding RFP, its Work Plan and Q&A, due 3 Dec; Ocean County College Wayfinding
+   Signage Refacing, due 15 Oct). Their rows carry no date, so they can't be skipped. Nothing to fix.
 
 ## Open items, in priority order
-1. DONE 2 Nov (first pass): 7 test-list buyers' own bids pages are watched (UALR, Tri-C, Merced CCD, EKU,
-   Washington County MN, East Pilbara, Bellingen) plus Western Springs and Planetizen RFPs. The first live run caught
-   the Western Springs wayfinding RFQ. Collector coverage of the 45 test-list rows: 10 federal (SAM.gov) + 3 NZ (GETS)
-   + 7 buyer pages = 20 of 45. The rest sit on login portals (OpenGov, Bonfire, BidNet, IonWave, PlanetBids, Public
-   Purchase, Jaggaer, state portals): email alerts and Civic IQ cover those. Next idea: take more buyers from the project file `claude/rfp-test-list-data.csv` (45 past tenders,
-   not in this repo; ask Mark) and add each buyer's public bids page to `sources.pages` (or its bids RSS, e.g.
-   CivicPlus `/RSS.aspx`, to `sources.rss`). Check robots.txt; skip login portals. Then measure: how many of the
-   45 buyers are now watched.
-2. CLOSED 2 Nov: Google Alerts stay on email; the A2 scheduled Claude task reads them. google.com/robots.txt has
-   `Disallow: /alerts/` (feeds included; checked with the collector's own robots check), so this repo must not read
-   Alerts RSS. Do not ask Mark to switch delivery. The account now has 86 alerts, not 15.
-3. DONE 3 Nov: page watcher now reads the table row / list item around each link. A row whose link only says
-   "View" / "Details" / "Download" becomes a lead titled by the row text; each row gives ONE lead (its first
-   meaningful link), and row text (closing date, addenda, buyer) goes into the summary and is keyword-matched.
-   Lead ids are unchanged for links with real text (link|text); generic-link rows are keyed on the link only.
-   Not yet checked against the live bid pages (that session's sandbox could not reach them): after the next
-   daily run, compare `kept` for `pages` in source_health with before, and look for noisy row leads.
-4. DONE 2 Nov: Sacramento's API client is `sacramento` (fixed); Chicago is not on the Legistar API under any name
-   (dropped). Live run: 19 of 19 councils OK. Filter proven on real matters: `wayfinding` since 2021 returns Denver
-   22-1188 (Selbert Perkins, DIA wayfinding on-call), Austin 25-1873 (interactive wayfinding kiosks), San Jose
-   CC 23-119; match is case-insensitive. Regression test uses those real rows. 0 hits in a 14-day window is normal.
-5. Australian state portals (QTenders QLD, Tenders WA, SA Tenders, ACT, NT, Tas): check for official RSS or
-   public list pages; most are JavaScript or login, so likely email alerts only.
-6. Optional: biglocalnews `civic-scraper` (CivicPlus/Granicus/etc. agendas, MIT) for pre-RFP council signals;
-   overlaps with Legistar and Civic IQ signals.
+1. More buyer bids pages. Sources: the project file `claude/rfp-test-list-data.csv` (45 past tenders, not in this
+   repo and not on Himanshu's machine; ask Mark), or the `buyer_site` of tracker leads in the `skipped` collection
+   (not yet gone through). Check robots.txt with `collector.Http`, skip login portals, add `link_pattern`, replay the
+   saved page through `src_pages` before adding. Then measure how many of the 45 test-list buyers are watched
+   (20 on 2 Nov, before Victoria and the #7 pages).
+2. GETS duplicates: the same tender appeared under several ids (Auckland Transport panel under 3) because the
+   2 Nov title fix changed the id key for number-only links. Key GETS rows on the RFx ID.
+3. Per-page counts in `source_health` (rows read, kept, closed per page), so a page that silently stops matching
+   (Victoria: 0 kept in 7 runs) is visible.
+4. SAM.gov: retry once after a timeout.
+5. Grants.gov: turn it off, or give it better keywords.
+6. After about 3 weeks, review SAM.gov 541430 (graphic design) code-only matches: 5 noise vs 3 plausible to 15 Dec.
+   Optional: `max_calls: 6` (the busiest 3-day window had 4,672 notices; 5 calls read 5,000).
+7. README: bring the sources table up to date (page watcher, Legistar retired, max_calls 5, include_sam).
+8. Low: Australian state portals (QTenders, Tenders WA, SA Tenders, ACT, NT, Tas) for official RSS or public lists;
+   biglocalnews `civic-scraper` for council agendas (overlaps Civic IQ signals); Fairfax County Parks needs the
+   watcher to tie a paragraph to the links after it.
+
+## Tracker note
+16 Dec: Fort Willard (Fairfax County Park Authority, pipeline row `url-f7b40f4c2b76093c76cbf0c3`) deadline changed
+by hand from 2026-12-17 to 2027-01-14, as the official page shows, on Himanshu's instruction; recorded in
+`change_alert`. Bid Addendum 1 is listed on that page and was not opened.
 
 ## Tests
-`python -m pytest -q` (20 tests, fixtures in `tests/`). Add a test with every fix. The workflow runs the tests
-before collecting, so a failing test stops the daily run.
+`python -m pytest -q` (36 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
+live pages. The workflow runs the tests before collecting, so a failing test stops the daily run.
