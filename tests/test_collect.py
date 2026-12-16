@@ -132,7 +132,8 @@ def test_sam_pages_codes_and_partial_on_limit(monkeypatch):
             return {"totalRecords": 3000, "opportunitiesData": [
                 row(1, "Interactive Wayfinding Maps", naics="541370", psc="T099"),
                 row(2, "Wayfinding maps award", typ="Award Notice"),
-                row(3, "Brochure layout services", naics="541430"),
+                row(3, "ARROW CANYON KIOSK SIGNS DESIGN AND PURCHASE", naics="541430"),
+                row(8, "JB Andrews Presidential Seal Items", naics="541430"),
                 row(4, "Topographic survey of base", naics="541370"),
                 row(5, "Pump unit"),
                 row(6, "Journal of Defense Analytics BPA", psc="T099"),
@@ -144,7 +145,8 @@ def test_sam_pages_codes_and_partial_on_limit(monkeypatch):
                      http=FnHttp(fn), fetchers={"sam_gov": c.src_sam})
     titles = {f["title"]: f for f in found}
     assert "Interactive Wayfinding Maps" in titles
-    assert titles["Brochure layout services"]["matched"] == ["code:541430"]   # kept by code
+    assert titles["ARROW CANYON KIOSK SIGNS DESIGN AND PURCHASE"]["matched"] == ["code:541430"]  # code + a design word
+    assert "JB Andrews Presidential Seal Items" not in titles                  # code alone, nothing we design
     assert "Topographic survey of base" not in titles                          # exclusion wins
     assert "Wayfinding maps award" not in titles                               # award notices skipped
     assert "Pump unit" not in titles

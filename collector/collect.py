@@ -168,6 +168,7 @@ def src_sam(http: Http, cfg: dict, today: dt.date):
     base = "https://api.sam.gov/opportunities/v2/search"
     max_calls = int(cfg.get("max_calls", 8))
     codes = {str(c) for c in cfg.get("naics", [])} | {str(c) for c in cfg.get("psc", [])}
+    code_words = cfg.get("code_words", [])  # a code-only match also needs one of these in the title
     out, ids, notes, skipped, calls, total_all = [], set(), [], 0, 0, 0
     for frm, to in windows:
         page, read, total, record_offsets, seen_here = 0, 0, None, False, set()
@@ -220,6 +221,8 @@ def src_sam(http: Http, cfg: dict, today: dt.date):
                     skipped += 1
                     continue
                 hit = [f"code:{c}" for c in (o.get("naicsCode"), o.get("classificationCode")) if c and str(c) in codes]
+                if hit and code_words and not match(o.get("title") or "", code_words, []):
+                    hit = []  # our code, but the title names nothing we design (e.g. "Presidential Seal Items")
                 it = make("sam_gov", nid,
                     title=o.get("title"), buyer=o.get("fullParentPathName") or o.get("department"),
                     url=f"https://sam.gov/opp/{nid}/view",  # uiLink needs a SAM login; this page is public
