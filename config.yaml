@@ -138,7 +138,8 @@ sources:
   # remembers it). Row text is used when the link only says "View" or "Details".
   # robots.txt is checked before every fetch. Public pages only: never a login portal
   # (Bonfire, BidNet, TenderLink, OpenGov, VendorPanel buyer portals etc.).
-  # Each entry: {name: ..., url: ..., region: ...}
+  # Each entry: {name: ..., url: ..., region: ...}; optional link_pattern (regex, case-insensitive):
+  # only links whose full address matches it are read, so menus and footers are ignored.
   pages:
     # NZ: GETS public "Current tenders" list (no login needed to read it), all pages.
     - name: GETS (NZ) current tenders
@@ -166,6 +167,18 @@ sources:
       region: Australia (VIC)
     - {name: Shire of East Pilbara, url: "https://www.eastpilbara.wa.gov.au/tenders", region: Australia (WA)}
     - {name: Bellingen Shire Council, url: "https://www.bellingen.nsw.gov.au/Business/Doing-business-with-us/Tenders-and-Quotations", region: Australia (NSW)}
+    # Added 16 Dec 2026: buyers of tracker Pipeline tenders whose own bids pages are public (robots.txt allows).
+    # Not watched: Upper Darby Township PA and City of Bishop CA (both 403); The Loop Dallas (BeaconBid),
+    # Alameda (OpenGov), Coastal Carolina (Jaggaer), Palm Island and Sunshine Coast (VendorPanel; the Claude
+    # runs read VendorPanel's public RSS) are login portals. Fairfax County Park Authority's page is public, but its
+    # links only say "Advertisement for Bid" and the project name sits in a separate paragraph, so rows can't be matched.
+    - {name: Madison County NY, url: "https://www.madisoncounty.ny.gov/bids.aspx", region: USA (NY), link_pattern: 'bids\.aspx\?bidID=\d'}
+    - {name: City of Little Canada MN, url: "https://www.littlecanada.gov/bids.aspx", region: USA (MN), link_pattern: 'bids\.aspx\?bidID=\d'}
+    - {name: Village of Sleepy Hollow NY, url: "https://sleepyhollowny.gov/bids.aspx", region: USA (NY), link_pattern: 'bids\.aspx\?bidID=\d'}
+    - {name: Village of Medina NY, url: "https://villagemedina.gov/category/public-notice/", region: USA (NY), link_pattern: '/wp-content/uploads/'}
+    - {name: Atlanta Regional Commission, url: "https://procurement.atlantaregional.org/opportunities/", region: USA (GA), link_pattern: '/opportunities/[a-z]*\d+'}
+    - {name: Cowlitz Indian Tribe, url: "https://www.cowlitz.org/request-proposals-rfp", region: USA (WA), link_pattern: '/rfp-'}
+    - {name: Ocean County College, url: "https://www.ocean.edu/public-notices/", region: USA (NJ), link_pattern: 'notice-?to-?bidders'}
 
   # AusTender (Australian Government) official RSS of current Approaches to Market.
   # The feed address is looked up each run from its data.gov.au record.
