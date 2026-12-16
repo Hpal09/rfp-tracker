@@ -14,7 +14,7 @@ Only sources that passed a live test are kept (review of 16 Dec 2026; evidence i
 | Source | What | Needs |
 |---|---|---|
 | SAM.gov API | All new US federal notices (read in pages of 1000, filtered here by keyword; NAICS 541430 kept too). A personal key allows ~10 calls a day, so `max_calls` is 5; one retry after a timeout | Free API key as repo secret `SAM_API_KEY` (SAM.gov > Account Details > API Key) |
-| Public bid pages | 28 pages in `config.yaml`: GETS NZ (current and future), Buying for Victoria, ACT, NT and Tasmania government tender lists, and target buyers' own bids pages. One lead per table row or list item; closed rows skipped by their closing date; optional `link_pattern` and `key` per page; per-page counts in the status | Nothing; add pages in `config.yaml` (check robots.txt, never a login portal) |
+| Public bid pages | 30 pages in `config.yaml`: GETS NZ (current and future), Buying for Victoria, ACT, NT and Tasmania government tender lists, and target buyers' own bids pages. One lead per table row or list item; closed rows skipped by their closing date; optional `link_pattern` and `key` per page; per-page counts in the status | Nothing; add pages in `config.yaml` (check robots.txt, never a login portal) |
 
 Removed after testing: Grants.gov (lists funding programmes, never a buyer's project), Legistar, NSW eTendering and AusTender (HTTP 403), OpenGov (login portal), RSS (no feed that adds anything).
 Login-only portals (Bonfire, BidNet, TenderLink, VendorPanel, Jaggaer, OpenGov and others) are **not** scraped. They reach us through their own email alerts and the Claude runs.

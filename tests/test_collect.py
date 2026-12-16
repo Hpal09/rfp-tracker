@@ -565,3 +565,12 @@ def test_navigation_labels_do_not_take_the_paragraphs_above():
     p = c._Links(); p.feed(html); p.close()
     [(href, text, key, ctx)] = list(p.rows())
     assert key is None and "Workforce" not in ctx
+
+
+def test_test_list_titles_missed_before_now_match():
+    # claude/rfp-test-list-data.csv #33, #34 (NPS waysides) and #37 (Bellingen): real fits the keywords missed
+    kw, ex = CFG["keywords"], CFG["exclude"]
+    assert c.match("GRSA Waysides Design-Build (140P2125R0033)", kw, ex)
+    assert c.match("Antietam National Battlefield Wayside Plan and Design", kw, ex)
+    assert c.match("Request For Quotation: Signage Style Guide Creation", kw, ex)
+    assert not c.match("Wayside Horn System Maintenance", kw, ex)       # rail equipment stays out
