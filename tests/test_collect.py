@@ -449,3 +449,48 @@ def test_sam_retry_stays_inside_max_calls(monkeypatch):
     with pytest.raises(RuntimeError, match="ReadTimeout"):
         c.src_sam(http, {**CFG["sources"]["sam_gov"], "max_calls": 1}, TODAY)
     assert len(http.calls) == 1                                               # no retry when it would pass the cap
+
+
+def _config_page(name):
+    return next(pg for pg in CFG["sources"]["pages"] if pg["name"] == name)
+
+
+def test_nt_tenders_pages_skip_the_test_elodgement_button():
+    # NT Tenders Online (real markup, trimmed): 5 cards a page plus a "Test eLodgement" button on every page
+    button = '<a href="/Tender/Details/62" class="btn btn-primary btn-thin"> Test eLodgement </a>'
+    card = ('<div class="tender-card"><p class="tender-card__tender-number"> Quote {n} </p>'
+            '<h3 class="tender-card__title"><a href="/Tender/Details/{id}?status=Current">{t}</a></h3>'
+            '<p class="tender-card__closing-date"> Closing 20/01/2027 02:00 PM ACST </p></div>')
+    pages = {1: button + card.format(n="T26-1341", id=26614, t="Darwin Region - Bushfires NT Headquarters - Roof Shade Structure"),
+             2: button + card.format(n="T26-1350", id=26609, t="Alice Springs Desert Park - Interpretive Signage and Wayfinding"),
+             3: button + card.format(n="T26-1350", id=26609, t="Alice Springs Desert Park - Interpretive Signage and Wayfinding")}
+    calls = []
+    class H:
+        def get(self, url, check_robots=False, **kw):
+            n = int(url.split("page=")[1]); calls.append(n)
+            r = FakeResp(); r.text = pages[n]; return r
+    pg = _config_page("NT Government Tenders Online")
+    items, _, per = c.src_pages(H(), [pg], dt.date(2026, 12, 16))
+    assert calls == [1, 2, 3]                                          # page 3 adds nothing new: stop
+    assert [i["url"] for i in items] == ["https://tendersonline.nt.gov.au/Tender/Details/26614?status=Current",
+                                         "https://tendersonline.nt.gov.au/Tender/Details/26609?status=Current"]
+    assert per[0]["items"] == 2 and items[1]["region"] == "Australia (NT)"
+
+
+def test_act_tenders_row_reads_title_and_closing_but_not_the_submit_link():
+    # ACT Tenders (real markup, trimmed): title link, a submit-response icon link, and the dates in other cells
+    html = """<table><tr id="tenderRow341936" data-tender-code="PICE0014979">
+      <td class="tender-code-state"><b>PICE0014979</b><br><span class="tender-row-state">Open</span><br>Request for Tender</td>
+      <td><div><div><a href="/tender/view?id=341936" class="strong tenderRowTitle"> Wayfinding Signage Strategy - Civic </a>
+          <i class="fas fa-paperclip"></i></div><div><span class="line-item-detail">Issued by: City and Environment Directorate</span></div></div></td>
+      <td class="tender-date"><span class="date_label_list">Released</span><br><span class="opening_date"> Thu, 03 December 2026 2:00 pm </span><br>
+          <span class="date_label_list">Closing</span><br><span class="closing_date"> Tue, 19 January 2027 2:00 pm </span></td>
+      <td><ul class="action-menu-column"><li><a href="/secure/tender/submitResponse?tenderId=341936"><i class="fas fa-paper-plane"></i></a></li></ul></td>
+    </tr></table>"""
+    class H:
+        def get(self, url, check_robots=False, **kw):
+            r = FakeResp(); r.text = html; return r
+    items, _, _ = c.src_pages(H(), [_config_page("ACT Government Tenders")], dt.date(2026, 12, 16))
+    assert [i["url"] for i in items] == ["https://www.tenders.act.gov.au/tender/view?id=341936"]
+    assert items[0]["title"] == "Wayfinding Signage Strategy - Civic"
+    assert items[0]["closing"] == "2027-01-19"                         # the closing date, not the released date

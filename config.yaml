@@ -141,6 +141,22 @@ sources:
       max_pages: 30
       region: Australia (VIC)
     - {name: Shire of East Pilbara, url: "https://www.eastpilbara.wa.gov.au/tenders", region: Australia (WA), link_pattern: '/tenders/[a-z0-9-]+/\d+$'}
+    # AU state portals (live-tested 16 Dec 2026): public open-tender lists, robots.txt allows, no login.
+    # ACT: one page, all open tenders ("Records: 11"). NT: 5 per page (size= is ignored), ~36 tenders;
+    # the pattern needs "?status=Current" so the "Test eLodgement" button (/Tender/Details/62) is skipped.
+    # Tasmania: open and future lists, one page each. Closing dates: ACT rows mostly; NT cards and Tasmania's
+    # separate "Closes:" row are not read, so those leads carry no closing date (the tracker check adds it).
+    # Not watched: QLD QTenders (JavaScript app, no public list or feed; QLD government tenders reach the
+    # Claude runs via VendorPanel's public RSS), WA Tenders (tender search is robots-disallowed),
+    # SA Tenders (open-tender search redirects to /login), NSW eTendering and AusTender (403, see #13).
+    - {name: ACT Government Tenders, url: "https://www.tenders.act.gov.au/tenders/open", region: Australia (ACT), link_pattern: '/tender/view\b'}
+    - name: NT Government Tenders Online
+      url: "https://tendersonline.nt.gov.au/Tender/Search/Current?page={page}"
+      max_pages: 15
+      region: Australia (NT)
+      link_pattern: '/Tender/Details/\d+\?status=Current'
+    - {name: Tenders Tasmania open for bids, url: "https://www.tenders.tas.gov.au/OpenForBids/List/Public/ClosingDate", region: Australia (TAS), link_pattern: '/OpenForBids/Details/\d+'}
+    - {name: Tenders Tasmania future opportunities, url: "https://www.tenders.tas.gov.au/FutureOpportunity/List/Public/IndicativeDate", region: Australia (TAS), link_pattern: '/FutureOpportunity/Details/\d+', kind: forecast}
     # Bellingen Shire Council removed 16 Dec 2026: its Tenders and Quotations page lists no tenders, only links to
     # TenderLink and VendorPanel (login portals); every item it gave was a menu link.
     # Added 16 Dec 2026: buyers of tracker Pipeline tenders whose own bids pages are public (robots.txt allows).

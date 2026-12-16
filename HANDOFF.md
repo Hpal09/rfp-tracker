@@ -32,6 +32,7 @@ SAM.gov API key. Manual workflow runs skip SAM.gov unless asked, so testing can'
 | #5 | 16 Dec | SAM.gov no longer keeps NAICS 541370 or PSC T099 notices on the code alone (16 kept 2 Nov to 15 Dec, none fitted). 541430 still kept by code |
 | #6 | 16 Dec | Page watcher reads each row's closing date and skips rows already closed (see below) |
 | #7 | 16 Dec | 7 more buyer bids pages; new per-page `link_pattern` option |
+| #15 | 16 Dec | AU state portals: ACT, NT and Tasmania (open + future) public tender lists watched; QLD, WA, SA not (see below) |
 
 ### Page watcher closing dates (#6)
 `_row_closing(text, region)` in `collector/collect.py`. A date in a row counts as the closing date only with a
@@ -51,7 +52,7 @@ leads (Madison County's menu item "County Campus Map" matched a keyword). The pa
 | Source | Status | Notes |
 |---|---|---|
 | sam_gov | OK | All new federal notices, pages of 1000, filtered here; 3-day look-back; `max_calls: 5` of ~10/day; one retry after a timeout (#12). API doesn't return archived notices |
-| pages | OK | 16 pages (see config): GETS NZ current + future, UALR, Tri-C, Merced, Washington County, Western Springs, Victoria, East Pilbara, Madison County NY, Little Canada MN, Sleepy Hollow NY, Medina NY, Atlanta Regional Commission, Cowlitz Tribe, Ocean County College. The best source by far |
+| pages | OK | 20 pages (see config): GETS NZ current + future, UALR, Tri-C, Merced, Washington County, Western Springs, Victoria, East Pilbara, ACT, NT, Tasmania open + future, Madison County NY, Little Canada MN, Sleepy Hollow NY, Medina NY, Atlanta Regional Commission, Cowlitz Tribe, Ocean County College. The best source by far |
 
 ## Source review (16 Dec 2026, #13)
 Rule (16 Dec 2026): every source is live-tested; kept only if it works, removed if not, including ones
@@ -118,8 +119,21 @@ Greenway RFQ still caught; Western Springs has no open bids). Live dry run after
    (`code_words` in config: kiosk, exhibit, sign, signage, interpretive, wayfinding, map, panel, display...). On this
    data: all 3 useful kept, all 3 noise dropped. Re-check after a few weeks: did a useful 541430 notice get dropped?
 7. DONE 16 Dec (#13): README sources table up to date.
-8. Low: Australian state portals (QTenders, Tenders WA, SA Tenders, ACT, NT, Tas) for official RSS or public lists;
-   biglocalnews `civic-scraper` for council agendas (overlaps Civic IQ signals); Fairfax County Parks needs the
+8. DONE 16 Dec (#15): Australian state portals, each live-tested through `src_pages`:
+
+   | Portal | Test on 16 Dec | Verdict |
+   |---|---|---|
+   | ACT Tenders `tenders.act.gov.au/tenders/open` | 11 rows = the page's "Records: 11"; real titles; closing date on 4 (rows with several UNSPSC lines pass the 400-char row limit and lose their row text) | Kept |
+   | NT Tenders Online `/Tender/Search/Current?page=N` | 35 rows over 8 pages (5 a page; `size=` is ignored). Pattern needs `?status=Current` to skip the "Test eLodgement" button. No closing dates (cards are divs) | Kept |
+   | Tenders Tasmania open for bids | 31 rows, one page, real titles + UNSPSC. Closing date sits in a separate "Closes:" row, not read | Kept |
+   | Tenders Tasmania future opportunities | 35 rows, one page, `kind: forecast` | Kept |
+   | QLD QTenders | JavaScript app; no public list or feed. QLD government tenders reach the Claude runs via VendorPanel's public RSS | Not added |
+   | Tenders WA | tender search is robots-disallowed | Not added |
+   | SA Tenders | open-tender search redirects to `/login` | Not added |
+
+   0 keyword hits on the day (general government lists; they are for coverage). Live dry run: 20 pages OK, 787 rows,
+   `published` and `new_today` unchanged. Leads from NT and Tasmania carry no closing date; the tracker check adds it.
+9. Low: biglocalnews `civic-scraper` for council agendas (overlaps Civic IQ signals); Fairfax County Parks needs the
    watcher to tie a paragraph to the links after it.
 
 ## Tracker note
@@ -128,5 +142,5 @@ by hand from 2026-12-17 to 2027-01-14, as the official page shows, on Himanshu's
 `change_alert`. Bid Addendum 1 is listed on that page and was not opened.
 
 ## Tests
-`python -m pytest -q` (37 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
+`python -m pytest -q` (39 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
 live pages. The workflow runs the tests before collecting, so a failing test stops the daily run.
