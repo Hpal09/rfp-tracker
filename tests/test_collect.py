@@ -479,3 +479,24 @@ def test_pages_health_has_per_page_counts():
     assert health[0]["kept"] == sum(p["kept"] for p in by.values()) == 2
     assert all("_page" not in f for f in c.run({**CFG, "sources": {"pages": pages}}, dt.date(2026, 12, 16),
                                                 http=H(), fetchers={"pages": c.src_pages})[0])
+
+
+def test_pages_table_row_with_link_list_uses_the_table_row():
+    # Merced: <tr> project name | open date | <ul><li> one link each </ul>; the <li> holds only its link
+    html = """<table>
+      <tr><td>RFP: 2027-02 Campus Wayfinding and Interactive Map Services</td><td>Open Date: January 20, 2027 at 2:00pm</td>
+          <td><ul><li><a href="https://www.mccd.edu/wp-content/uploads/2026/12/RFP-2027-02.pdf">Notice to Bidders</a></li>
+                  <li><a href="https://www.mccd.edu/wp-content/uploads/2026/12/ADDENDUM-No.1.pdf">Addendum No. 1</a></li></ul></td></tr>
+      <tr><td>RFP: 2025-15 Wayfinding Consultant Services for Pedestrian Signage Program</td><td>Open Date: November 20, 2025 at 12:00pm</td>
+          <td><ul><li><a href="https://www.mccd.edu/wp-content/uploads/2025/11/RFP-2025-15.pdf">Notice to Bidders</a></li></ul></td></tr>
+    </table>
+    <ul class="menu"><li><a href="/campus-map">Campus Map</a></li><li><a href="https://www.mccd.edu/wp-content/uploads/x/Intent-to-award.pdf">Intent to Award</a></li></ul>"""
+    class H:
+        def get(self, url, check_robots=False, **kw):
+            r = FakeResp(); r.text = html; return r
+    pg = {"name": "Merced", "url": "https://www.mccd.edu/bids/", "region": "USA (CA)", "link_pattern": r"mccd\.edu/wp-content/uploads/"}
+    items, note, per = c.src_pages(H(), [pg], dt.date(2026, 12, 16))
+    assert len(items) == 1 and per[0]["closed"] == 1                 # 2025-15 closed; menu and lone "Intent to Award" dropped
+    assert items[0]["title"].startswith("RFP: 2027-02 Campus Wayfinding")  # titled by the row, not "Notice to Bidders"
+    assert items[0]["closing"] == "2027-01-20"
+    assert items[0]["url"].endswith("RFP-2027-02.pdf")
