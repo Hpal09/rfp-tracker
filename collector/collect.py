@@ -141,6 +141,9 @@ def make(source, key, *, title, buyer="", url="", posted="", closing="", region=
 SAM_SKIP_TYPES = ("award notice", "justification", "sale of surplus", "intent to bundle")
 
 
+SAM_RETRY_WAIT = 10  # seconds before the one retry after a SAM.gov timeout
+
+
 def src_sam(http: Http, cfg: dict, today: dt.date):
     """All notices posted in the last few days, read in pages of 1000, filtered here.
 
@@ -175,13 +178,28 @@ def src_sam(http: Http, cfg: dict, today: dt.date):
             if title:
                 params["title"] = title
             try:
-                data = http.get(base, params=params).json()
+                try:
+                    data = http.get(base, params=params).json()
+                except requests.Timeout as e:
+                    # SAM.gov sometimes takes over TIMEOUT seconds (3 ReadTimeouts in 42 runs, Nov-Dec 2026).
+                    # Retry once; the timed-out call counts against max_calls, as SAM.gov may have counted it.
+                    calls += 1
+                    if calls >= max_calls:
+                        raise
+                    notes.append(f"retried after {type(e).__name__}")
+                    time.sleep(SAM_RETRY_WAIT)
+                    data = http.get(base, params=params).json()
             except requests.HTTPError as e:
                 code = e.response.status_code if e.response is not None else 0
                 if code == 429 and calls:
                     notes.append("SAM.gov daily call limit reached; partial results")
                     break
                 raise RuntimeError(f"SAM.gov HTTP {code}") from None  # never echo the URL: it holds the key
+            except requests.Timeout as e:
+                if ids:  # earlier pages were read: keep them
+                    notes.append(f"SAM.gov {type(e).__name__} again; partial results")
+                    break
+                raise RuntimeError(f"SAM.gov {type(e).__name__}") from None
             except requests.RequestException as e:
                 raise RuntimeError(f"SAM.gov {type(e).__name__}") from None
             calls += 1
@@ -218,9 +236,9 @@ def src_sam(http: Http, cfg: dict, today: dt.date):
             if not rows or read >= total:
                 break
         total_all += total or 0
-        if total is not None and read < total and not any("limit" in n for n in notes):
+        if total is not None and read < total and not any("limit" in n or "partial" in n for n in notes):
             notes.append(f"{frm}-{to}: read {read} of {total} (call cap {max_calls})")
-        if calls >= max_calls or any("limit" in n for n in notes):
+        if calls >= max_calls or any("limit" in n or "partial" in n for n in notes):
             break
     summary = f"{calls} calls, {total_all} notices posted, {skipped} award/other skipped"
     return out, "; ".join([summary] + notes)

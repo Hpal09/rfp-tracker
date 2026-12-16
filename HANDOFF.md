@@ -96,7 +96,9 @@ RSS (https://www.vendorpanel.com.au/PublicTendersRssV2.aspx?mode=all) is read by
    only its link inside a `<tr>` now uses the table row (menus, `<li>` in `<li>`, unchanged), and common document
    labels (Notice to Bidders, Addendum No. 1, Intent to Award, Bid Tabulation, Specifications...) are generic, so
    leads are titled by the row. Replay of all saved pages: only Merced, East Pilbara and Bellingen changed.
-4. SAM.gov: retry once after a timeout.
+4. DONE 16 Dec (#12): SAM.gov retries once, 10 s after a timeout (all 3 failures Nov-Dec were ReadTimeout). The
+   timed-out call counts against `max_calls`; no retry if it would pass the cap. A second timeout after earlier
+   pages keeps those notices (note "partial results"); on the first page it fails as before.
 5. Grants.gov: turn it off, or give it better keywords.
 6. After about 3 weeks, review SAM.gov 541430 (graphic design) code-only matches: 5 noise vs 3 plausible to 15 Dec.
    Optional: `max_calls: 6` (the busiest 3-day window had 4,672 notices; 5 calls read 5,000).
@@ -111,5 +113,5 @@ by hand from 2026-12-17 to 2027-01-14, as the official page shows, on Himanshu's
 `change_alert`. Bid Addendum 1 is listed on that page and was not opened.
 
 ## Tests
-`python -m pytest -q` (39 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
+`python -m pytest -q` (43 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
 live pages. The workflow runs the tests before collecting, so a failing test stops the daily run.

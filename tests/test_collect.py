@@ -500,3 +500,54 @@ def test_pages_table_row_with_link_list_uses_the_table_row():
     assert items[0]["title"].startswith("RFP: 2027-02 Campus Wayfinding")  # titled by the row, not "Notice to Bidders"
     assert items[0]["closing"] == "2027-01-20"
     assert items[0]["url"].endswith("RFP-2027-02.pdf")
+
+
+def _sam_row(i, title):
+    return {"noticeId": f"n{i}", "title": title, "type": "Solicitation", "naicsCode": "", "classificationCode": "",
+            "postedDate": "2026-11-01", "responseDeadLine": "2026-12-01"}
+
+
+def test_sam_retries_once_after_a_timeout(monkeypatch):
+    monkeypatch.setenv("SAM_API_KEY", "SECRET")
+    monkeypatch.setattr(c, "SAM_RETRY_WAIT", 0)
+    answers = [requests.ReadTimeout("read timed out: https://api.sam.gov/...?api_key=SECRET"),
+               {"totalRecords": 1, "opportunitiesData": [_sam_row(1, "Campus Wayfinding Signage Design")]}]
+    http = FnHttp(lambda u, p: answers.pop(0))
+    items, note = c.src_sam(http, CFG["sources"]["sam_gov"], TODAY)
+    assert [i["title"] for i in items] == ["Campus Wayfinding Signage Design"]
+    assert len(http.calls) == 2 and http.calls[0][1] == http.calls[1][1]     # same call, sent again
+    assert note.startswith("2 calls") and "retried after ReadTimeout" in note  # the timed-out call is counted
+    assert "SECRET" not in note
+
+
+def test_sam_two_timeouts_fail_without_leaking_the_key(monkeypatch):
+    monkeypatch.setenv("SAM_API_KEY", "SECRET")
+    monkeypatch.setattr(c, "SAM_RETRY_WAIT", 0)
+    http = FnHttp(lambda u, p: requests.ReadTimeout("read timed out: https://api.sam.gov/...?api_key=SECRET"))
+    _, health = c.run({**CFG, "sources": {"sam_gov": CFG["sources"]["sam_gov"]}}, TODAY,
+                      http=http, fetchers={"sam_gov": c.src_sam})
+    assert health[0]["status"] == "FAILED" and health[0]["note"] == "SAM.gov ReadTimeout"
+    assert len(http.calls) == 2                                               # one retry only
+
+
+def test_sam_timeout_after_first_page_keeps_partial_results(monkeypatch):
+    monkeypatch.setenv("SAM_API_KEY", "SECRET")
+    monkeypatch.setattr(c, "SAM_RETRY_WAIT", 0)
+    def fn(url, params):
+        if params["offset"] == 0:
+            return {"totalRecords": 2000, "opportunitiesData": [_sam_row(1, "Interactive Map Platform")]}
+        return requests.ReadTimeout("read timed out")
+    http = FnHttp(fn)
+    items, note = c.src_sam(http, CFG["sources"]["sam_gov"], TODAY)
+    assert [i["title"] for i in items] == ["Interactive Map Platform"]
+    assert "again; partial results" in note and len(http.calls) == 3
+    assert "call cap" not in note
+
+
+def test_sam_retry_stays_inside_max_calls(monkeypatch):
+    monkeypatch.setenv("SAM_API_KEY", "SECRET")
+    monkeypatch.setattr(c, "SAM_RETRY_WAIT", 0)
+    http = FnHttp(lambda u, p: requests.ReadTimeout("read timed out"))
+    with pytest.raises(RuntimeError, match="ReadTimeout"):
+        c.src_sam(http, {**CFG["sources"]["sam_gov"], "max_calls": 1}, TODAY)
+    assert len(http.calls) == 1                                               # no retry when it would pass the cap
