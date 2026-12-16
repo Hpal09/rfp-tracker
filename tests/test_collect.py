@@ -367,3 +367,44 @@ def test_pages_number_link_uses_row_text():
     found, _ = c.run({**CFG, "sources": {"pages": [{"name": "GETS", "url": "https://www.gets.govt.nz/ExternalIndex.htm"}]}},
                      TODAY, http=H(), fetchers={"pages": c.src_pages})
     assert len(found) == 1 and "Wayfinding Signage Supplier Panel" in found[0]["title"]
+
+
+@pytest.mark.parametrize("text,region,want", [
+    # real row text from the watched pages (Dec 2026)
+    ("April 6, 2026 @ 4:00 p.m. CST FB-26-016 RFP SaaS Virtual Campus Tours and Interactive Map Platform", "USA (AR)", "2026-04-06"),
+    ("Oct. 27, 2025 REQUEST FOR PROFESSIONAL DESIGN SERVICES Collegewide Wayfinding Signage Nov. 12, 2025 @ noon", "USA (OH)", "2025-11-12"),
+    ("Nov. 30, 2026 REQUEST FOR PROPOSAL Brand Strategy & Creative Collegewide Dec. 18, 2026 @ 5 p.m.", "USA (OH)", "2026-12-18"),
+    ("35365145 Grow Manukau Health Park - Electronic Wayfinding RFP 12:00 PM 27 Nov 2026 (Pacific/Auckland UTC+13:00)", "New Zealand", "2026-11-27"),
+    ("PROCF23-149 Open Expression of Interest Opened Mon, 24 February 2025 5:00 pm Closing Mon, 25 February 2030 5:00 pm", "Australia (VIC)", "2030-02-25"),
+    ("RFT 20-2026/27 - FM Repeater Upgrade, Nullagine 02/12/2026 02/12/2026 12:00 AM 13/01/2027 10:00 AM", "Australia (WA)", "2027-01-13"),
+    ("RFP 26-07 Downtown Wayfinding Signage Design Closes 12/01/2026", "USA (MN)", "2026-12-01"),
+    # never a closing date: opened / posted dates, or a date with no closing cue
+    ("Road Safety Services Register Opened Fri, 10 March 2023 9:15 am", "Australia (VIC)", ""),
+    ("RFQ Trail Wayfinding Posted 12/01/2026", "USA (MN)", ""),
+    ("Equipment for Auction. Auction will start the week of December 14, 2026.", "USA (MN)", ""),
+    # unknown region: 03/04/2026 could be either order, so skip it; 20/01/2027 can only be day-first
+    ("Signage RFQ due 03/04/2026", "Not stated", ""),
+    ("Signage RFQ due 20/01/2027", "Not stated", "2027-01-20"),
+])
+def test_row_closing_dates(text, region, want):
+    assert c._row_closing(text, region) == want
+
+
+def test_pages_skip_rows_whose_closing_date_has_passed():
+    html = """<table>
+      <tr><td>April 6, 2026 @ 4:00 p.m. CST</td><td>FB-26-016 RFP SaaS Virtual Campus Tours and Interactive Map Platform</td>
+          <td><a href="/bids/fb-26-016.pdf">FB-26-016 RFP Solicitation</a></td></tr>
+      <tr><td>January 22, 2027 @ 1:00 p.m. CST</td><td>FB-27-020 RFP Campus Wayfinding and Interactive Map</td>
+          <td><a href="/bids/fb-27-020.pdf">FB-27-020 RFP Solicitation</a></td></tr>
+      <tr><td>RFQ Trail Wayfinding Signage</td><td><a href="/bids/7">View</a></td></tr>
+    </table>"""
+    class H:
+        def get(self, url, check_robots=False, **kw):
+            r = FakeResp(); r.text = html; return r
+    pg = {"name": "UALR", "url": "https://ualr.edu/procurement/bids", "region": "USA (AR)"}
+    items, note = c.src_pages(H(), [pg], dt.date(2026, 12, 16))
+    by = {i["url"].rsplit("/", 1)[-1]: i for i in items}
+    assert "fb-26-016.pdf" not in by                         # closed in April: skipped
+    assert by["fb-27-020.pdf"]["closing"] == "2027-01-22"    # open: closing date kept on the lead
+    assert by["7"]["closing"] == ""                          # no date in the row: kept, closing unknown
+    assert "1 closed rows skipped" in note

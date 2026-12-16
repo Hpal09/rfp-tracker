@@ -455,6 +455,59 @@ class _Links(__import__("html.parser").parser.HTMLParser):
             yield href, text, row_key, ctx
 
 
+_MONTH = (r"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|"
+          r"sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)")
+_ROW_DATE = re.compile(
+    rf"\b{_MONTH}\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(\d{{4}})\b"        # April 6, 2026 / Nov. 12, 2025
+    rf"|\b(\d{{1,2}})(?:st|nd|rd|th)?\s+{_MONTH}\.?,?\s+(\d{{4}})\b"       # 6 Nov 2026 / Mon, 25 February 2030
+    r"|\b(\d{1,2})/(\d{1,2})/(\d{4})\b"                                     # 12/01/2026 (order from region)
+    r"|\b(\d{4})-(\d{2})-(\d{2})\b", re.I)                                  # 2026-12-01
+_TIME = r"(\d{1,2}(:\d{2})?\s*[ap]\.?\s?m\b\.?|noon|midnight)"
+# Nearest cue word before a date decides: "Opened Fri, 10 March 2023 9:15 am" is not a closing date.
+_CUE = re.compile(r"\b(open(?:ed|s)|posted|published|issued|released|advertised|added|updated"
+                  r"|due|clos(?:es|ing|e)|deadline|submi\w*|opening)\W", re.I)
+_NOT_CLOSING = {"opened", "opens", "posted", "published", "issued", "released", "advertised", "added", "updated"}
+
+
+def _row_closing(text: str, region: str) -> str:
+    """Closing date (YYYY-MM-DD) in a bid page's row text, or ''. A date counts only with a closing cue
+    next to it: a time of day ("@ 4:00 p.m.", "5:00 PM 6 Nov 2026", "noon") or a word like due / closes /
+    deadline. Dates after "opened", "posted" and the like never count. The latest such date wins, so a
+    row is treated as closed only when every closing-like date in it has passed."""
+    if not text:
+        return ""
+    month_first = region.startswith("USA")
+    day_first = region.startswith(("Australia", "New Zealand"))
+    months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+    best = ""
+    for m in _ROW_DATE.finditer(text):
+        g = m.groups()
+        try:
+            if g[0]:
+                d = dt.date(int(g[2]), months.index(g[0][:3].lower()) + 1, int(g[1]))
+            elif g[3]:
+                d = dt.date(int(g[5]), months.index(g[4][:3].lower()) + 1, int(g[3]))
+            elif g[6]:
+                a, b, y = int(g[6]), int(g[7]), int(g[8])
+                if not (month_first or day_first) and a <= 12 and b <= 12 and a != b:
+                    continue  # unknown region and 03/04/2026 could be either: skip
+                day_order = day_first or (not month_first and a > 12)
+                d = dt.date(y, b, a) if day_order else dt.date(y, a, b)
+            else:
+                d = dt.date(int(g[9]), int(g[10]), int(g[11]))
+        except ValueError:
+            continue
+        before, after = text[max(0, m.start() - 30):m.start()], text[m.end():m.end() + 20]
+        cues = list(_CUE.finditer(before + " "))
+        word = cues[-1].group(1).lower() if cues else ""
+        if word in _NOT_CLOSING:
+            continue
+        if not (word or re.search(_TIME, after[:15], re.I) or re.search(_TIME + r"\W*$", before, re.I)):
+            continue
+        best = max(best, d.isoformat())
+    return best
+
+
 def _meaningful(text: str) -> bool:
     # a bare reference ("35356533", "745-26-900-PS": one word with digits) says nothing about the tender: use the row text
     return len(text) >= 8 and not GENERIC_LINK.match(text) and not re.fullmatch(r"\S*\d\S*", text)
@@ -464,7 +517,7 @@ def src_pages(http: Http, cfg: list, today: dt.date):
     """Public bid pages of target buyers. Each table row / list item with a link becomes one item
     (keyword filtering happens in run(), on the link text plus the row text); links outside rows
     are items of their own. robots.txt is checked for every page."""
-    out, failed = [], []
+    out, failed, closed = [], [], 0
     for pg in cfg or []:
         # A url with {page} is a paged list: pages 1..max_pages, stopping when a page adds nothing new.
         pages = range(1, int(pg.get("max_pages", 1)) + 1) if "{page}" in pg["url"] else [None]
@@ -500,18 +553,23 @@ def src_pages(http: Http, cfg: list, today: dt.date):
                 if link in seen_links:
                     continue
                 seen_links.add(link); added += 1
+                closing = _row_closing(ctx or text, pg.get("region", ""))
+                if closing and closing < today.isoformat():
+                    closed += 1
+                    continue  # the row's closing date has passed (UALR, Tri-C keep old bids listed)
                 title = text if _meaningful(text) else ctx[:200]
                 extra = ctx if ctx and ctx != title else ""
                 # id: link + its own text, as before; a "View" link's row text can change (addenda), so link only
                 key = link + "|" + text if _meaningful(text) else link
-                out.append(make("page", key, title=title, buyer=pg.get("name", ""), url=link,
+                out.append(make("page", key, title=title, buyer=pg.get("name", ""), url=link, closing=closing,
                                 region=pg.get("region", "Not stated"), kind=pg.get("kind", "tender"),
                                 summary=(extra[:300] + " | " if extra else "") + where))
             if n and not added:
                 break
     if failed and len(failed) == len(cfg or []):
         raise RuntimeError("all pages failed: " + ", ".join(failed[:6]))
-    return out, f"{len(cfg or []) - len(failed)} pages OK" + (f"; failed: {', '.join(failed)}" if failed else "")
+    return out, (f"{len(cfg or []) - len(failed)} pages OK; {closed} closed rows skipped"
+                 + (f"; failed: {', '.join(failed)}" if failed else ""))
 
 
 def src_austender(http: Http, cfg: dict, today: dt.date):
