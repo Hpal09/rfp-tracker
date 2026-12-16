@@ -87,8 +87,10 @@ RSS (https://www.vendorpanel.com.au/PublicTendersRssV2.aspx?mode=all) is read by
 2. DONE 16 Dec (#9): GETS duplicates. The Auckland Transport panel's 3 ids came from the code changes of 2 Nov
    and were cleaned from state that day (3c67e51); none since 3 Nov. To stop a title edit making a second lead,
    both GETS pages now use `key: link` (id = tender link, which carries the RFx ID). Other pages keep link + text.
-3. Per-page counts in `source_health` (rows read, kept, closed per page), so a page that silently stops matching
-   (Victoria: 0 kept in 7 runs) is visible.
+3. DONE 16 Dec (#10): `source_health` entry for `pages` now has a `pages` list, one record per watched page:
+   status (OK / PARTIAL = a paged list failed after page 1 / FAILED), items, closed (skipped), kept, note. Live run
+   16 Dec: all 18 OK; Victoria reads 89 rows and none match (read fine, nothing relevant). Merced (318 items),
+   Bellingen (242) and East Pilbara (184) are mostly menu links: give them a `link_pattern`.
 4. SAM.gov: retry once after a timeout.
 5. Grants.gov: turn it off, or give it better keywords.
 6. After about 3 weeks, review SAM.gov 541430 (graphic design) code-only matches: 5 noise vs 3 plausible to 15 Dec.
@@ -104,5 +106,5 @@ by hand from 2026-12-17 to 2027-01-14, as the official page shows, on Himanshu's
 `change_alert`. Bid Addendum 1 is listed on that page and was not opened.
 
 ## Tests
-`python -m pytest -q` (37 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
+`python -m pytest -q` (38 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
 live pages. The workflow runs the tests before collecting, so a failing test stops the daily run.
