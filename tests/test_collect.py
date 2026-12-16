@@ -494,3 +494,29 @@ def test_act_tenders_row_reads_title_and_closing_but_not_the_submit_link():
     assert [i["url"] for i in items] == ["https://www.tenders.act.gov.au/tender/view?id=341936"]
     assert items[0]["title"] == "Wayfinding Signage Strategy - Civic"
     assert items[0]["closing"] == "2027-01-19"                         # the closing date, not the released date
+
+
+def test_card_li_with_generic_document_links_is_one_lead_titled_by_the_card():
+    # Spokane airport (real markup, trimmed): each card is an <li>; its links only say "RFP Document", "Addendum 1"
+    card = """<li class="wp-block-post"><div><span class="opportunity-status opportunity-status--open">Open</span></div>
+      <span class="opportunity-dates">November 1, 2026 – December 15, 2026</span>
+      <h2 class="wp-block-post-title">{title}</h2>
+      <div><ul class="opportunity-pdfs"><li><a href="https://www.spokaneairports.com/wp-content/uploads/2026/10/{doc}.pdf" class="opportunity-pdf">RFP Document</a></li>
+        <li><a href="https://www.spokaneairports.com/wp-content/uploads/2026/11/{doc}-Addend-1.pdf" class="opportunity-pdf">Addendum 1</a></li></ul></div></li>"""
+    html = ('<ul class="wp-block-post-template">' + card.format(title="Terminal Wayfinding Signage Design, #27-45-9999-009", doc="27459999009-RFP")
+            + card.format(title="Content Management System, #27-45-9999-003", doc="2745999900300-RFP") + "</ul>")
+    class H:
+        def get(self, url, check_robots=False, **kw):
+            r = FakeResp(); r.text = html; return r
+    items, _, _ = c.src_pages(H(), [_config_page("Spokane International Airport")], dt.date(2026, 12, 16))
+    assert len(items) == 2                                             # one per card, not one per document link
+    assert "Terminal Wayfinding Signage Design" in items[0]["title"]   # titled by the card, not "RFP Document"
+    assert items[0]["url"].endswith("27459999009-RFP.pdf")
+
+
+def test_short_menu_words_do_not_merge_into_the_menu_group():
+    # Victoria's menu: <li>Tenders<ul><li><a>Search</a></li>...; "Search" is short, not a generic label
+    html = """<ul class="nav"><li>Tenders <ul><li><a href="/tender/search">Search</a></li><li><a href="/tender/new">Current Tenders</a></li></ul></li></ul>"""
+    p = c._Links(); p.feed(html); p.close()
+    rows = {href: ctx for href, text, key, ctx in p.rows()}
+    assert rows["/tender/search"] == "Search"                          # stays its own item, as before

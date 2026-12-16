@@ -32,6 +32,7 @@ SAM.gov API key. Manual workflow runs skip SAM.gov unless asked, so testing can'
 | #5 | 16 Dec | SAM.gov no longer keeps NAICS 541370 or PSC T099 notices on the code alone (16 kept 2 Nov to 15 Dec, none fitted). 541430 still kept by code |
 | #6 | 16 Dec | Page watcher reads each row's closing date and skips rows already closed (see below) |
 | #7 | 16 Dec | 7 more buyer bids pages; new per-page `link_pattern` option |
+| #16 | 16 Dec | 6 more buyer bids pages from the tracker's Skipped rows (Lee's Summit, Seabrook, Cleveland Heights, SEPTA, Stockton, Spokane airport); generic links inside a card `<li>` take the card's text |
 | #15 | 16 Dec | AU state portals: ACT, NT and Tasmania (open + future) public tender lists watched; QLD, WA, SA not (see below) |
 
 ### Page watcher closing dates (#6)
@@ -52,7 +53,7 @@ leads (Madison County's menu item "County Campus Map" matched a keyword). The pa
 | Source | Status | Notes |
 |---|---|---|
 | sam_gov | OK | All new federal notices, pages of 1000, filtered here; 3-day look-back; `max_calls: 5` of ~10/day; one retry after a timeout (#12). API doesn't return archived notices |
-| pages | OK | 20 pages (see config): GETS NZ current + future, UALR, Tri-C, Merced, Washington County, Western Springs, Victoria, East Pilbara, ACT, NT, Tasmania open + future, Madison County NY, Little Canada MN, Sleepy Hollow NY, Medina NY, Atlanta Regional Commission, Cowlitz Tribe, Ocean County College. The best source by far |
+| pages | OK | 26 pages (see config): GETS NZ current + future, UALR, Tri-C, Merced, Washington County, Western Springs, Victoria, East Pilbara, ACT, NT, Tasmania open + future, Lee's Summit MO, Seabrook TX, Cleveland Heights OH, SEPTA, Stockton University, Spokane airport, Madison County NY, Little Canada MN, Sleepy Hollow NY, Medina NY, Atlanta Regional Commission, Cowlitz Tribe, Ocean County College. The best source by far |
 
 ## Source review (16 Dec 2026, #13)
 Rule (16 Dec 2026): every source is live-tested; kept only if it works, removed if not, including ones
@@ -91,11 +92,31 @@ Greenway RFQ still caught; Western Springs has no open bids). Live dry run after
    Signage Refacing, due 15 Oct). Their rows carry no date, so they can't be skipped. Nothing to fix.
 
 ## Open items, in priority order
-1. More buyer bids pages. Sources: the project file `claude/rfp-test-list-data.csv` (45 past tenders, not in this
-   repo and not on Himanshu's machine; ask Mark), or the `buyer_site` of tracker leads in the `skipped` collection
-   (not yet gone through). Check robots.txt with `collector.Http`, skip login portals, add `link_pattern`, replay the
-   saved page through `src_pages` before adding. Then measure how many of the 45 test-list buyers are watched
-   (20 on 2 Nov, before Victoria and the #7 pages).
+1. More buyer bids pages. DONE 16 Dec (#16) for the tracker's `skipped` collection (97 rows): every readable buyer
+   site named there was fetched with `collector.Http` and replayed through `src_pages`.
+
+   | Buyer page | Test on 16 Dec | Verdict |
+   |---|---|---|
+   | Lee's Summit MO solicitations | 3 current rows, titles + closing dates | Added |
+   | Seabrook TX (CivicPlus) | 1 open bid (issued the wayfinding RFQ 2026-14 earlier) | Added |
+   | Cleveland Heights OH RFP page (`bids.aspx` now redirects here) | Wayfinding RFQ + its Q&A (2 leads); closing date is in a separate row | Added |
+   | SEPTA bids, `page/N/` | 42 rows over 2 pages; a page past the end falls back to page 1, so paging stops | Added |
+   | Stockton University legal notices | 8 rows; addenda are separate links | Added |
+   | Spokane International Airport | 15 cards (3 open); links say only "RFP Document", so the parser change below was needed | Added |
+   | City of Carson CA | connection timed out twice | Not added |
+   | Flagstaff AZ, Parker County Hospital District TX | pages only point to OpenGov | Not added |
+   | Metrolink | PlanetBids only | Not added |
+   | Port of Bellingham | page empty; RFPs over $100K go to Bonfire | Not added |
+   | Glenview Park District | project name in a separate paragraph from the link; old bid results mixed in | Not added |
+
+   Parser change: a generic link label ("RFP Document", "Addendum 1", new labels added to `GENERIC_LINK`) inside a
+   `<li>` that holds only that link now uses the enclosing `<li>` card, like the `<tr>` rule from #11. Short menu
+   words ("Search") are not generic labels, so menus are unchanged. Replay of all 25 saved pages: only Spokane changed.
+   Live dry run: 26 pages OK, 858 rows. New keyword hits: Cleveland Heights wayfinding RFQ (+ Q&A) and SEPTA Metro
+   Wayfinding, both already in the tracker's Skipped rows. Cleveland Heights' own page shows the RFQ now closes
+   18 Dec 2026 12:00 pm EST (the tracker row says 14 Dec).
+   Still open: the 45-tender test list (`claude/rfp-test-list-data.csv`, ask Mark), and buyers of rows added to
+   Pipeline or Skipped after 16 Dec.
 2. DONE 16 Dec (#9): GETS duplicates. The Auckland Transport panel's 3 ids came from the code changes of 2 Nov
    and were cleaned from state that day (3c67e51); none since 3 Nov. To stop a title edit making a second lead,
    both GETS pages now use `key: link` (id = tender link, which carries the RFx ID). Other pages keep link + text.
@@ -142,5 +163,5 @@ by hand from 2026-12-17 to 2027-01-14, as the official page shows, on Himanshu's
 `change_alert`. Bid Addendum 1 is listed on that page and was not opened.
 
 ## Tests
-`python -m pytest -q` (39 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
+`python -m pytest -q` (41 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
 live pages. The workflow runs the tests before collecting, so a failing test stops the daily run.

@@ -259,7 +259,9 @@ GENERIC_LINK = re.compile(
     r"open|info|link|pdf|documents?|bid documents?|see more|learn more|view bid|view rfp|view solicitation|"
     r"notice to bidders|(notice of )?intent to award|addend(um|a)( no\.?)?\s*#?\s*\d*|bid tab(ulation)?|tally board|"
     r"(project |bid |additional bid )?spec(ification)?s|drawings|job walk sign[- ]in sheet|"
-    r"notice of (award|rejection)|rejection notice|response workbook)"
+    r"notice of (award|rejection)|rejection notice|response workbook|"
+    r"(rfp|rfq|rfi|ifb|itb|bid|solicitation) documents?|invitation to bid|(final )?bid matrix|"
+    r"(preliminary |final )?bid opening results( \(all packages\))?|info(rmational)? meeting)"
     r"[\s.:>»›-]*$", re.I)
 ROW_TAGS = {"tr", "li", "article", "dd"}
 BLOCK_TAGS = ROW_TAGS | {"div", "p", "td", "th", "dt", "section", "table", "tbody", "ul", "ol", "dl",
@@ -318,11 +320,14 @@ class _Links(__import__("html.parser").parser.HTMLParser):
             for tag, buf in reversed(stack):  # innermost row first
                 t = txt(buf)
                 if tag in ROW_TAGS and len(t) <= 400:
-                    if row_key is None or (ctx == text and tag == "tr"):
+                    generic = bool(GENERIC_LINK.match(text))  # a label, not a short menu word like "Search"
+                    if row_key is None or (ctx == text and (tag == "tr" or generic)):
                         row_key, ctx = id(buf), t
                     if ctx != text or tag == "tr":
                         break  # a <li> holding only its link inside a table row (Merced: <tr> name | date |
-                               # <ul><li>link) uses the table row; menus (<li> in <li>) stay as they were
+                               # <ul><li>link) uses the table row; so does a generic link ("RFP Document")
+                               # inside a card that is itself a <li> (Spokane airport). Menus (<li> in <li>
+                               # with real link text) stay as they were
             if row_key is None:
                 for tag, buf in reversed(stack):
                     t = txt(buf)
