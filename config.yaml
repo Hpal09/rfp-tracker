@@ -49,6 +49,14 @@ keywords:
   - interpretative signage   # spelling Fairfax uses (Fort Willard, 16 Dec 2026)
   - interpretative sign
   - wayside exhibit
+  - wayside exhibits         # NPS wording (test list #33 "GRSA Waysides Design-Build", #34 "Wayside Plan and Design")
+  - waysides design
+  - wayside plan
+  - wayside design
+  - interpretive wayside
+  - interpretive waysides
+  - signage style guide      # test list #37, Bellingen "Signage Style Guide Creation"
+  - sign style guide
   - car park signage
   - parking wayfinding
   - digital interactive
@@ -196,3 +204,11 @@ sources:
     # bids at the top: archived results carry no closing cue, but each id is remembered, so one comes up once at most.
     - {name: Fairfax County Park Authority, url: "https://www.fairfaxcounty.gov/procurement/solicitations/parks", region: USA (VA), link_pattern: '/procurement/sites/procurement/files/Assets/(Documents/)?parks/'}
     - {name: Glenview Park District, url: "https://glenviewparks.org/bid-results/", region: USA (IL), link_pattern: 'glenviewparks\.org/wp-content/uploads/'}
+    # Added 16 Dec 2026 from the 45-tender test list (claude/rfp-test-list-data.csv): buyers whose own pages list
+    # tenders. Bellingen posts RFQs and EOIs under "Have Your Say" (test list #37 was there), not on its Tenders page.
+    # Not watchable (tested 16 Dec 2026): Texas A&M (links only to AggieBid and ESBD; ESBD is robots-disallowed),
+    # Monash University (403), City of Auburn Hills (MITN / BidNet only), Shire of Broome (tenders page lists none),
+    # Wicomico County and Valley Metro (OpenGov), SUNY Oneonta (NYS Contract Reporter), Marin CCD (PlanetBids),
+    # City of Elgin (IonWave).
+    - {name: Town of Orleans MA, url: "https://www.orleansma.gov/bids.aspx", region: USA (MA), link_pattern: 'bids\.aspx\?bidID=\d'}
+    - {name: Bellingen Shire Council (Have Your Say), url: "https://www.bellingen.nsw.gov.au/Have-Your-Say", region: Australia (NSW), link_pattern: '/Have-Your-Say/(?!Closed-Consultations)[A-Za-z0-9-]+$'}

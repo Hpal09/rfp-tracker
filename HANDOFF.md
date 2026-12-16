@@ -54,7 +54,7 @@ leads (Madison County's menu item "County Campus Map" matched a keyword). The pa
 | Source | Status | Notes |
 |---|---|---|
 | sam_gov | OK | All new federal notices, pages of 1000, filtered here; 3-day look-back; `max_calls: 5` of ~10/day; one retry after a timeout (#12). API doesn't return archived notices |
-| pages | OK | 28 pages (see config): GETS NZ current + future, UALR, Tri-C, Merced, Washington County, Western Springs, Victoria, East Pilbara, ACT, NT, Tasmania open + future, Lee's Summit MO, Seabrook TX, Cleveland Heights OH, SEPTA, Stockton University, Spokane airport, Madison County NY, Little Canada MN, Sleepy Hollow NY, Medina NY, Atlanta Regional Commission, Cowlitz Tribe, Ocean County College, Fairfax County Park Authority, Glenview Park District. The best source by far |
+| pages | OK | 30 pages (see config): GETS NZ current + future, UALR, Tri-C, Merced, Washington County, Western Springs, Victoria, East Pilbara, ACT, NT, Tasmania open + future, Lee's Summit MO, Seabrook TX, Cleveland Heights OH, SEPTA, Stockton University, Spokane airport, Madison County NY, Little Canada MN, Sleepy Hollow NY, Medina NY, Atlanta Regional Commission, Cowlitz Tribe, Ocean County College, Fairfax County Park Authority, Glenview Park District, Town of Orleans MA, Bellingen (Have Your Say). The best source by far |
 
 ## Source review (16 Dec 2026, #13)
 Rule (16 Dec 2026): every source is live-tested; kept only if it works, removed if not, including ones
@@ -203,8 +203,22 @@ Joliet and the quick quote, but the old rule told them to log undated leads anyw
    the CivicPlus Agenda Centers of Seabrook, Madison County and Little Canada: 570 files, 0 keyword hits (titles like
    "City Council Meeting Agenda"). Matching would mean downloading and reading every agenda PDF, which duplicates the
    Civic IQ meeting signals A2 already reads.
-11. Still open: the 45-tender test list (needs `claude/rfp-test-list-data.csv` from Mark) and a re-check of
-   `code_words` once a few weeks of new SAM.gov notices exist (did a useful 541430 notice get dropped?).
+11. DONE 16 Dec (#20): 45-tender test list (`rfp-test-list-data.csv`, kept outside this repo). Coverage now:
+   of the 42 relevant tenders (3 are Skip fits), the collector would catch 20: 8 on watched buyer pages (Seabrook,
+   UALR, Tri-C, Merced, Washington County, East Pilbara, Orleans, Bellingen), 9 on SAM.gov (all federal ones except
+   "ArcGIS Indoors", a Stretch with no keyword), 3 on GETS. Orleans is counted although the list names COMMBUYS as
+   its platform; that its own CivicPlus page carried the RFP too is not confirmed. The other 22 sit on login, script
+   or blocked portals (OpenGov x4, BidNet x2, Jaggaer x2, PlanetBids, IonWave, Bonfire, MITN, NYSCR, Georgia
+   Procurement Registry, AusTender, QTenders, ESBD/AggieBid, Marin County 403, Monash 403, planning.org 404, unknown
+   x2): the collector can't read them, so they rely on A2's alert emails and Civic IQ.
+   Added from it: Town of Orleans MA and Bellingen "Have Your Say" (where its RFQs are posted) pages; keywords
+   "wayside exhibits", "waysides design", "wayside plan", "wayside design", "interpretive wayside(s)" (test list
+   #33, #34) and "signage style guide", "sign style guide" (#37). Dry run with them: 30 pages OK, 882 rows, kept
+   unchanged at 9, so no new noise. Not watchable (tested): Texas A&M, Monash, Auburn Hills, Broome, Wicomico,
+   Valley Metro, SUNY Oneonta, Marin CCD, Elgin. Not caught by keywords, on purpose: #12 Helena College website
+   redesign ("website redesign" would pull in many agency websites) and Stretch items #30, #38, #39.
+12. Still open: re-check `code_words` once a few weeks of new SAM.gov notices exist (did a useful 541430 notice
+   get dropped?).
 
 ## Tracker note
 16 Dec: Fort Willard (Fairfax County Park Authority, pipeline row `url-f7b40f4c2b76093c76cbf0c3`) deadline changed
@@ -224,5 +238,5 @@ by hand from 2026-12-17 to 2027-01-14, as the official page shows, on Himanshu's
   prompt update.
 
 ## Tests
-`python -m pytest -q` (44 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
+`python -m pytest -q` (45 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
 live pages. The workflow runs the tests before collecting, so a failing test stops the daily run.
