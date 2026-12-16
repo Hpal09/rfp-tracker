@@ -32,6 +32,7 @@ SAM.gov API key. Manual workflow runs skip SAM.gov unless asked, so testing can'
 | #5 | 16 Dec | SAM.gov no longer keeps NAICS 541370 or PSC T099 notices on the code alone (16 kept 2 Nov to 15 Dec, none fitted). 541430 still kept by code |
 | #6 | 16 Dec | Page watcher reads each row's closing date and skips rows already closed (see below) |
 | #7 | 16 Dec | 7 more buyer bids pages; new per-page `link_pattern` option |
+| #22 | 17 Dec | 5 state municipal league RFP boards watched (Oklahoma, Minnesota, Oregon, North Carolina, Vermont); "View the RFP" and "city's website" count as generic labels; a generic link with no project text above takes its own long paragraph |
 | #20 | 16 Dec | Fairfax County Park Authority and Glenview Park District watched: a generic link outside any row takes the paragraphs above it; struck-through text ignored; "interpretative" spelling added to keywords; civic-scraper tested and dropped |
 | #16 | 16 Dec | 6 more buyer bids pages from the tracker's Skipped rows (Lee's Summit, Seabrook, Cleveland Heights, SEPTA, Stockton, Spokane airport); generic links inside a card `<li>` take the card's text |
 | #15 | 16 Dec | AU state portals: ACT, NT and Tasmania (open + future) public tender lists watched; QLD, WA, SA not (see below) |
@@ -54,7 +55,7 @@ leads (Madison County's menu item "County Campus Map" matched a keyword). The pa
 | Source | Status | Notes |
 |---|---|---|
 | sam_gov | OK | All new federal notices, pages of 1000, filtered here; 3-day look-back; `max_calls: 5` of ~10/day; one retry after a timeout (#12). API doesn't return archived notices |
-| pages | OK | 30 pages (see config): GETS NZ current + future, UALR, Tri-C, Merced, Washington County, Western Springs, Victoria, East Pilbara, ACT, NT, Tasmania open + future, Lee's Summit MO, Seabrook TX, Cleveland Heights OH, SEPTA, Stockton University, Spokane airport, Madison County NY, Little Canada MN, Sleepy Hollow NY, Medina NY, Atlanta Regional Commission, Cowlitz Tribe, Ocean County College, Fairfax County Park Authority, Glenview Park District, Town of Orleans MA, Bellingen (Have Your Say). The best source by far |
+| pages | OK | 35 pages (see config): GETS NZ current + future, UALR, Tri-C, Merced, Washington County, Western Springs, Victoria, East Pilbara, ACT, NT, Tasmania open + future, Lee's Summit MO, Seabrook TX, Cleveland Heights OH, SEPTA, Stockton University, Spokane airport, Madison County NY, Little Canada MN, Sleepy Hollow NY, Medina NY, Atlanta Regional Commission, Cowlitz Tribe, Ocean County College, Fairfax County Park Authority, Glenview Park District, Town of Orleans MA, Bellingen (Have Your Say), municipal league RFP boards of OK, MN, OR, NC, VT. The best source by far |
 
 ## Source review (16 Dec 2026, #13)
 Rule (16 Dec 2026): every source is live-tested; kept only if it works, removed if not, including ones
@@ -217,8 +218,23 @@ Joliet and the quick quote, but the old rule told them to log undated leads anyw
    unchanged at 9, so no new noise. Not watchable (tested): Texas A&M, Monash, Auburn Hills, Broome, Wicomico,
    Valley Metro, SUNY Oneonta, Marin CCD, Elgin. Not caught by keywords, on purpose: #12 Helena College website
    redesign ("website redesign" would pull in many agency websites) and Stretch items #30, #38, #39.
-12. Still open: re-check `code_words` once a few weeks of new SAM.gov notices exist (did a useful 541430 notice
-   get dropped?).
+12. DONE 17 Dec (#22): state municipal league RFP boards. Why: a deep web search on 17 Dec found one open Direct
+   fit the system missed, the City of Cushing OK citywide wayfinding and signage RFQ (due 16 Dec 5:00 pm CST),
+   posted only on the Oklahoma Municipal League's classifieds, not on any portal (Afton MN's map RFP in October was
+   likewise only on the League of Minnesota Cities board). Small towns post RFQs on these boards instead of portals,
+   so portal registrations can't catch them. Watched now: Oklahoma (classifieds, mostly jobs; keywords filter them),
+   Minnesota, Oregon, North Carolina, Vermont. Not usable: Kansas, Maine, South Dakota, Idaho, Kentucky (403); Iowa
+   (list built by script); Michigan (RFPs only to Business Alliance members); Pennsylvania (no public list); no
+   public board found for Texas, Wisconsin, Colorado, Massachusetts, New Jersey, Missouri, Arkansas, Nebraska,
+   Montana, Virginia, Georgia, Washington, Arizona, Utah. Parser: "View the RFP" and "city's website" are generic
+   labels; a generic link with nothing above it takes its own paragraph if that is 40+ characters longer (Minnesota
+   puts the whole RFP in one paragraph). Replay of 33 saved pages: only Minnesota and Oregon changed. A first try
+   that also read `aria-label` was dropped: it made UALR's logo link an item. Dry run: 35 pages OK, 919 rows.
+   The rest of that deep search: Downtown Davenport IA wayfinding (closed 13 Nov, own site), Frankston VIC
+   (fabrication only), UFV (Canada); everything else was already in the tracker.
+13. Still open: re-check `code_words` once a few weeks of new SAM.gov notices exist (did a useful 541430 notice
+   get dropped?). Scheduled: a one-time cloud task runs this check at 9:06 am Sydney on 13 Jan 2027
+   (https://claude.ai/code/routines/trig_01TScTotfKACf6dHWMYQfCua) and opens a PR only if a useful notice was dropped.
 
 ## Tracker note
 16 Dec: Fort Willard (Fairfax County Park Authority, pipeline row `url-f7b40f4c2b76093c76cbf0c3`) deadline changed
@@ -238,5 +254,5 @@ by hand from 2026-12-17 to 2027-01-14, as the official page shows, on Himanshu's
   prompt update.
 
 ## Tests
-`python -m pytest -q` (45 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
+`python -m pytest -q` (47 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
 live pages. The workflow runs the tests before collecting, so a failing test stops the daily run.

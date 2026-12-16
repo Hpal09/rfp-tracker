@@ -574,3 +574,38 @@ def test_test_list_titles_missed_before_now_match():
     assert c.match("Antietam National Battlefield Wayside Plan and Design", kw, ex)
     assert c.match("Request For Quotation: Signage Style Guide Creation", kw, ex)
     assert not c.match("Wayside Horn System Maintenance", kw, ex)       # rail equipment stays out
+
+
+def test_league_rfp_paragraph_with_city_website_link_is_titled_by_the_paragraph():
+    # League of Minnesota Cities (real markup, trimmed): one paragraph per RFP, link text only "city's website"
+    html = """<h2>Requests for Proposals (RFPs)</h2>
+      <p><a href="https://www.lmc.org/marketplace/how-to-advertise-marketplace/">Instructions to submit RFPs for this site.</a></p>
+      <p>DOWNTOWN WAYFINDING PLAN. The City of Hopkins is seeking proposals for a downtown wayfinding and signage design plan.
+         The RFP can be found on the <a href="https://www.hopkinsmn.com/1260/Wayfinding-RFP">city&#8217;s website.</a>
+         Proposals are due by 4:30 p.m. on Friday, Jan. 29, 2027.</p>
+      <p>2050 COMPREHENSIVE PLAN UPDATE. The City of South St. Paul is seeking proposals for its plan update.
+         The RFP can be found on the <a href="https://www.southstpaulmn.gov/1166/2050-Comprehensive-Plan-Update-RFP">city&#8217;s website.</a>
+         Proposals are due by 4:30 p.m. on Monday, Dec. 14, 2026.</p>"""
+    class H:
+        def get(self, url, check_robots=False, **kw):
+            r = FakeResp(); r.text = html; return r
+    items, _, per = c.src_pages(H(), [_config_page("League of Minnesota Cities RFPs")], dt.date(2026, 12, 17))
+    assert per[0]["closed"] == 1                                       # South St. Paul (14 Dec) skipped
+    assert [i["title"][:26] for i in items] == ["DOWNTOWN WAYFINDING PLAN. "]
+    assert items[0]["closing"] == "2027-01-29"
+
+
+def test_league_rfp_bold_title_paragraph_then_view_the_rfp():
+    # League of Oregon Cities (real markup, trimmed): bold title paragraph, then a description ending in "View the RFP"
+    html = """<p>Cities can post an RFP at no charge: <a href="mailto:loc@orcities.org">loc@orcities.org</a>.</p>
+      <p>Looking for procurement RFPs? Visit the <a href="https://www.orcities.org/programs-services/services/npp">NPPGov Procurement page</a></p>
+      <p><strong>City of Elgin - Parks Wayfinding Signage Plan</strong></p>
+      <p>The City of Elgin is seeking proposals from park design firms. <a href="https://www.orcities.org/download_file/view/ee02998b/338">View the RFP&nbsp;</a></p>
+      <p><strong>City of Depoe Bay - Accounting Services</strong></p>
+      <p>The City of Depoe Bay is seeking proposals. <a href="https://www.orcities.org/download_file/view/53f558c1/338">View the RFP</a></p>"""
+    class H:
+        def get(self, url, check_robots=False, **kw):
+            r = FakeResp(); r.text = html; return r
+    items, _, _ = c.src_pages(H(), [_config_page("League of Oregon Cities RFPs")], dt.date(2026, 12, 17))
+    assert [i["title"][:45] for i in items] == ["City of Elgin - Parks Wayfinding Signage Plan",
+                                                "City of Depoe Bay - Accounting Services The C"]
