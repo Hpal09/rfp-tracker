@@ -523,6 +523,9 @@ def src_pages(http: Http, cfg: list, today: dt.date):
         pages = range(1, int(pg.get("max_pages", 1)) + 1) if "{page}" in pg["url"] else [None]
         seen_links = set()
         where = f"Link on {pg.get('name', '')} page {pg['url'].replace('{page}', '1')}"
+        # optional: only links whose address matches (e.g. CivicPlus "bids.aspx?bidID="), so the
+        # site's menus and footers ("County Campus Map") never become leads
+        only = re.compile(pg["link_pattern"], re.I) if pg.get("link_pattern") else None
         for n in pages:
             url = pg["url"].replace("{page}", str(n)) if n else pg["url"]
             try:
@@ -535,6 +538,8 @@ def src_pages(http: Http, cfg: list, today: dt.date):
             picked, order = {}, []
             for href, text, row_key, ctx in parser.rows():
                 if not href or href.startswith(("mailto:", "javascript:", "#", "tel:")):
+                    continue
+                if only and not only.search(urllib.parse.urljoin(url, href)):
                     continue
                 if not _meaningful(text) and len(ctx) < 8:
                     continue

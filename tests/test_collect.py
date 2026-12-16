@@ -408,3 +408,26 @@ def test_pages_skip_rows_whose_closing_date_has_passed():
     assert by["fb-27-020.pdf"]["closing"] == "2027-01-22"    # open: closing date kept on the lead
     assert by["7"]["closing"] == ""                          # no date in the row: kept, closing unknown
     assert "1 closed rows skipped" in note
+
+
+def test_pages_link_pattern_ignores_menus():
+    # CivicPlus bids page: the menu has "County Campus Map", which matches a keyword but is not a bid
+    html = """<nav><ul><li><a href="/map">County Campus Map</a></li><li><a href="/agendas">Agendas</a></li></ul></nav>
+      <div class="bidItems"><a href="bids.aspx?bidID=471">RFP 14-26 Campus Wayfinding Signage Design</a></div>"""
+    class H:
+        def get(self, url, check_robots=False, **kw):
+            r = FakeResp(); r.text = html; return r
+    pg = {"name": "Madison County NY", "url": "https://www.madisoncounty.ny.gov/bids.aspx", "region": "USA (NY)"}
+    found, _ = c.run({**CFG, "sources": {"pages": [pg]}}, TODAY, http=H(), fetchers={"pages": c.src_pages})
+    assert "County Campus Map" in {f["title"] for f in found}          # without a pattern the menu leaks in
+    found, _ = c.run({**CFG, "sources": {"pages": [{**pg, "link_pattern": r"bids\.aspx\?bidID=\d"}]}}, TODAY,
+                     http=H(), fetchers={"pages": c.src_pages})
+    assert [f["title"] for f in found] == ["RFP 14-26 Campus Wayfinding Signage Design"]
+    assert found[0]["url"] == "https://www.madisoncounty.ny.gov/bids.aspx?bidID=471"
+
+
+def test_every_page_link_pattern_compiles():
+    import re
+    for pg in CFG["sources"]["pages"]:
+        if pg.get("link_pattern"):
+            re.compile(pg["link_pattern"])
