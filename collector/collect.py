@@ -518,7 +518,10 @@ def src_pages(http: Http, cfg: list, today: dt.date):
     (keyword filtering happens in run(), on the link text plus the row text); links outside rows
     are items of their own. robots.txt is checked for every page."""
     out, failed, closed = [], [], 0
+    per_page = []  # one record per watched page; run() adds how many of its items matched (kept)
     for pg in cfg or []:
+        stat = {"name": pg.get("name", pg["url"]), "status": "OK", "items": 0, "closed": 0, "kept": 0, "note": ""}
+        per_page.append(stat)
         # A url with {page} is a paged list: pages 1..max_pages, stopping when a page adds nothing new.
         pages = range(1, int(pg.get("max_pages", 1)) + 1) if "{page}" in pg["url"] else [None]
         seen_links = set()
@@ -532,6 +535,9 @@ def src_pages(http: Http, cfg: list, today: dt.date):
                 r = http.get(url, check_robots=True)
             except Exception as e:
                 failed.append(f"{pg.get('name', pg['url'])} ({_http_reason(e)})")
+                # a paged list that fails after page 1 still has the earlier pages' rows
+                stat["status"] = "PARTIAL" if stat["items"] or stat["closed"] else "FAILED"
+                stat["note"] = (f"page {n}: " if n and n > 1 else "") + _http_reason(e)
                 break
             parser = _Links(); parser.feed(r.text); parser.close()
             # one item per row: its first meaningful link, else its first link
@@ -560,7 +566,7 @@ def src_pages(http: Http, cfg: list, today: dt.date):
                 seen_links.add(link); added += 1
                 closing = _row_closing(ctx or text, pg.get("region", ""))
                 if closing and closing < today.isoformat():
-                    closed += 1
+                    closed += 1; stat["closed"] += 1
                     continue  # the row's closing date has passed (UALR, Tri-C keep old bids listed)
                 title = text if _meaningful(text) else ctx[:200]
                 extra = ctx if ctx and ctx != title else ""
@@ -570,12 +576,13 @@ def src_pages(http: Http, cfg: list, today: dt.date):
                 out.append(make("page", key, title=title, buyer=pg.get("name", ""), url=link, closing=closing,
                                 region=pg.get("region", "Not stated"), kind=pg.get("kind", "tender"),
                                 summary=(extra[:300] + " | " if extra else "") + where))
+                out[-1]["_page"] = stat["name"]; stat["items"] += 1
             if n and not added:
                 break
     if failed and len(failed) == len(cfg or []):
         raise RuntimeError("all pages failed: " + ", ".join(failed[:6]))
     return out, (f"{len(cfg or []) - len(failed)} pages OK; {closed} closed rows skipped"
-                 + (f"; failed: {', '.join(failed)}" if failed else ""))
+                 + (f"; failed: {', '.join(failed)}" if failed else "")), per_page
 
 
 def src_austender(http: Http, cfg: dict, today: dt.date):
@@ -624,7 +631,9 @@ def run(cfg: dict, today: dt.date, http: Http | None = None, fetchers: dict | No
             continue
         try:
             res = fn(http, scfg, today)
-            items, note = res if isinstance(res, tuple) else (res, "")
+            items, note, *details = res if isinstance(res, tuple) else (res, "")
+            details = details[0] if details else None  # per-page records (pages source)
+            by_page = {d["name"]: d for d in details or []}
             kept = 0
             sample = [i["title"][:70] for i in items[:3]]
             print(f"[{name}] {len(items)} items; sample: {sample}", file=sys.stderr)
@@ -632,12 +641,17 @@ def run(cfg: dict, today: dt.date, http: Http | None = None, fetchers: dict | No
                 text = it["title"] + " " + it["summary"]
                 hits = match(text, cfg["keywords"], cfg["exclude"])
                 codes = it.pop("code_hits", [])
+                page = by_page.get(it.pop("_page", None))
                 if not hits and codes and not excluded(text, cfg["exclude"]):
                     hits = codes  # our NAICS/PSC code, no exclusion phrase
                 if hits:
                     it["matched"] = hits
                     found.append(it); kept += 1
+                    if page:
+                        page["kept"] += 1
             health.append({"source": name, "status": "OK", "items": len(items), "kept": kept, "note": note[:600]})
+            if details is not None:
+                health[-1]["pages"] = details
         except Exception as e:
             msg = str(e)
             status = "SKIPPED" if msg.startswith("SKIPPED") else "FAILED"
@@ -702,7 +716,11 @@ TRACKER_URL = "https://claude.ai/artifact/4DZuEfmBejjTNLyimLxYv7"
 def render_html(doc: dict) -> str:
     """A small status page only. The Engage RFP tracker is the one place people work from."""
     esc = lambda s: (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
-    health = "".join(f"<li>{esc(h['source'])}: {esc(h['status'])} ({h['kept']} kept of {h['items']}) {esc(h['note'])}</li>" for h in doc["source_health"])
+    def page_list(h):
+        return "" if not h.get("pages") else "<ul>" + "".join(
+            f"<li>{esc(p['name'])}: {esc(p['status'])} ({p['kept']} kept of {p['items']}; {p['closed']} closed) {esc(p['note'])}</li>"
+            for p in h["pages"]) + "</ul>"
+    health = "".join(f"<li>{esc(h['source'])}: {esc(h['status'])} ({h['kept']} kept of {h['items']}) {esc(h['note'])}{page_list(h)}</li>" for h in doc["source_health"])
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Engage collector status</title><meta name="robots" content="noindex">
 <style>body{{font:15px/1.5 system-ui,sans-serif;margin:16px;max-width:760px}}</style></head>

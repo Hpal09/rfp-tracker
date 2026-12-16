@@ -272,7 +272,7 @@ def test_paged_list_stops_when_nothing_new():
             n = int(url.split("page=")[1].split("&")[0]); calls.append(n)
             r = FakeResp(); r.text = pages[n]; return r
     cfg = [{"name": "GETS", "url": "https://www.gets.govt.nz/ExternalIndex.htm?page={page}&orderBy=date", "max_pages": 25}]
-    items, note = c.src_pages(H(), cfg, TODAY)
+    items, note, _ = c.src_pages(H(), cfg, TODAY)
     assert calls == [1, 2, 3]                       # page 3 added nothing new: stop
     assert items[0]["url"] == "https://www.gets.govt.nz/A/ExternalTenderDetails.htm?id=1"
 
@@ -402,7 +402,7 @@ def test_pages_skip_rows_whose_closing_date_has_passed():
         def get(self, url, check_robots=False, **kw):
             r = FakeResp(); r.text = html; return r
     pg = {"name": "UALR", "url": "https://ualr.edu/procurement/bids", "region": "USA (AR)"}
-    items, note = c.src_pages(H(), [pg], dt.date(2026, 12, 16))
+    items, note, _ = c.src_pages(H(), [pg], dt.date(2026, 12, 16))
     by = {i["url"].rsplit("/", 1)[-1]: i for i in items}
     assert "fb-26-016.pdf" not in by                         # closed in April: skipped
     assert by["fb-27-020.pdf"]["closing"] == "2027-01-22"    # open: closing date kept on the lead
@@ -453,3 +453,29 @@ def test_gets_title_edit_keeps_the_same_lead():
     # pages without key: link keep the old link + text id
     other = {k: v for k, v in gets.items() if k != "key"}
     assert ids("745-26-900-PS - Advance notice - Wayfinding Signage Supplier (WSSP) Panel", other) != before
+
+
+def test_pages_health_has_per_page_counts():
+    good = """<table>
+      <tr><td>April 6, 2026 @ 4:00 p.m.</td><td><a href="/b/1">RFP 26-01 Campus Wayfinding Signage Design</a></td></tr>
+      <tr><td>January 22, 2027 @ 1:00 p.m.</td><td><a href="/b/2">RFP 27-02 Interactive Map Platform</a></td></tr>
+      <tr><td>January 29, 2027 @ 1:00 p.m.</td><td><a href="/b/3">IFB 27-03 Pool chemicals</a></td></tr></table>"""
+    class H:
+        def get(self, url, check_robots=False, **kw):
+            if "down" in url:
+                raise http_error(403)
+            if "list" in url and "page=2" in url:
+                raise http_error(503)
+            r = FakeResp(); r.text = good.replace("/b/", f"/{url.rsplit('/', 1)[-1]}/") ; return r
+    pages = [{"name": "Good", "url": "https://a.example.gov/bids", "region": "USA (AR)"},
+             {"name": "Down", "url": "https://down.example.gov/bids", "region": "USA (AR)"},
+             {"name": "List", "url": "https://list.example.gov/open?page={page}", "max_pages": 3, "region": "USA (AR)"}]
+    _, health = c.run({**CFG, "sources": {"pages": pages}}, dt.date(2026, 12, 16),
+                      http=H(), fetchers={"pages": c.src_pages})
+    by = {p["name"]: p for p in health[0]["pages"]}
+    assert by["Good"] == {"name": "Good", "status": "OK", "items": 2, "closed": 1, "kept": 1, "note": ""}
+    assert by["Down"]["status"] == "FAILED" and by["Down"]["items"] == 0 and "403" in by["Down"]["note"]
+    assert by["List"]["status"] == "PARTIAL" and by["List"]["items"] == 2 and by["List"]["note"].startswith("page 2:")
+    assert health[0]["kept"] == sum(p["kept"] for p in by.values()) == 2
+    assert all("_page" not in f for f in c.run({**CFG, "sources": {"pages": pages}}, dt.date(2026, 12, 16),
+                                                http=H(), fetchers={"pages": c.src_pages})[0])
