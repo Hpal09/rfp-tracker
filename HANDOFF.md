@@ -109,12 +109,16 @@ outside this repo; its A1-0 text still describes the v7.1 collector of 2 Nov). T
   the 10 `watchlist` records the collector reads (ARC, Little Canada, Madison County, Ocean County College, East
   Pilbara, SEPTA, Spokane, Stockton, Sleepy Hollow, Western Springs); A2 and Weekly add "collector candidate" to the
   notes of readable buyer lists they save.
-- Second update, written and given to the user to send; check the task prompts to see whether it was applied:
+- Second update, applied 16 Dec (confirmed by the session that edits the tasks; A2 has no expected-leads section):
   the Medina / Ocean "expected" lines above; a date check that replaces the UNDATED LEADS rule (a lead reaches the
   tracker only if an official page shows a closing date of today or later; leads the run can't date go to the
   digest under "UNDATED, NOT LOGGED" and, if likely Direct or Partner, to the 10-minute check, so nothing is missed);
   and a one-time cleanup of three undated Needs checking rows (Denver Airport 0000393628, Texas "Campus Virtual Tour
-  Solution", Lee's Summit RFP-2026-053).
+  Solution", Lee's Summit RFP-2026-053), which runs only on A1 of 17 Dec (Sydney) and is then to be deleted.
+  Also in the prompts: login-blocked leads stay in Need checking only if an official date is visible; the
+  collector's SAM.gov dates count as official; a collector page row's date is enough to decide whether to log but is
+  checked on the page before Pipeline; a page lead with no date is opened on the buyer's page before the date check.
+  (The last two were sent back to the session on 16 Dec; check the A1 prompt to confirm they were added.)
 Why the date check: every undated aggregator lead checked so far was a year or more old (University of Montana x2,
 Francis Marion University 2020, Joliet Junior College, a tourism website quick quote). The runs had suspected
 Joliet and the quick quote, but the old rule told them to log undated leads anyway.
