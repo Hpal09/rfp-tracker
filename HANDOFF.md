@@ -32,6 +32,7 @@ SAM.gov API key. Manual workflow runs skip SAM.gov unless asked, so testing can'
 | #5 | 16 Dec | SAM.gov no longer keeps NAICS 541370 or PSC T099 notices on the code alone (16 kept 2 Nov to 15 Dec, none fitted). 541430 still kept by code |
 | #6 | 16 Dec | Page watcher reads each row's closing date and skips rows already closed (see below) |
 | #7 | 16 Dec | 7 more buyer bids pages; new per-page `link_pattern` option |
+| #20 | 16 Dec | Fairfax County Park Authority and Glenview Park District watched: a generic link outside any row takes the paragraphs above it; struck-through text ignored; "interpretative" spelling added to keywords; civic-scraper tested and dropped |
 | #16 | 16 Dec | 6 more buyer bids pages from the tracker's Skipped rows (Lee's Summit, Seabrook, Cleveland Heights, SEPTA, Stockton, Spokane airport); generic links inside a card `<li>` take the card's text |
 | #15 | 16 Dec | AU state portals: ACT, NT and Tasmania (open + future) public tender lists watched; QLD, WA, SA not (see below) |
 
@@ -53,7 +54,7 @@ leads (Madison County's menu item "County Campus Map" matched a keyword). The pa
 | Source | Status | Notes |
 |---|---|---|
 | sam_gov | OK | All new federal notices, pages of 1000, filtered here; 3-day look-back; `max_calls: 5` of ~10/day; one retry after a timeout (#12). API doesn't return archived notices |
-| pages | OK | 26 pages (see config): GETS NZ current + future, UALR, Tri-C, Merced, Washington County, Western Springs, Victoria, East Pilbara, ACT, NT, Tasmania open + future, Lee's Summit MO, Seabrook TX, Cleveland Heights OH, SEPTA, Stockton University, Spokane airport, Madison County NY, Little Canada MN, Sleepy Hollow NY, Medina NY, Atlanta Regional Commission, Cowlitz Tribe, Ocean County College. The best source by far |
+| pages | OK | 28 pages (see config): GETS NZ current + future, UALR, Tri-C, Merced, Washington County, Western Springs, Victoria, East Pilbara, ACT, NT, Tasmania open + future, Lee's Summit MO, Seabrook TX, Cleveland Heights OH, SEPTA, Stockton University, Spokane airport, Madison County NY, Little Canada MN, Sleepy Hollow NY, Medina NY, Atlanta Regional Commission, Cowlitz Tribe, Ocean County College, Fairfax County Park Authority, Glenview Park District. The best source by far |
 
 ## Source review (16 Dec 2026, #13)
 Rule (16 Dec 2026): every source is live-tested; kept only if it works, removed if not, including ones
@@ -97,6 +98,8 @@ new format: only `sam_gov` and `pages`, 26 pages OK with per-page records, 858 r
    `url-dd719931cf55401741d065eb`). Medina and Ocean rows show no closing date, so they stay published for up to
    21 days; nothing to fix.
 4. Stockton addenda and Spokane cards titled "Closed ..." may come up once as leads. They are not new tenders.
+   From #20: Fort Willard (Fairfax, pipeline `url-f7b40f4c2b76093c76cbf0c3`, closing 2027-01-14) comes up once as a
+   lead; it is already in Pipeline. Glenview's archived results may come up once each if one matches a keyword.
 5. The A1 digest's SOURCE HEALTH should show "Collector/pages: 26 OK" and list only pages that are not OK.
 
 ## Scheduled run prompts (16 Dec)
@@ -189,8 +192,19 @@ Joliet and the quick quote, but the old rule told them to log undated leads anyw
 
    0 keyword hits on the day (general government lists; they are for coverage). Live dry run: 20 pages OK, 787 rows,
    `published` and `new_today` unchanged. Leads from NT and Tasmania carry no closing date; the tracker check adds it.
-9. Low: biglocalnews `civic-scraper` for council agendas (overlaps Civic IQ signals); Fairfax County Parks needs the
-   watcher to tie a paragraph to the links after it.
+9. DONE 16 Dec (#20): Fairfax County Parks and Glenview Park District now watched. A generic link outside any table
+   row or list item ("Advertisement for Bid", "View Bid Information", "Bid Addendum"; navigation labels like
+   "Learn more" excluded) takes the paragraphs and headings printed above it, back to the previous link block, plus
+   its own paragraph. Links in one paragraph are one lead. Struck-through text (`<s>`, `<del>`, `<strike>`) is
+   ignored, because Fairfax strikes old due dates. A time may now be followed by "prevailing local time, Thursday,"
+   before its date. Replay of 26 saved pages: only Fairfax and Glenview changed. Fairfax gives Fort Willard, closing
+   2027-01-14, and skips Rock Hill (3 Dec). Keyword "interpretative signage" added (Fort Willard's spelling).
+10. DROPPED 16 Dec (#20): biglocalnews `civic-scraper`. It lists council agenda files by meeting name. Live test of
+   the CivicPlus Agenda Centers of Seabrook, Madison County and Little Canada: 570 files, 0 keyword hits (titles like
+   "City Council Meeting Agenda"). Matching would mean downloading and reading every agenda PDF, which duplicates the
+   Civic IQ meeting signals A2 already reads.
+11. Still open: the 45-tender test list (needs `claude/rfp-test-list-data.csv` from Mark) and a re-check of
+   `code_words` once a few weeks of new SAM.gov notices exist (did a useful 541430 notice get dropped?).
 
 ## Tracker note
 16 Dec: Fort Willard (Fairfax County Park Authority, pipeline row `url-f7b40f4c2b76093c76cbf0c3`) deadline changed
@@ -210,5 +224,5 @@ by hand from 2026-12-17 to 2027-01-14, as the official page shows, on Himanshu's
   prompt update.
 
 ## Tests
-`python -m pytest -q` (41 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
+`python -m pytest -q` (44 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
 live pages. The workflow runs the tests before collecting, so a failing test stops the daily run.

@@ -520,3 +520,48 @@ def test_short_menu_words_do_not_merge_into_the_menu_group():
     p = c._Links(); p.feed(html); p.close()
     rows = {href: ctx for href, text, key, ctx in p.rows()}
     assert rows["/tender/search"] == "Search"                          # stays its own item, as before
+
+
+def test_generic_link_below_its_project_paragraphs_takes_their_text():
+    # Fairfax County Park Authority (real markup, trimmed): project text in paragraphs above links that only say
+    # "Advertisement for Bid" / "Bid Addendum"; the old due date is struck through; an email link mid-project
+    html = """<p>The following solicitations are open with the Fairfax County Park Authority.</p>
+      <h2><strong>Construction Solicitations</strong></h2>
+      <p><strong>Project:</strong> Fort Willard Historic Site - Interactive Interpretative Signage<br>
+      Proposal Due: 2:00 p.m. prevailing local time, <s>Thursday, December 17, 2026</s> <strong>Thursday, January 14, 2027</strong></p>
+      <p><a href="/procurement/sites/procurement/files/Assets/Documents/parks/Advertisement%20for%20Bid-Signage-Fort%20Willard.pdf">Advertisement for Bid</a><br>
+         <a href="/procurement/sites/procurement/files/Assets/Documents/parks/Bid%20Addendum-1-Fort%20Willard%20.pdf">Bid Addendum</a></p>
+      <p>______________________________</p>
+      <p><strong><u>Project:</u></strong> Rock Hill Park Multi-Use Fields Construction.</p>
+      <p><strong><u>Bids due date/time and location:</u></strong> Bids are to be submitted until 2:00 p.m. prevailing local time, Thursday, December 3, 2026.</p>
+      <p><strong><u>Bid Documents:</u></strong> by emailing <a href="mailto:pm@fairfaxcounty.gov">pm@fairfaxcounty.gov</a> commencing Tuesday, November 10, 2026.</p>
+      <p><a href="/procurement/sites/procurement/files/Assets/parks/Advertisement%20for%20Bid%20Rock%20Hill.pdf">Advertisement for Bid</a></p>"""
+    class H:
+        def get(self, url, check_robots=False, **kw):
+            r = FakeResp(); r.text = html; return r
+    items, _, per = c.src_pages(H(), [_config_page("Fairfax County Park Authority")], dt.date(2026, 12, 18))
+    assert per[0]["closed"] == 1                                       # Rock Hill (due 3 Dec) skipped
+    assert len(items) == 1                                             # Fort Willard: advertisement + addendum = one lead
+    assert "Fort Willard Historic Site - Interactive Interpretative Signage" in items[0]["title"]
+    assert items[0]["closing"] == "2027-01-14"                         # the struck-through 17 Dec is ignored
+    assert items[0]["url"].endswith("Advertisement%20for%20Bid-Signage-Fort%20Willard.pdf")
+
+
+def test_generic_link_paragraph_rule_reads_the_due_date_in_the_links_own_paragraph():
+    # Glenview Park District (real markup, trimmed): heading, description paragraph, then "Sealed bids are due ... View Bid Information"
+    html = """<div class="card"><h4><button>Park Center Interior Signage Installation</button></h4>
+      <div class="card-body"><p>The Glenview Park District is seeking sealed bids for new interior wayfinding signage throughout Park Center.</p>
+      <p>Sealed bids are due by <strong>1 p.m. on Tuesday, January 12, 2027. </strong>
+         <a href="https://glenviewparks.org/wp-content/uploads/2026/12/ParkCenter_Wayfinding.pdf">View Bid Information</a></p></div></div>"""
+    p = c._Links(); p.feed(html); p.close()
+    [(href, text, key, ctx)] = list(p.rows())
+    assert ctx.startswith("Park Center Interior Signage Installation The Glenview Park District")
+    assert c._row_closing(ctx, "USA (IL)") == "2027-01-12"
+
+
+def test_navigation_labels_do_not_take_the_paragraphs_above():
+    # Tri-C: a "Learn more" link under a programme blurb is navigation, not a bid
+    html = "<h3>Workforce Training</h3><p>Tri-C's Workforce Training provides training.</p><p><a href='/programs/#workforce'>Learn more</a></p>"
+    p = c._Links(); p.feed(html); p.close()
+    [(href, text, key, ctx)] = list(p.rows())
+    assert key is None and "Workforce" not in ctx
