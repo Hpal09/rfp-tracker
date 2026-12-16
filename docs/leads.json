@@ -1,62 +1,356 @@
 {
-  "generated_at": "2026-12-15T14:38:53+00:00",
+  "generated_at": "2026-12-16T05:04:20+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
-      "status": "OK",
-      "items": 1676,
-      "kept": 3,
-      "note": "3 calls, 2120 notices posted, 444 award/other skipped"
-    },
-    {
-      "source": "grants_gov",
-      "status": "OK",
-      "items": 213,
-      "kept": 0,
-      "note": ""
-    },
-    {
-      "source": "nsw_etendering",
-      "status": "OFF",
+      "status": "SKIPPED",
       "items": 0,
       "kept": 0,
-      "note": ""
-    },
-    {
-      "source": "legistar",
-      "status": "OFF",
-      "items": 0,
-      "kept": 0,
-      "note": ""
-    },
-    {
-      "source": "rss",
-      "status": "OK",
-      "items": 0,
-      "kept": 0,
-      "note": "0 feeds OK"
+      "note": "SKIPPED: manual run without SAM inputs (keeps the ~10 calls a day for the scheduled run)"
     },
     {
       "source": "pages",
       "status": "OK",
-      "items": 1535,
-      "kept": 3,
-      "note": "11 pages OK"
-    },
-    {
-      "source": "austender",
-      "status": "OFF",
-      "items": 0,
-      "kept": 0,
-      "note": ""
+      "items": 858,
+      "kept": 8,
+      "note": "26 pages OK; 124 closed rows skipped",
+      "pages": [
+        {
+          "name": "GETS (NZ) current tenders",
+          "status": "OK",
+          "items": 309,
+          "closed": 0,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "GETS (NZ) future procurement opportunities",
+          "status": "OK",
+          "items": 44,
+          "closed": 0,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "University of Arkansas at Little Rock",
+          "status": "OK",
+          "items": 87,
+          "closed": 13,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "Cuyahoga Community College (Tri-C)",
+          "status": "OK",
+          "items": 75,
+          "closed": 52,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "Merced Community College District",
+          "status": "OK",
+          "items": 2,
+          "closed": 56,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "Washington County MN",
+          "status": "OK",
+          "items": 9,
+          "closed": 0,
+          "kept": 1,
+          "note": ""
+        },
+        {
+          "name": "Village of Western Springs",
+          "status": "OK",
+          "items": 0,
+          "closed": 0,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "Buying for Victoria current tenders",
+          "status": "OK",
+          "items": 87,
+          "closed": 0,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "Shire of East Pilbara",
+          "status": "OK",
+          "items": 3,
+          "closed": 0,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "ACT Government Tenders",
+          "status": "OK",
+          "items": 11,
+          "closed": 0,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "NT Government Tenders Online",
+          "status": "OK",
+          "items": 35,
+          "closed": 0,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "Tenders Tasmania open for bids",
+          "status": "OK",
+          "items": 31,
+          "closed": 0,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "Tenders Tasmania future opportunities",
+          "status": "OK",
+          "items": 35,
+          "closed": 0,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "Madison County NY",
+          "status": "OK",
+          "items": 1,
+          "closed": 0,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "City of Little Canada MN",
+          "status": "OK",
+          "items": 0,
+          "closed": 0,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "Village of Sleepy Hollow NY",
+          "status": "OK",
+          "items": 1,
+          "closed": 0,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "Village of Medina NY",
+          "status": "OK",
+          "items": 9,
+          "closed": 0,
+          "kept": 3,
+          "note": ""
+        },
+        {
+          "name": "Atlanta Regional Commission",
+          "status": "OK",
+          "items": 9,
+          "closed": 3,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "Cowlitz Indian Tribe",
+          "status": "OK",
+          "items": 5,
+          "closed": 0,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "Ocean County College",
+          "status": "OK",
+          "items": 34,
+          "closed": 0,
+          "kept": 1,
+          "note": ""
+        },
+        {
+          "name": "City of Lee's Summit MO",
+          "status": "OK",
+          "items": 3,
+          "closed": 0,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "City of Seabrook TX",
+          "status": "OK",
+          "items": 1,
+          "closed": 0,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "City of Cleveland Heights OH",
+          "status": "OK",
+          "items": 2,
+          "closed": 0,
+          "kept": 2,
+          "note": ""
+        },
+        {
+          "name": "SEPTA",
+          "status": "OK",
+          "items": 42,
+          "closed": 0,
+          "kept": 1,
+          "note": ""
+        },
+        {
+          "name": "Stockton University",
+          "status": "OK",
+          "items": 8,
+          "closed": 0,
+          "kept": 0,
+          "note": ""
+        },
+        {
+          "name": "Spokane International Airport",
+          "status": "OK",
+          "items": 15,
+          "closed": 0,
+          "kept": 0,
+          "note": ""
+        }
+      ]
     }
   ],
   "counts": {
-    "published": 10,
-    "new_today": 4
+    "published": 15,
+    "new_today": 7
   },
   "leads": [
+    {
+      "id": "page-101b7d72605538f7",
+      "source": "page",
+      "kind": "tender",
+      "title": "NY Forward Wayfinding Signage RFP",
+      "buyer": "Village of Medina NY",
+      "region": "USA (NY)",
+      "url": "https://villagemedina.gov/wp-content/uploads/2026/05/NY-Forward-Wayfinding-Signage-RFP-1.doc",
+      "posted": "",
+      "closing": "",
+      "summary": "Link on Village of Medina NY page https://villagemedina.gov/category/public-notice/",
+      "matched": [
+        "wayfinding"
+      ],
+      "first_seen": "2026-12-16",
+      "new_today": true
+    },
+    {
+      "id": "page-0a22090cd7408d1e",
+      "source": "page",
+      "kind": "tender",
+      "title": "NY Forward Wayfinding Signage Work Plan",
+      "buyer": "Village of Medina NY",
+      "region": "USA (NY)",
+      "url": "https://villagemedina.gov/wp-content/uploads/2026/05/NY-Forward-Wayfinding-Signage-Work-Plan.pdf",
+      "posted": "",
+      "closing": "",
+      "summary": "Link on Village of Medina NY page https://villagemedina.gov/category/public-notice/",
+      "matched": [
+        "wayfinding"
+      ],
+      "first_seen": "2026-12-16",
+      "new_today": true
+    },
+    {
+      "id": "page-53a45b6cc5a2051d",
+      "source": "page",
+      "kind": "tender",
+      "title": "Q&A Wayfinding Signage",
+      "buyer": "Village of Medina NY",
+      "region": "USA (NY)",
+      "url": "https://villagemedina.gov/wp-content/uploads/2026/05/QA-Wayfinding-Signage.pdf",
+      "posted": "",
+      "closing": "",
+      "summary": "Link on Village of Medina NY page https://villagemedina.gov/category/public-notice/",
+      "matched": [
+        "wayfinding"
+      ],
+      "first_seen": "2026-12-16",
+      "new_today": true
+    },
+    {
+      "id": "page-37be656e90676b9c",
+      "source": "page",
+      "kind": "tender",
+      "title": "Wayfinding Signage Refacing Project",
+      "buyer": "Ocean County College",
+      "region": "USA (NJ)",
+      "url": "https://www.ocean.edu/wp-content/uploads/2026/09/Notice-to-Bidders-B-1799-Wayfinding-Signage-Refacing-Project.pdf",
+      "posted": "",
+      "closing": "",
+      "summary": "Notice to Bidders B-1799 Wayfinding Signage Refacing Project | Link on Ocean County College page https://www.ocean.edu/public-notices/",
+      "matched": [
+        "wayfinding"
+      ],
+      "first_seen": "2026-12-16",
+      "new_today": true
+    },
+    {
+      "id": "page-30e1c31a20c85c30",
+      "source": "page",
+      "kind": "tender",
+      "title": "Citywide Wayfinding System Design Services RFQ",
+      "buyer": "City of Cleveland Heights OH",
+      "region": "USA (OH)",
+      "url": "https://www.clevelandheights.gov/DocumentCenter/View/24740",
+      "posted": "",
+      "closing": "",
+      "summary": "Download: Citywide Wayfinding System Design Services RFQ (PDF) | Link on City of Cleveland Heights OH page https://www.clevelandheights.gov/881/Request-For-Proposals",
+      "matched": [
+        "wayfinding"
+      ],
+      "first_seen": "2026-12-16",
+      "new_today": true
+    },
+    {
+      "id": "page-3e66adc927cf7fe1",
+      "source": "page",
+      "kind": "tender",
+      "title": "Citywide Wayfinding System Design Services RFQ Questions and Responses",
+      "buyer": "City of Cleveland Heights OH",
+      "region": "USA (OH)",
+      "url": "https://www.clevelandheights.gov/DocumentCenter/View/24890",
+      "posted": "",
+      "closing": "",
+      "summary": "Questions & Responses: Citywide Wayfinding System Design Services RFQ Questions and Responses (PDF) | Link on City of Cleveland Heights OH page https://www.clevelandheights.gov/881/Request-For-Proposals",
+      "matched": [
+        "wayfinding"
+      ],
+      "first_seen": "2026-12-16",
+      "new_today": true
+    },
+    {
+      "id": "page-e53b86cdf85d6f1c",
+      "source": "page",
+      "kind": "tender",
+      "title": "Metro Wayfinding and Signage Replacement \u2013 Phase 1.2",
+      "buyer": "SEPTA",
+      "region": "USA (PA)",
+      "url": "https://wwww.septa.org/procurement/bids/metro-wayfinding-and-signage-replacement-phase-1-2/",
+      "posted": "",
+      "closing": "",
+      "summary": "26-00269-ATXR: Metro Wayfinding and Signage Replacement \u2013 Phase 1.2 | Link on SEPTA page https://wwww.septa.org/procurement/bids/page/1/",
+      "matched": [
+        "wayfinding"
+      ],
+      "first_seen": "2026-12-16",
+      "new_today": true
+    },
     {
       "id": "sam_gov-13370ade877a54a9",
       "source": "sam_gov",
@@ -72,7 +366,7 @@
         "code:T099"
       ],
       "first_seen": "2026-12-15",
-      "new_today": true
+      "new_today": false
     },
     {
       "id": "sam_gov-2c9ae07e039dce5f",
@@ -89,7 +383,7 @@
         "code:541430"
       ],
       "first_seen": "2026-12-15",
-      "new_today": true
+      "new_today": false
     },
     {
       "id": "sam_gov-6c0c70664283481f",
@@ -107,7 +401,7 @@
         "code:T099"
       ],
       "first_seen": "2026-12-15",
-      "new_today": true
+      "new_today": false
     },
     {
       "id": "page-11b6a507c0ed7de7",
@@ -124,7 +418,7 @@
         "wayfinding"
       ],
       "first_seen": "2026-12-15",
-      "new_today": true
+      "new_today": false
     },
     {
       "id": "sam_gov-fd20f113a1b70a60",
@@ -192,40 +486,6 @@
         "code:541370"
       ],
       "first_seen": "2026-12-06",
-      "new_today": false
-    },
-    {
-      "id": "sam_gov-63f8f2bc83e3d69b",
-      "source": "sam_gov",
-      "kind": "tender",
-      "title": "JB Andrews Presidential Seal Items",
-      "buyer": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE DISTRICT OF WASHINGTON.FA2860 316 CONS PK",
-      "region": "USA (federal)",
-      "url": "https://sam.gov/opp/a49e334c5ac644359ad2ade94c7c6d15/view",
-      "posted": "2026-11-30",
-      "closing": "2026-12-15",
-      "summary": "Combined Synopsis/Solicitation; sol. FA286027Q0004; NAICS 541430; PSC 7350; set-aside Small Business Set Aside - Total",
-      "matched": [
-        "code:541430"
-      ],
-      "first_seen": "2026-12-01",
-      "new_today": false
-    },
-    {
-      "id": "sam_gov-d1819043bfe0ed43",
-      "source": "sam_gov",
-      "kind": "tender",
-      "title": "JB Andrews Presidential Seal Items",
-      "buyer": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE DISTRICT OF WASHINGTON.FA2860 316 CONS PK",
-      "region": "USA (federal)",
-      "url": "https://sam.gov/opp/200fb189d19d4442bb5d15103acf360c/view",
-      "posted": "2026-11-25",
-      "closing": "2026-12-15",
-      "summary": "Combined Synopsis/Solicitation; sol. FA286027Q0004; NAICS 541430; PSC 7350; set-aside Small Business Set Aside - Total",
-      "matched": [
-        "code:541430"
-      ],
-      "first_seen": "2026-11-26",
       "new_today": false
     }
   ]

@@ -682,7 +682,7 @@
    "code:T099"
   ],
   "first_seen": "2026-12-15",
-  "new_today": true
+  "new_today": false
  },
  "sam_gov-2c9ae07e039dce5f": {
   "id": "sam_gov-2c9ae07e039dce5f",
@@ -699,7 +699,7 @@
    "code:541430"
   ],
   "first_seen": "2026-12-15",
-  "new_today": true
+  "new_today": false
  },
  "sam_gov-6c0c70664283481f": {
   "id": "sam_gov-6c0c70664283481f",
@@ -717,7 +717,7 @@
    "code:T099"
   ],
   "first_seen": "2026-12-15",
-  "new_today": true
+  "new_today": false
  },
  "page-11b6a507c0ed7de7": {
   "id": "page-11b6a507c0ed7de7",
@@ -734,6 +734,125 @@
    "wayfinding"
   ],
   "first_seen": "2026-12-15",
+  "new_today": false
+ },
+ "page-101b7d72605538f7": {
+  "id": "page-101b7d72605538f7",
+  "source": "page",
+  "kind": "tender",
+  "title": "NY Forward Wayfinding Signage RFP",
+  "buyer": "Village of Medina NY",
+  "region": "USA (NY)",
+  "url": "https://villagemedina.gov/wp-content/uploads/2026/05/NY-Forward-Wayfinding-Signage-RFP-1.doc",
+  "posted": "",
+  "closing": "",
+  "summary": "Link on Village of Medina NY page https://villagemedina.gov/category/public-notice/",
+  "matched": [
+   "wayfinding"
+  ],
+  "first_seen": "2026-12-16",
+  "new_today": true
+ },
+ "page-0a22090cd7408d1e": {
+  "id": "page-0a22090cd7408d1e",
+  "source": "page",
+  "kind": "tender",
+  "title": "NY Forward Wayfinding Signage Work Plan",
+  "buyer": "Village of Medina NY",
+  "region": "USA (NY)",
+  "url": "https://villagemedina.gov/wp-content/uploads/2026/05/NY-Forward-Wayfinding-Signage-Work-Plan.pdf",
+  "posted": "",
+  "closing": "",
+  "summary": "Link on Village of Medina NY page https://villagemedina.gov/category/public-notice/",
+  "matched": [
+   "wayfinding"
+  ],
+  "first_seen": "2026-12-16",
+  "new_today": true
+ },
+ "page-53a45b6cc5a2051d": {
+  "id": "page-53a45b6cc5a2051d",
+  "source": "page",
+  "kind": "tender",
+  "title": "Q&A Wayfinding Signage",
+  "buyer": "Village of Medina NY",
+  "region": "USA (NY)",
+  "url": "https://villagemedina.gov/wp-content/uploads/2026/05/QA-Wayfinding-Signage.pdf",
+  "posted": "",
+  "closing": "",
+  "summary": "Link on Village of Medina NY page https://villagemedina.gov/category/public-notice/",
+  "matched": [
+   "wayfinding"
+  ],
+  "first_seen": "2026-12-16",
+  "new_today": true
+ },
+ "page-37be656e90676b9c": {
+  "id": "page-37be656e90676b9c",
+  "source": "page",
+  "kind": "tender",
+  "title": "Wayfinding Signage Refacing Project",
+  "buyer": "Ocean County College",
+  "region": "USA (NJ)",
+  "url": "https://www.ocean.edu/wp-content/uploads/2026/09/Notice-to-Bidders-B-1799-Wayfinding-Signage-Refacing-Project.pdf",
+  "posted": "",
+  "closing": "",
+  "summary": "Notice to Bidders B-1799 Wayfinding Signage Refacing Project | Link on Ocean County College page https://www.ocean.edu/public-notices/",
+  "matched": [
+   "wayfinding"
+  ],
+  "first_seen": "2026-12-16",
+  "new_today": true
+ },
+ "page-30e1c31a20c85c30": {
+  "id": "page-30e1c31a20c85c30",
+  "source": "page",
+  "kind": "tender",
+  "title": "Citywide Wayfinding System Design Services RFQ",
+  "buyer": "City of Cleveland Heights OH",
+  "region": "USA (OH)",
+  "url": "https://www.clevelandheights.gov/DocumentCenter/View/24740",
+  "posted": "",
+  "closing": "",
+  "summary": "Download: Citywide Wayfinding System Design Services RFQ (PDF) | Link on City of Cleveland Heights OH page https://www.clevelandheights.gov/881/Request-For-Proposals",
+  "matched": [
+   "wayfinding"
+  ],
+  "first_seen": "2026-12-16",
+  "new_today": true
+ },
+ "page-3e66adc927cf7fe1": {
+  "id": "page-3e66adc927cf7fe1",
+  "source": "page",
+  "kind": "tender",
+  "title": "Citywide Wayfinding System Design Services RFQ Questions and Responses",
+  "buyer": "City of Cleveland Heights OH",
+  "region": "USA (OH)",
+  "url": "https://www.clevelandheights.gov/DocumentCenter/View/24890",
+  "posted": "",
+  "closing": "",
+  "summary": "Questions & Responses: Citywide Wayfinding System Design Services RFQ Questions and Responses (PDF) | Link on City of Cleveland Heights OH page https://www.clevelandheights.gov/881/Request-For-Proposals",
+  "matched": [
+   "wayfinding"
+  ],
+  "first_seen": "2026-12-16",
+  "new_today": true
+ },
+ "page-e53b86cdf85d6f1c": {
+  "id": "page-e53b86cdf85d6f1c",
+  "source": "page",
+  "kind": "tender",
+  "title": "Metro Wayfinding and Signage Replacement \u2013 Phase 1.2",
+  "buyer": "SEPTA",
+  "region": "USA (PA)",
+  "url": "https://wwww.septa.org/procurement/bids/metro-wayfinding-and-signage-replacement-phase-1-2/",
+  "posted": "",
+  "closing": "",
+  "summary": "26-00269-ATXR: Metro Wayfinding and Signage Replacement \u2013 Phase 1.2 | Link on SEPTA page https://wwww.septa.org/procurement/bids/page/1/",
+  "matched": [
+   "wayfinding"
+  ],
+  "first_seen": "2026-12-16",
   "new_today": true
  }
 }
