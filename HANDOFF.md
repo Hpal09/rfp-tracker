@@ -117,8 +117,11 @@ outside this repo; its A1-0 text still describes the v7.1 collector of 2 Nov). T
   Solution", Lee's Summit RFP-2026-053), which runs only on A1 of 17 Dec (Sydney) and is then to be deleted.
   Also in the prompts: login-blocked leads stay in Need checking only if an official date is visible; the
   collector's SAM.gov dates count as official; a collector page row's date is enough to decide whether to log but is
-  checked on the page before Pipeline; a page lead with no date is opened on the buyer's page before the date check.
-  (The last two were sent back to the session on 16 Dec; check the A1 prompt to confirm they were added.)
+  checked on the page before Pipeline; a page lead with no date is opened on the buyer's page (robots.txt first for
+  detail pages; Buying for Victoria's list row is the official listing) before the date check. All applied to A1, A2
+  and Weekly on 16 Dec. The session that edits the tasks set a reminder for 10:00 Sydney on 17 Dec: if A1 ran, it
+  removes the cleanup section and reports on Denver, the Texas virtual tour and Lee's Summit; if A1 failed, it
+  leaves the section (it only works on the 17th) and says so. The removal may wait for approval in the app.
 Why the date check: every undated aggregator lead checked so far was a year or more old (University of Montana x2,
 Francis Marion University 2020, Joliet Junior College, a tourism website quick quote). The runs had suspected
 Joliet and the quick quote, but the old rule told them to log undated leads anyway.
