@@ -91,8 +91,10 @@ sources:
     # the 3-day overlap catches anything a short run misses.
     max_calls: 5
     # Notices with these codes are kept even without a keyword (exclusions still apply).
-    naics: ["541430", "541370"]   # graphic design; mapping (surveying and mapping)
-    psc: ["T099"]                 # the product code the VA used for wayfinding maps
+    # 541370 (surveying and mapping) and PSC T099 were dropped 16 Dec 2026: 2 Nov to 15 Dec they kept
+    # 16 notices by code alone and none fitted. Wayfinding notices under them still match by keyword.
+    naics: ["541430"]             # graphic design
+    psc: []
 
   # US grants: early warning (grant winners usually tender soon after). Keyless.
   grants_gov:
