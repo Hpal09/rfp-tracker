@@ -1,7 +1,7 @@
 # Handoff: Engage RFP collector (state at 16 Dec 2026)
 
 For the next Claude / Claude Code session. Read this, `README.md` and `config.yaml` first.
-(README is partly stale: it still lists Legistar as live and leaves out the page watcher. Trust this file and config.yaml.)
+(README's sources table is current as of #16. If anything disagrees, trust this file and config.yaml.)
 
 ## What this repo is
 A daily lead collector for Engage by Disrupt (Engage Map + wayfinding/signage design, 360 tours, AR/VR,
@@ -10,8 +10,8 @@ illustrated maps, venue websites; markets USA, Australia, NZ). GitHub Actions ru
 https://hpal09.github.io/rfp-tracker/leads.json.
 
 - It is NOT a tracker. The only tracker is the Claude artifact https://claude.ai/artifact/4DZuEfmBejjTNLyimLxYv7
-  (rows live in its database: collections `pipeline`, `skipped`, `decisions`, `triage`, `portals`, `run_log`,
-  `link_submissions`). People outside the organization can open it.
+  (rows live in its database: collections `pipeline`, `skipped`, `decisions`, `triage`, `portals`, `watchlist`,
+  `run_log`, `link_submissions`). People outside the organization can open it.
 - Claude's scheduled runs (skill `engage-rfp-finder`) read leads.json: Part A1 (7:25 am, step A1-0) and Weekly
   (Thu 9:10 am). Collector items are LEADS ONLY: nothing reaches Pipeline until Claude opens the official listing.
 
@@ -85,11 +85,39 @@ Greenway RFQ still caught; Western Springs has no open bids). Live dry run after
 - Noise: 21 records, almost all SAM.gov code-only matches (fixed by #5) and closed page rows (fixed by #6).
 
 ## Check on the next few daily runs
-1. `sam_gov` kept count drops; no surveying, nautical chart or journal notices in leads.json (#5).
+A manual collector run at 05:04 UTC on 16 Dec (SAM.gov skipped, as on every manual run) already published the
+new format: only `sam_gov` and `pages`, 26 pages OK with per-page records, 858 rows, 15 leads published.
+1. `sam_gov` kept count drops: no surveying, nautical chart or journal notices (#5), and a 541430 code-only
+   notice needs a design word in its title (#14).
 2. The `pages` note shows `closed rows skipped`; UALR FB-26-016 and Tri-C C20251144 are gone (#6).
-3. The new pages appear in the `pages` note as OK. Expected one-off: about 4 old leads already in Pipeline get
-   published once (Medina wayfinding RFP, its Work Plan and Q&A, due 3 Dec; Ocean County College Wayfinding
-   Signage Refacing, due 15 Oct). Their rows carry no date, so they can't be skipped. Nothing to fix.
+3. The 7 leads marked `new_today` on 16 Dec were all already in the tracker, so A1 on 17 Dec should add no rows:
+   Medina wayfinding RFP + Work Plan + Q&A (pipeline `url-7f6118403401fa50e3e0a056`, closed 3 Dec), Ocean County
+   College Wayfinding Signage Refacing (pipeline `ocean-county-college--bid-26-27-b-1799`, closed 15 Oct),
+   Cleveland Heights RFQ + Q&A (skipped `url-ca2c3aeda334f1f1e191a8de`), SEPTA Metro Wayfinding (skipped
+   `url-dd719931cf55401741d065eb`). Medina and Ocean rows show no closing date, so they stay published for up to
+   21 days; nothing to fix.
+4. Stockton addenda and Spokane cards titled "Closed ..." may come up once as leads. They are not new tenders.
+5. The A1 digest's SOURCE HEALTH should show "Collector/pages: 26 OK" and list only pages that are not OK.
+
+## Scheduled run prompts (16 Dec)
+The A1, A2 and Weekly runs are Claude scheduled tasks using the `engage-rfp-finder` skill (synced plugin, owned
+outside this repo; its A1-0 text still describes the v7.1 collector of 2 Nov). Their prompts were changed on 16 Dec:
+- First update, applied (confirmed by the session that edits the tasks): removed collector sources are not reported
+  as failures; one "Collector/pages: N OK" line plus non-OK pages; robots.txt checked before any detail page;
+  addenda, Q&A and "Closed" cards go to the tracked row's change_alert; A1 skips Buying for Victoria "New This Week"
+  (the collector reads the full list) but keeps VendorPanel RSS (Queensland tenders come only through it); A1 skips
+  the 10 `watchlist` records the collector reads (ARC, Little Canada, Madison County, Ocean County College, East
+  Pilbara, SEPTA, Spokane, Stockton, Sleepy Hollow, Western Springs); A2 and Weekly add "collector candidate" to the
+  notes of readable buyer lists they save.
+- Second update, written and given to the user to send; check the task prompts to see whether it was applied:
+  the Medina / Ocean "expected" lines above; a date check that replaces the UNDATED LEADS rule (a lead reaches the
+  tracker only if an official page shows a closing date of today or later; leads the run can't date go to the
+  digest under "UNDATED, NOT LOGGED" and, if likely Direct or Partner, to the 10-minute check, so nothing is missed);
+  and a one-time cleanup of three undated Needs checking rows (Denver Airport 0000393628, Texas "Campus Virtual Tour
+  Solution", Lee's Summit RFP-2026-053).
+Why the date check: every undated aggregator lead checked so far was a year or more old (University of Montana x2,
+Francis Marion University 2020, Joliet Junior College, a tourism website quick quote). The runs had suspected
+Joliet and the quick quote, but the old rule told them to log undated leads anyway.
 
 ## Open items, in priority order
 1. More buyer bids pages. DONE 16 Dec (#16) for the tracker's `skipped` collection (97 rows): every readable buyer
@@ -161,6 +189,18 @@ Greenway RFQ still caught; Western Springs has no open bids). Live dry run after
 16 Dec: Fort Willard (Fairfax County Park Authority, pipeline row `url-f7b40f4c2b76093c76cbf0c3`) deadline changed
 by hand from 2026-12-17 to 2027-01-14, as the official page shows, on Himanshu's instruction; recorded in
 `change_alert`. Bid Addendum 1 is listed on that page and was not opened.
+
+16 Dec, later (on the user's instruction):
+- Cleveland Heights "Citywide Wayfinding System Design Services RFQ" (skipped `url-ca2c3aeda334f1f1e191a8de`):
+  deadline changed from 2026-12-14 5:00 PM EST to 2026-12-18 12:00 PM EST, as the city's RFP page shows (Status
+  Open). Recorded in `change_alert`. The row is still hidden by triage. The Q&A PDF (DocumentCenter/View/24890)
+  was not opened.
+- Joliet Junior College "Virtual Campus Experience with AI and 3D Mapping" (skipped `url-eb217c1338cca03c0741adfa`)
+  and the "Tourism Website and Mobile App" quick quote (skipped `url-298676daca6accd013f0662a`): ruled out as closed
+  (expired 2025, confirmed by the user).
+- Seen, not changed: Lee's Summit RFP-2026-053 Wayfinding Signage (skipped `city-of-lee-s-summit--rfp-2026-053`)
+  is no longer on the city's open list (the collector read it on 16 Dec); covered by the cleanup in the second
+  prompt update.
 
 ## Tests
 `python -m pytest -q` (41 tests, fixtures in `tests/`). Add a test with every fix; prefer real row text from the
