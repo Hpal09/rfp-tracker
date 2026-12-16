@@ -164,7 +164,9 @@ def test_sam_pages_codes_and_partial_on_limit(monkeypatch):
                 row(2, "Wayfinding maps award", typ="Award Notice"),
                 row(3, "Brochure layout services", naics="541430"),
                 row(4, "Topographic survey of base", naics="541370"),
-                row(5, "Pump unit")]}
+                row(5, "Pump unit"),
+                row(6, "Journal of Defense Analytics BPA", psc="T099"),
+                row(7, "Nautical charts", naics="541370")]}
         return http_error(429)
     items, note = c.src_sam(FnHttp(fn), CFG["sources"]["sam_gov"], TODAY)
     assert "partial" in note
@@ -176,6 +178,8 @@ def test_sam_pages_codes_and_partial_on_limit(monkeypatch):
     assert "Topographic survey of base" not in titles                          # exclusion wins
     assert "Wayfinding maps award" not in titles                               # award notices skipped
     assert "Pump unit" not in titles
+    assert "Journal of Defense Analytics BPA" not in titles                    # T099 alone no longer keeps
+    assert "Nautical charts" not in titles                                     # 541370 alone no longer keeps
     assert titles["Interactive Wayfinding Maps"]["url"] == "https://sam.gov/opp/n1/view"
 
 

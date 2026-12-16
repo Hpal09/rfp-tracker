@@ -11,7 +11,7 @@ Claude's scheduled RFP runs read `leads.json`, treat every item as a **lead only
 
 | Source | What | Needs |
 |---|---|---|
-| SAM.gov API | All new US federal notices (read in pages, filtered here by keyword; NAICS 541430/541370 and PSC T099 kept too). A personal key allows ~10 calls a day, so `max_calls` is 8 | Free API key as repo secret `SAM_API_KEY` (SAM.gov > Account Details > API Key) |
+| SAM.gov API | All new US federal notices (read in pages, filtered here by keyword; NAICS 541430 kept too). A personal key allows ~10 calls a day, so `max_calls` is 5 | Free API key as repo secret `SAM_API_KEY` (SAM.gov > Account Details > API Key) |
 | Grants.gov API | US grants (early warning) | Nothing |
 | NSW eTendering API | Open NSW government tenders (all pages) plus planned procurements as early warnings | Nothing |
 | Legistar API | US council agenda items (early warning) | Nothing; add councils in `config.yaml` |
