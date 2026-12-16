@@ -751,7 +751,7 @@
    "wayfinding"
   ],
   "first_seen": "2026-12-16",
-  "new_today": true
+  "new_today": false
  },
  "page-0a22090cd7408d1e": {
   "id": "page-0a22090cd7408d1e",
@@ -768,7 +768,7 @@
    "wayfinding"
   ],
   "first_seen": "2026-12-16",
-  "new_today": true
+  "new_today": false
  },
  "page-53a45b6cc5a2051d": {
   "id": "page-53a45b6cc5a2051d",
@@ -785,7 +785,7 @@
    "wayfinding"
   ],
   "first_seen": "2026-12-16",
-  "new_today": true
+  "new_today": false
  },
  "page-37be656e90676b9c": {
   "id": "page-37be656e90676b9c",
@@ -802,7 +802,7 @@
    "wayfinding"
   ],
   "first_seen": "2026-12-16",
-  "new_today": true
+  "new_today": false
  },
  "page-30e1c31a20c85c30": {
   "id": "page-30e1c31a20c85c30",
@@ -819,7 +819,7 @@
    "wayfinding"
   ],
   "first_seen": "2026-12-16",
-  "new_today": true
+  "new_today": false
  },
  "page-3e66adc927cf7fe1": {
   "id": "page-3e66adc927cf7fe1",
@@ -836,7 +836,7 @@
    "wayfinding"
   ],
   "first_seen": "2026-12-16",
-  "new_today": true
+  "new_today": false
  },
  "page-e53b86cdf85d6f1c": {
   "id": "page-e53b86cdf85d6f1c",
@@ -851,6 +851,40 @@
   "summary": "26-00269-ATXR: Metro Wayfinding and Signage Replacement \u2013 Phase 1.2 | Link on SEPTA page https://wwww.septa.org/procurement/bids/page/1/",
   "matched": [
    "wayfinding"
+  ],
+  "first_seen": "2026-12-16",
+  "new_today": false
+ },
+ "sam_gov-3f5712020f3e5829": {
+  "id": "sam_gov-3f5712020f3e5829",
+  "source": "sam_gov",
+  "kind": "forecast",
+  "title": "Virtual Reality Physical Rehabilitation Package",
+  "buyer": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.261-NETWORK CONTRACT OFFICE 21 (36C261)",
+  "region": "USA (federal)",
+  "url": "https://sam.gov/opp/2901396f2f9c499d960fec98160cca3b/view",
+  "posted": "2026-12-15",
+  "closing": "2026-12-22",
+  "summary": "Sources Sought; sol. 36C261-27-AP-1652; NAICS 339112; PSC 6515; set-aside No Set aside used",
+  "matched": [
+   "virtual reality"
+  ],
+  "first_seen": "2026-12-16",
+  "new_today": true
+ },
+ "page-f7b40f4c2b76093c": {
+  "id": "page-f7b40f4c2b76093c",
+  "source": "page",
+  "kind": "tender",
+  "title": "Construction Solicitations Project: Fort Willard Historic Site - Interactive Interpretative Signage Preproposal Meeting: Thursday, November 19, 2026 via MS Teams. Invite to be forwarded to RFP Package",
+  "buyer": "Fairfax County Park Authority",
+  "region": "USA (VA)",
+  "url": "https://www.fairfaxcounty.gov/procurement/sites/procurement/files/Assets/Documents/parks/Advertisement%20for%20Bid-Signage-Fort%20Willard.pdf",
+  "posted": "",
+  "closing": "2027-01-14",
+  "summary": "Construction Solicitations Project: Fort Willard Historic Site - Interactive Interpretative Signage Preproposal Meeting: Thursday, November 19, 2026 via MS Teams. Invite to be forwarded to RFP Package Holders Proposal Due: 2:00 p.m. prevailing local time, Thursday, January 14, 2027 RFP Package is av | Link on Fairfax County Park Authority page https://www.fairfaxcounty.gov/procurement/solicitation",
+  "matched": [
+   "interpretative signage"
   ],
   "first_seen": "2026-12-16",
   "new_today": true
