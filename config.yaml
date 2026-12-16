@@ -172,3 +172,21 @@ sources:
     - {name: Cowlitz Indian Tribe, url: "https://www.cowlitz.org/request-proposals-rfp", region: USA (WA), link_pattern: '/rfp-'}
     - {name: Ocean County College, url: "https://www.ocean.edu/public-notices/", region: USA (NJ), link_pattern: 'notice-?to-?bidders'}
 
+    # Added 16 Dec 2026 from buyer sites named in the tracker's Skipped rows (public, robots.txt allows):
+    # SEPTA lists 25 a page (a page past the end falls back to page 1, so paging stops); Spokane airport cards
+    # carry generic links ("RFP Document"), so each card is one lead titled by the card. Stockton's notices and
+    # Cleveland Heights' RFQ page list addenda and Q&A as their own links: expect an extra lead for one now and then.
+    # Not watched (tested 16 Dec 2026): City of Carson CA (connection timed out twice), City of Flagstaff and Parker
+    # County Hospital District TX (pages only point to OpenGov), Metrolink (PlanetBids only), Port of Bellingham
+    # (page empty; RFPs over $100K go to Bonfire), Glenview Park District (project name in a separate paragraph
+    # from the link, and old bid results mixed in, as with Fairfax).
+    - {name: City of Lee's Summit MO, url: "https://cityofls.net/procurement-contract-services/solicitation-information", region: USA (MO), link_pattern: '/solicitation-information/artmid/\d+/articleid/\d+'}
+    - {name: City of Seabrook TX, url: "https://www.seabrooktx.gov/bids.aspx", region: USA (TX), link_pattern: 'bids\.aspx\?bidID=\d'}
+    - {name: City of Cleveland Heights OH, url: "https://www.clevelandheights.gov/881/Request-For-Proposals", region: USA (OH), link_pattern: '/DocumentCenter/View/\d+'}
+    - name: SEPTA
+      url: "https://wwww.septa.org/procurement/bids/page/{page}/"
+      max_pages: 6
+      region: USA (PA)
+      link_pattern: 'septa\.org/procurement/bids/(?!page/)[a-z0-9-]+/?$'
+    - {name: Stockton University, url: "https://oudev.stockton.edu/about-stockton/legal-notices.html", region: USA (NJ), link_pattern: '/procurement-contracting/documents/legal/'}
+    - {name: Spokane International Airport, url: "https://www.spokaneairports.com/corporate/business-opportunities/bids/", region: USA (WA), link_pattern: 'spokaneairports\.com/wp-content/uploads/'}
