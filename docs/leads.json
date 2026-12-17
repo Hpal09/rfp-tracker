@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-17T00:54:46+00:00",
+  "generated_at": "2026-12-17T22:45:57+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
       "status": "OK",
-      "items": 2983,
+      "items": 3566,
       "kept": 2,
-      "note": "5 calls, 4270 notices posted, 1287 award/other skipped"
+      "note": "5 calls, 5853 notices posted, 1434 award/other skipped; 12/14/2026-12/17/2026: read 5000 of 5853 (call cap 5)"
     },
     {
       "source": "pages",
       "status": "OK",
-      "items": 880,
+      "items": 884,
       "kept": 9,
       "note": "30 pages OK; 126 closed rows skipped",
       "pages": [
         {
           "name": "GETS (NZ) current tenders",
           "status": "OK",
-          "items": 309,
+          "items": 312,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -59,7 +59,7 @@
         {
           "name": "Washington County MN",
           "status": "OK",
-          "items": 8,
+          "items": 9,
           "closed": 0,
           "kept": 1,
           "note": ""
@@ -75,7 +75,7 @@
         {
           "name": "Buying for Victoria current tenders",
           "status": "OK",
-          "items": 87,
+          "items": 85,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -243,7 +243,7 @@
         {
           "name": "Town of Orleans MA",
           "status": "OK",
-          "items": 1,
+          "items": 3,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -261,7 +261,7 @@
   ],
   "counts": {
     "published": 18,
-    "new_today": 1
+    "new_today": 0
   },
   "leads": [
     {
@@ -279,7 +279,7 @@
         "wayfinding"
       ],
       "first_seen": "2026-12-17",
-      "new_today": true
+      "new_today": false
     },
     {
       "id": "sam_gov-3f5712020f3e5829",
