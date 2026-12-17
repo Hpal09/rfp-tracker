@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-16T08:55:16+00:00",
+  "generated_at": "2026-12-17T00:54:46+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
       "status": "OK",
-      "items": 2440,
-      "kept": 1,
-      "note": "4 calls, 3289 notices posted, 849 award/other skipped"
+      "items": 2983,
+      "kept": 2,
+      "note": "5 calls, 4270 notices posted, 1287 award/other skipped"
     },
     {
       "source": "pages",
       "status": "OK",
-      "items": 882,
+      "items": 880,
       "kept": 9,
       "note": "30 pages OK; 126 closed rows skipped",
       "pages": [
@@ -59,7 +59,7 @@
         {
           "name": "Washington County MN",
           "status": "OK",
-          "items": 9,
+          "items": 8,
           "closed": 0,
           "kept": 1,
           "note": ""
@@ -91,7 +91,7 @@
         {
           "name": "ACT Government Tenders",
           "status": "OK",
-          "items": 11,
+          "items": 12,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -187,7 +187,7 @@
         {
           "name": "City of Seabrook TX",
           "status": "OK",
-          "items": 1,
+          "items": 0,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -251,7 +251,7 @@
         {
           "name": "Bellingen Shire Council (Have Your Say)",
           "status": "OK",
-          "items": 7,
+          "items": 6,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -260,10 +260,27 @@
     }
   ],
   "counts": {
-    "published": 17,
-    "new_today": 2
+    "published": 18,
+    "new_today": 1
   },
   "leads": [
+    {
+      "id": "sam_gov-7046adcb1d92fcea",
+      "source": "sam_gov",
+      "kind": "tender",
+      "title": "T099--FACILITY WAYFINDING Maintenance Service",
+      "buyer": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.246-NETWORK CONTRACTING OFFICE 6 (36C246)",
+      "region": "USA (federal)",
+      "url": "https://sam.gov/opp/0cc44e064c534d46b090a6ba58ca7722/view",
+      "posted": "2026-12-16",
+      "closing": "2026-12-21",
+      "summary": "Solicitation; sol. 36C24627Q0200; NAICS 541430; PSC T099; set-aside none",
+      "matched": [
+        "wayfinding"
+      ],
+      "first_seen": "2026-12-17",
+      "new_today": true
+    },
     {
       "id": "sam_gov-3f5712020f3e5829",
       "source": "sam_gov",
@@ -279,7 +296,7 @@
         "virtual reality"
       ],
       "first_seen": "2026-12-16",
-      "new_today": true
+      "new_today": false
     },
     {
       "id": "page-101b7d72605538f7",
@@ -415,7 +432,7 @@
         "interpretative signage"
       ],
       "first_seen": "2026-12-16",
-      "new_today": true
+      "new_today": false
     },
     {
       "id": "sam_gov-13370ade877a54a9",

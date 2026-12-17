@@ -870,7 +870,7 @@
    "virtual reality"
   ],
   "first_seen": "2026-12-16",
-  "new_today": true
+  "new_today": false
  },
  "page-f7b40f4c2b76093c": {
   "id": "page-f7b40f4c2b76093c",
@@ -887,6 +887,23 @@
    "interpretative signage"
   ],
   "first_seen": "2026-12-16",
+  "new_today": false
+ },
+ "sam_gov-7046adcb1d92fcea": {
+  "id": "sam_gov-7046adcb1d92fcea",
+  "source": "sam_gov",
+  "kind": "tender",
+  "title": "T099--FACILITY WAYFINDING Maintenance Service",
+  "buyer": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.246-NETWORK CONTRACTING OFFICE 6 (36C246)",
+  "region": "USA (federal)",
+  "url": "https://sam.gov/opp/0cc44e064c534d46b090a6ba58ca7722/view",
+  "posted": "2026-12-16",
+  "closing": "2026-12-21",
+  "summary": "Solicitation; sol. 36C24627Q0200; NAICS 541430; PSC T099; set-aside none",
+  "matched": [
+   "wayfinding"
+  ],
+  "first_seen": "2026-12-17",
   "new_today": true
  }
 }
