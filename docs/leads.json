@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-17T22:45:57+00:00",
+  "generated_at": "2026-12-18T22:43:37+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
       "status": "OK",
-      "items": 3566,
-      "kept": 2,
-      "note": "5 calls, 5853 notices posted, 1434 award/other skipped; 12/14/2026-12/17/2026: read 5000 of 5853 (call cap 5)"
+      "items": 3591,
+      "kept": 3,
+      "note": "5 calls, 5182 notices posted, 1409 award/other skipped; 12/15/2026-12/18/2026: read 5000 of 5182 (call cap 5)"
     },
     {
       "source": "pages",
       "status": "OK",
-      "items": 884,
+      "items": 877,
       "kept": 9,
       "note": "30 pages OK; 126 closed rows skipped",
       "pages": [
         {
           "name": "GETS (NZ) current tenders",
           "status": "OK",
-          "items": 312,
+          "items": 307,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -75,7 +75,7 @@
         {
           "name": "Buying for Victoria current tenders",
           "status": "OK",
-          "items": 85,
+          "items": 80,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -107,7 +107,7 @@
         {
           "name": "Tenders Tasmania open for bids",
           "status": "OK",
-          "items": 31,
+          "items": 34,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -115,7 +115,7 @@
         {
           "name": "Tenders Tasmania future opportunities",
           "status": "OK",
-          "items": 35,
+          "items": 34,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -203,7 +203,7 @@
         {
           "name": "SEPTA",
           "status": "OK",
-          "items": 42,
+          "items": 43,
           "closed": 0,
           "kept": 1,
           "note": ""
@@ -260,10 +260,27 @@
     }
   ],
   "counts": {
-    "published": 18,
-    "new_today": 0
+    "published": 19,
+    "new_today": 1
   },
   "leads": [
+    {
+      "id": "sam_gov-5a98039baffdc612",
+      "source": "sam_gov",
+      "kind": "forecast",
+      "title": "9905--Main Lobby Wayfinding and Signage for East Orange VA Medical Center \u00e2\u20ac\u201c Supply and Install",
+      "buyer": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.242-NETWORK CONTRACT OFFICE 02 (36C242)",
+      "region": "USA (federal)",
+      "url": "https://sam.gov/opp/0f5fa973191c4b1dad3cc7a964be2517/view",
+      "posted": "2026-12-18",
+      "closing": "2027-01-13",
+      "summary": "Presolicitation; sol. 36C24227Q0193; NAICS 339950; PSC 9905; set-aside Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
+      "matched": [
+        "wayfinding"
+      ],
+      "first_seen": "2026-12-18",
+      "new_today": true
+    },
     {
       "id": "sam_gov-7046adcb1d92fcea",
       "source": "sam_gov",
