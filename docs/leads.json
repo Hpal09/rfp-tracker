@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-18T22:43:37+00:00",
+  "generated_at": "2026-12-19T22:03:55+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
       "status": "OK",
-      "items": 3591,
-      "kept": 3,
-      "note": "5 calls, 5182 notices posted, 1409 award/other skipped; 12/15/2026-12/18/2026: read 5000 of 5182 (call cap 5)"
+      "items": 2911,
+      "kept": 2,
+      "note": "4 calls, 3970 notices posted, 1059 award/other skipped"
     },
     {
       "source": "pages",
@@ -260,8 +260,8 @@
     }
   ],
   "counts": {
-    "published": 19,
-    "new_today": 1
+    "published": 18,
+    "new_today": 0
   },
   "leads": [
     {
@@ -279,7 +279,7 @@
         "wayfinding"
       ],
       "first_seen": "2026-12-18",
-      "new_today": true
+      "new_today": false
     },
     {
       "id": "sam_gov-7046adcb1d92fcea",
@@ -449,23 +449,6 @@
         "interpretative signage"
       ],
       "first_seen": "2026-12-16",
-      "new_today": false
-    },
-    {
-      "id": "sam_gov-13370ade877a54a9",
-      "source": "sam_gov",
-      "kind": "tender",
-      "title": "26-017 REGAF Recruiter 10ft Canopy Tent",
-      "buyer": "UNITED STATES GOVERNMENT PUBLISHING OFFICE.UNITED STATES GOVERNMENT PUBLISHING OFFICE.Customer Services",
-      "region": "USA (federal)",
-      "url": "https://sam.gov/opp/eae18d14343148c0972dfddf7b85e9a4/view",
-      "posted": "2026-12-14",
-      "closing": "2026-12-18",
-      "summary": "Combined Synopsis/Solicitation; sol. 452127_R1; NAICS 32311; PSC T099; set-aside No Set aside used",
-      "matched": [
-        "code:T099"
-      ],
-      "first_seen": "2026-12-15",
       "new_today": false
     },
     {
