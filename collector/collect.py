@@ -256,7 +256,7 @@ def _http_reason(e: Exception) -> str:
 # Link text that says nothing about the tender ("View", "Details"...): use the row text instead.
 GENERIC_LINK = re.compile(
     r"^(view|details?|view details|more|more info(rmation)?|read (more|on)|click here|here|download|"
-    r"open|info|link|pdf|documents?|bid documents?|see more|learn more|view bid( information)?|view rfp|view solicitation|advertisement for bids?|bid addend(um|a)|"
+    r"open|info|link|pdf|documents?|bid documents?|see more|learn more|view (the )?(bid|rfp|rfq)( information| document)?|view solicitation|advertisement for bids?|bid addend(um|a)|(the )?(city|town|county|village)['’]?s website|"
     r"notice to bidders|(notice of )?intent to award|addend(um|a)( no\.?)?\s*#?\s*\d*|bid tab(ulation)?|tally board|"
     r"(project |bid |additional bid )?spec(ification)?s|drawings|job walk sign[- ]in sheet|"
     r"notice of (award|rejection)|rejection notice|response workbook|"
@@ -358,12 +358,13 @@ class _Links(__import__("html.parser").parser.HTMLParser):
                     if len(t) > len(text) and len(t) <= 300:
                         ctx = t
                         break
-                if before.strip() and GENERIC_LINK.match(text) and not NAV_LINK.match(text):
+                own = txt(stack[-1][1]) if stack else ""
+                if (before.strip() or len(own) > len(text) + 40) and GENERIC_LINK.match(text) and not NAV_LINK.match(text):
                     # a generic link outside any row, printed below its project's paragraphs: use them,
                     # plus the link's own paragraph (Glenview puts the due date there); links of one
                     # paragraph share one item
-                    own = txt(stack[-1][1]) if stack else ""
-                    ctx = re.sub(r"^[\W_]+", "", norm(before + " " + own))[:600]
+                    # (or, with nothing above, its own long paragraph: League of Minnesota Cities)
+                    ctx = re.sub(r"^[\W_]+", "", norm(before + " " + own))[:800]
                     row_key = ("before", id(stack[-1][1])) if stack else None
             yield href, text, row_key, ctx
 
