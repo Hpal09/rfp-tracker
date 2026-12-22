@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-20T22:19:08+00:00",
+  "generated_at": "2026-12-22T01:20:53+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
       "status": "OK",
-      "items": 2133,
-      "kept": 1,
-      "note": "3 calls, 2752 notices posted, 619 award/other skipped"
+      "items": 1167,
+      "kept": 0,
+      "note": "2 calls, 1586 notices posted, 419 award/other skipped"
     },
     {
       "source": "pages",
       "status": "OK",
-      "items": 876,
+      "items": 875,
       "kept": 9,
-      "note": "30 pages OK; 126 closed rows skipped",
+      "note": "30 pages OK; 128 closed rows skipped",
       "pages": [
         {
           "name": "GETS (NZ) current tenders",
           "status": "OK",
-          "items": 307,
+          "items": 303,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -43,8 +43,8 @@
         {
           "name": "Cuyahoga Community College (Tri-C)",
           "status": "OK",
-          "items": 75,
-          "closed": 52,
+          "items": 74,
+          "closed": 53,
           "kept": 0,
           "note": ""
         },
@@ -59,7 +59,7 @@
         {
           "name": "Washington County MN",
           "status": "OK",
-          "items": 9,
+          "items": 10,
           "closed": 0,
           "kept": 1,
           "note": ""
@@ -75,7 +75,7 @@
         {
           "name": "Buying for Victoria current tenders",
           "status": "OK",
-          "items": 79,
+          "items": 82,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -107,7 +107,7 @@
         {
           "name": "Tenders Tasmania open for bids",
           "status": "OK",
-          "items": 34,
+          "items": 33,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -163,7 +163,7 @@
         {
           "name": "Cowlitz Indian Tribe",
           "status": "OK",
-          "items": 5,
+          "items": 6,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -179,8 +179,8 @@
         {
           "name": "City of Lee's Summit MO",
           "status": "OK",
-          "items": 3,
-          "closed": 0,
+          "items": 2,
+          "closed": 1,
           "kept": 0,
           "note": ""
         },
@@ -203,7 +203,7 @@
         {
           "name": "SEPTA",
           "status": "OK",
-          "items": 43,
+          "items": 44,
           "closed": 0,
           "kept": 1,
           "note": ""
@@ -260,7 +260,7 @@
     }
   ],
   "counts": {
-    "published": 18,
+    "published": 14,
     "new_today": 0
   },
   "leads": [
@@ -279,23 +279,6 @@
         "wayfinding"
       ],
       "first_seen": "2026-12-18",
-      "new_today": false
-    },
-    {
-      "id": "sam_gov-7046adcb1d92fcea",
-      "source": "sam_gov",
-      "kind": "tender",
-      "title": "T099--FACILITY WAYFINDING Maintenance Service",
-      "buyer": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.246-NETWORK CONTRACTING OFFICE 6 (36C246)",
-      "region": "USA (federal)",
-      "url": "https://sam.gov/opp/0cc44e064c534d46b090a6ba58ca7722/view",
-      "posted": "2026-12-16",
-      "closing": "2026-12-21",
-      "summary": "Solicitation; sol. 36C24627Q0200; NAICS 541430; PSC T099; set-aside none",
-      "matched": [
-        "wayfinding"
-      ],
-      "first_seen": "2026-12-17",
       "new_today": false
     },
     {
@@ -504,23 +487,6 @@
       "new_today": false
     },
     {
-      "id": "sam_gov-fd20f113a1b70a60",
-      "source": "sam_gov",
-      "kind": "forecast",
-      "title": "T099--FACILITY WAYFINDING Maintenance Service",
-      "buyer": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.246-NETWORK CONTRACTING OFFICE 6 (36C246)",
-      "region": "USA (federal)",
-      "url": "https://sam.gov/opp/ac479e9504774e7291ccb2e27137a6b0/view",
-      "posted": "2026-12-11",
-      "closing": "2026-12-21",
-      "summary": "Presolicitation; sol. 36C24627Q0200; NAICS 541430; PSC T099; set-aside Small Business Set Aside - Total",
-      "matched": [
-        "wayfinding"
-      ],
-      "first_seen": "2026-12-12",
-      "new_today": false
-    },
-    {
       "id": "sam_gov-671d827817bbca01",
       "source": "sam_gov",
       "kind": "forecast",
@@ -535,40 +501,6 @@
         "code:541370"
       ],
       "first_seen": "2026-12-08",
-      "new_today": false
-    },
-    {
-      "id": "sam_gov-0144dd8a18effe5e",
-      "source": "sam_gov",
-      "kind": "tender",
-      "title": "ARROW CANYON KIOSK SIGNS DESIGN AND PURCHASE",
-      "buyer": "INTERIOR, DEPARTMENT OF THE.DEPARTMENTAL OFFICES.BLM CONTRACTING ACTIVITY",
-      "region": "USA (federal)",
-      "url": "https://sam.gov/opp/27eeecbc533c4ab1b9a9bcc2ed2d4d0d/view",
-      "posted": "2026-12-07",
-      "closing": "2026-12-21",
-      "summary": "Solicitation; sol. 140LL027Q0045; NAICS 541430; PSC 9905; set-aside Small Business Set Aside - Total",
-      "matched": [
-        "code:541430"
-      ],
-      "first_seen": "2026-12-08",
-      "new_today": false
-    },
-    {
-      "id": "sam_gov-4c1936e608c27319",
-      "source": "sam_gov",
-      "kind": "forecast",
-      "title": "Inland Electronic Navigational Chart (IENC) Services",
-      "buyer": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION GREAT LAKES AND OHIO.ENDIST LOUISVILLE.W072 ENDIST LOUISVILLE",
-      "region": "USA (federal)",
-      "url": "https://sam.gov/opp/eb3ba08ce6604ed5a4fd6e9148c8184f/view",
-      "posted": "2026-12-04",
-      "closing": "2026-12-21",
-      "summary": "Sources Sought; sol. W912QR27IENC; NAICS 541370; PSC C219; set-aside none",
-      "matched": [
-        "code:541370"
-      ],
-      "first_seen": "2026-12-06",
       "new_today": false
     }
   ]
