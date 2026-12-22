@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-22T01:20:53+00:00",
+  "generated_at": "2026-12-22T23:48:07+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
       "status": "OK",
-      "items": 1167,
+      "items": 2536,
       "kept": 0,
-      "note": "2 calls, 1586 notices posted, 419 award/other skipped"
+      "note": "4 calls, 3408 notices posted, 872 award/other skipped"
     },
     {
       "source": "pages",
       "status": "OK",
-      "items": 875,
+      "items": 880,
       "kept": 9,
-      "note": "30 pages OK; 128 closed rows skipped",
+      "note": "30 pages OK; 127 closed rows skipped",
       "pages": [
         {
           "name": "GETS (NZ) current tenders",
           "status": "OK",
-          "items": 303,
+          "items": 306,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -75,7 +75,7 @@
         {
           "name": "Buying for Victoria current tenders",
           "status": "OK",
-          "items": 82,
+          "items": 83,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -107,7 +107,7 @@
         {
           "name": "Tenders Tasmania open for bids",
           "status": "OK",
-          "items": 33,
+          "items": 32,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -180,7 +180,7 @@
           "name": "City of Lee's Summit MO",
           "status": "OK",
           "items": 2,
-          "closed": 1,
+          "closed": 0,
           "kept": 0,
           "note": ""
         },
@@ -203,7 +203,7 @@
         {
           "name": "SEPTA",
           "status": "OK",
-          "items": 44,
+          "items": 45,
           "closed": 0,
           "kept": 1,
           "note": ""
@@ -227,7 +227,7 @@
         {
           "name": "Fairfax County Park Authority",
           "status": "OK",
-          "items": 2,
+          "items": 3,
           "closed": 1,
           "kept": 1,
           "note": ""
