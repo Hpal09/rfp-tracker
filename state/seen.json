@@ -922,5 +922,22 @@
   ],
   "first_seen": "2026-12-18",
   "new_today": false
+ },
+ "sam_gov-80c8fbef2fb24c1b": {
+  "id": "sam_gov-80c8fbef2fb24c1b",
+  "source": "sam_gov",
+  "kind": "tender",
+  "title": "99--ARROW CANYON KIOSK SIGNS DESIGN AND PURCHASE",
+  "buyer": "INTERIOR, DEPARTMENT OF THE.DEPARTMENTAL OFFICES.BLM CONTRACTING ACTIVITY",
+  "region": "USA (federal)",
+  "url": "https://sam.gov/opp/4c60ae1264104cc683b64c0242cdd893/view",
+  "posted": "2026-12-23",
+  "closing": "2026-12-29",
+  "summary": "Solicitation; sol. 140LL027Q0045; NAICS 541430; PSC 9905; set-aside Small Business Set Aside - Total",
+  "matched": [
+   "code:541430"
+  ],
+  "first_seen": "2026-12-24",
+  "new_today": true
  }
 }
