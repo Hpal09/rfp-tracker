@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-24T23:26:33+00:00",
+  "generated_at": "2026-12-25T23:25:17+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
       "status": "OK",
-      "items": 3052,
+      "items": 1867,
       "kept": 1,
-      "note": "5 calls, 4089 notices posted, 1037 award/other skipped"
+      "note": "3 calls, 2491 notices posted, 624 award/other skipped"
     },
     {
       "source": "pages",
       "status": "OK",
-      "items": 884,
+      "items": 887,
       "kept": 9,
       "note": "30 pages OK; 127 closed rows skipped",
       "pages": [
         {
           "name": "GETS (NZ) current tenders",
           "status": "OK",
-          "items": 311,
+          "items": 310,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -115,7 +115,7 @@
         {
           "name": "Tenders Tasmania future opportunities",
           "status": "OK",
-          "items": 34,
+          "items": 38,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -261,7 +261,7 @@
   ],
   "counts": {
     "published": 12,
-    "new_today": 1
+    "new_today": 0
   },
   "leads": [
     {
@@ -279,7 +279,7 @@
         "code:541430"
       ],
       "first_seen": "2026-12-24",
-      "new_today": true
+      "new_today": false
     },
     {
       "id": "sam_gov-5a98039baffdc612",
