@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-27T22:50:56+00:00",
+  "generated_at": "2026-12-29T02:21:32+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
       "status": "OK",
-      "items": 164,
+      "items": 723,
       "kept": 0,
-      "note": "1 calls, 198 notices posted, 34 award/other skipped"
+      "note": "1 calls, 980 notices posted, 257 award/other skipped"
     },
     {
       "source": "pages",
       "status": "OK",
-      "items": 887,
+      "items": 889,
       "kept": 9,
       "note": "30 pages OK; 127 closed rows skipped",
       "pages": [
         {
           "name": "GETS (NZ) current tenders",
           "status": "OK",
-          "items": 310,
+          "items": 311,
           "closed": 0,
           "kept": 0,
           "note": ""
@@ -59,7 +59,7 @@
         {
           "name": "Washington County MN",
           "status": "OK",
-          "items": 10,
+          "items": 11,
           "closed": 0,
           "kept": 1,
           "note": ""
