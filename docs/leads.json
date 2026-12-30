@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-29T02:21:32+00:00",
+  "generated_at": "2026-12-30T00:30:26+00:00",
   "about": "Leads only. Each item must be verified on the buyer's official page before it is treated as a tender.",
   "source_health": [
     {
       "source": "sam_gov",
       "status": "OK",
-      "items": 723,
-      "kept": 0,
-      "note": "1 calls, 980 notices posted, 257 award/other skipped"
+      "items": 1343,
+      "kept": 2,
+      "note": "3 calls, 2124 notices posted, 781 award/other skipped"
     },
     {
       "source": "pages",
@@ -59,7 +59,7 @@
         {
           "name": "Washington County MN",
           "status": "OK",
-          "items": 11,
+          "items": 10,
           "closed": 0,
           "kept": 1,
           "note": ""
@@ -203,7 +203,7 @@
         {
           "name": "SEPTA",
           "status": "OK",
-          "items": 45,
+          "items": 46,
           "closed": 0,
           "kept": 1,
           "note": ""
@@ -260,26 +260,43 @@
     }
   ],
   "counts": {
-    "published": 12,
-    "new_today": 0
+    "published": 13,
+    "new_today": 2
   },
   "leads": [
     {
-      "id": "sam_gov-80c8fbef2fb24c1b",
+      "id": "sam_gov-e88e5ae800660ceb",
       "source": "sam_gov",
       "kind": "tender",
-      "title": "99--ARROW CANYON KIOSK SIGNS DESIGN AND PURCHASE",
-      "buyer": "INTERIOR, DEPARTMENT OF THE.DEPARTMENTAL OFFICES.BLM CONTRACTING ACTIVITY",
+      "title": "USS Essex \"A Legacy At Sea\" Mural",
+      "buyer": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP GLOBAL LOGISTICS SUPPORT.NAVSUP FLC SAN DIEGO.NAVSUP FLT LOG CTR SAN DIEGO",
       "region": "USA (federal)",
-      "url": "https://sam.gov/opp/4c60ae1264104cc683b64c0242cdd893/view",
-      "posted": "2026-12-23",
-      "closing": "2026-12-29",
-      "summary": "Solicitation; sol. 140LL027Q0045; NAICS 541430; PSC 9905; set-aside Small Business Set Aside - Total",
+      "url": "https://sam.gov/opp/b77321d82fab48378bb31ac4ffd02870/view",
+      "posted": "2026-12-29",
+      "closing": "2027-01-06",
+      "summary": "Solicitation; sol. N0024427Q0016; NAICS 541430; PSC 9905; set-aside Small Business Set Aside - Total",
       "matched": [
         "code:541430"
       ],
-      "first_seen": "2026-12-24",
-      "new_today": false
+      "first_seen": "2026-12-30",
+      "new_today": true
+    },
+    {
+      "id": "sam_gov-ef75d1afdd9b766c",
+      "source": "sam_gov",
+      "kind": "forecast",
+      "title": "Augmented Reality Training Simulator Purchase for the ATF National Academy",
+      "buyer": "JUSTICE, DEPARTMENT OF.BUREAU OF ALCOHOL, TOBACCO, FIREARMS AND EXPLOSIVES.ATF ACQUISITIONS MANAGEMENT DIVISION",
+      "region": "USA (federal)",
+      "url": "https://sam.gov/opp/053152d91db049d0a7838b58003ab579/view",
+      "posted": "2026-12-29",
+      "closing": "2027-01-11",
+      "summary": "Sources Sought; sol. ATF-FY27-AR-SIMULATOR-SS-01; NAICS 335999; PSC 6930; set-aside Small Business Set Aside - Total",
+      "matched": [
+        "augmented reality"
+      ],
+      "first_seen": "2026-12-30",
+      "new_today": true
     },
     {
       "id": "sam_gov-5a98039baffdc612",

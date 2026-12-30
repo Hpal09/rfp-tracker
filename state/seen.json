@@ -939,5 +939,39 @@
   ],
   "first_seen": "2026-12-24",
   "new_today": false
+ },
+ "sam_gov-e88e5ae800660ceb": {
+  "id": "sam_gov-e88e5ae800660ceb",
+  "source": "sam_gov",
+  "kind": "tender",
+  "title": "USS Essex \"A Legacy At Sea\" Mural",
+  "buyer": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP GLOBAL LOGISTICS SUPPORT.NAVSUP FLC SAN DIEGO.NAVSUP FLT LOG CTR SAN DIEGO",
+  "region": "USA (federal)",
+  "url": "https://sam.gov/opp/b77321d82fab48378bb31ac4ffd02870/view",
+  "posted": "2026-12-29",
+  "closing": "2027-01-06",
+  "summary": "Solicitation; sol. N0024427Q0016; NAICS 541430; PSC 9905; set-aside Small Business Set Aside - Total",
+  "matched": [
+   "code:541430"
+  ],
+  "first_seen": "2026-12-30",
+  "new_today": true
+ },
+ "sam_gov-ef75d1afdd9b766c": {
+  "id": "sam_gov-ef75d1afdd9b766c",
+  "source": "sam_gov",
+  "kind": "forecast",
+  "title": "Augmented Reality Training Simulator Purchase for the ATF National Academy",
+  "buyer": "JUSTICE, DEPARTMENT OF.BUREAU OF ALCOHOL, TOBACCO, FIREARMS AND EXPLOSIVES.ATF ACQUISITIONS MANAGEMENT DIVISION",
+  "region": "USA (federal)",
+  "url": "https://sam.gov/opp/053152d91db049d0a7838b58003ab579/view",
+  "posted": "2026-12-29",
+  "closing": "2027-01-11",
+  "summary": "Sources Sought; sol. ATF-FY27-AR-SIMULATOR-SS-01; NAICS 335999; PSC 6930; set-aside Small Business Set Aside - Total",
+  "matched": [
+   "augmented reality"
+  ],
+  "first_seen": "2026-12-30",
+  "new_today": true
  }
 }
