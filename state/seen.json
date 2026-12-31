@@ -955,7 +955,7 @@
    "code:541430"
   ],
   "first_seen": "2026-12-30",
-  "new_today": true
+  "new_today": false
  },
  "sam_gov-ef75d1afdd9b766c": {
   "id": "sam_gov-ef75d1afdd9b766c",
@@ -972,6 +972,6 @@
    "augmented reality"
   ],
   "first_seen": "2026-12-30",
-  "new_today": true
+  "new_today": false
  }
 }
